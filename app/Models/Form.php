@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\FormStatusEnum;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Form extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'name',
+        'description',
+        'image',
+        'status',
+        'is_template',
+        'form_type_id',
+        'user_id'
+    ];
+
+    protected $hidden = [
+        
+    ];
+
+    protected $casts = [
+        'status' => FormStatusEnum::class,
+        'is_template' => 'boolean',
+    ];
+
+    // Relations
+}

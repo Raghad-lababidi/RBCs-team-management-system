@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\UserUnitStatusEnum;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class UserUnit extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'user_id',
+        'unit_id',
+        'status',
+    ];
+
+    protected $hidden = [
+        
+    ];
+
+    protected $casts = [
+        'status' => UserUnitStatusEnum::class,
+    ];
+
+    // Relations
+}
