@@ -12,6 +12,7 @@ class University extends Model
     protected $fillable = [
         'name',
         'city',
+        'join_date',
     ];
 
     protected $hidden = [

@@ -11,7 +11,7 @@ class Department extends Model
 
     protected $fillable = [
         'name',
-        
+        'create_date',
     ];
 
     protected $hidden = [

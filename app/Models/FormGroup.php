@@ -12,6 +12,7 @@ class FormGroup extends Model
     protected $fillable = [
         'name',
         'index',
+        'description',
         'form_id',
     ];
 

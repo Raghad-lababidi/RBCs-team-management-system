@@ -57,12 +57,12 @@ class User extends Authenticatable
      * @var array<string, string>
      */
     protected $casts = [
-        'gender' => GenderEnum::class,
         'volunteer_semester' => SemesterEnum::class,
         'email_verified_at' => 'datetime',
         'university_statrt_date' => 'datetime:Y-m-d',
         'volunteer_date' => 'datetime:Y-m-d',
         'graduation_date' => 'datetime:Y-m-d',
+        'gender' => 'boolean',
     ];
 
     // Relations

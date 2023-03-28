@@ -17,7 +17,6 @@ class FilledFormField extends Model
         'filled_form_id',
         'form_filled_id',
         'selected_option_id',
-        'user_id',
     ];
 
     protected $hidden = [

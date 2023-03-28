@@ -19,7 +19,7 @@ return new class extends Migration
             $table->text('description');
             $table->date('date');
 
-            $table->unsignedBigInteger('user_is')
+            $table->unsignedBigInteger('user_id')
             ->references('id')
             ->on('users')
             ->onDelete('cascade');

@@ -35,11 +35,6 @@ return new class extends Migration
             ->on('options')
             ->onDelete('cascade')->nullable();
 
-            $table->unsignedBigInteger('user_id')
-            ->references('id')
-            ->on('users')
-            ->onDelete('cascade');
-
             $table->timestamps();
         });
     }

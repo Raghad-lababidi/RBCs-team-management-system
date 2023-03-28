@@ -16,6 +16,7 @@ class UserTeam extends Model
         'status',
         'user_id',
         'team_id',
+        'is_leader',
     ];
 
     protected $hidden = [
@@ -24,6 +25,7 @@ class UserTeam extends Model
 
     protected $casts = [
         'status' => UserTeamStatusEnum::class,
+        'is_leader' => 'boolean',
     ];
 
     // Relations

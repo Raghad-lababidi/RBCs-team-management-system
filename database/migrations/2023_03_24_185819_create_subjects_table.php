@@ -17,7 +17,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->year('year');
-            $table->string('semester');
+            $table->char('semester', 1);
 
             $table->unsignedBigInteger('faculty_id')
             ->references('id')

@@ -14,6 +14,7 @@ class FilledForm extends Model
         'fill_date',
         'status',
         'form_id',
+        'user_id',
     ];
 
     protected $hidden = [

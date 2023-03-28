@@ -17,7 +17,8 @@ class Form extends Model
         'status',
         'is_template',
         'form_type_id',
-        'user_id'
+        'user_id',
+        'expired_date',
     ];
 
     protected $hidden = [

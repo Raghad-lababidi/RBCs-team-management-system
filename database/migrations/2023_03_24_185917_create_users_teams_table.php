@@ -18,6 +18,7 @@ return new class extends Migration
             $table->integer('points_count')->default(0);
             $table->string('job_title');
             $table->string('status');
+            $table->boolean('is_leader')->default(0);
 
             $table->unsignedBigInteger('user_id')
             ->references('id')

@@ -16,6 +16,7 @@ return new class extends Migration
         Schema::create('form_groups', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->text('description')->nullable();
             $table->integer('index');
 
             $table->unsignedBigInteger('form_id')

@@ -27,6 +27,8 @@ return new class extends Migration
             ->onDelete('cascade');
 
             $table->string('status');
+            $table->date('join_date');
+            $table->date('leave_date')->nullable();
 
             $table->timestamps();
         });

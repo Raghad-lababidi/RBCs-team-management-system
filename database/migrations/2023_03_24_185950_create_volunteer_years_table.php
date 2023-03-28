@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('volunteer_years', function (Blueprint $table) {
             $table->id();
             $table->year('year');
-            $table->string('semester');
+            $table->char('semester', 1);
             $table->timestamps();
         });
     }

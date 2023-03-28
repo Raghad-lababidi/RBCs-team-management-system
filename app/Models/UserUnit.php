@@ -14,6 +14,8 @@ class UserUnit extends Model
         'user_id',
         'unit_id',
         'status',
+        'join_date',
+        'leave_date',
     ];
 
     protected $hidden = [

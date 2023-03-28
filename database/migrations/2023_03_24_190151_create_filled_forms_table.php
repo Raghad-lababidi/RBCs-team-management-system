@@ -23,6 +23,11 @@ return new class extends Migration
             ->on('forms')
             ->onDelete('cascade');
 
+            $table->unsignedBigInteger('user_id')
+            ->references('id')
+            ->on('users')
+            ->onDelete('cascade');
+
             $table->timestamps();
         });
     }
