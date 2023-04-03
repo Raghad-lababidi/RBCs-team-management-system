@@ -14,6 +14,16 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+Route::group(['prefix' => 'admin'], function () {
+
+    //login admin
+    Route::post('login', [App\Http\Controllers\Auth\Admin\AuthController::class, 'login']);
+
+    Route::group(['middleware' => ['auth:sanctum', 'abilities:admin-api'] ], function () {
+
+        //logout admin
+        Route::post('logout', [App\Http\Controllers\Auth\Admin\AuthController::class, 'logout']);
+   
+});
+
 });
