@@ -15,9 +15,9 @@ class UnitController extends Controller
         try {
             $success = UnitService::create($request);
 
-            return $this->sendResponse(__('messages.added_successfully'), $success);
+            return $this->sendResponse('تمت الإضافة بنجاح', $success);
         } catch (Exception $e) {
-            return $this->sendError(__('messages.add_error'), 500);
+            return $this->sendError('حدث خطأ ما أثناء الإضافة، الرجاء تحديث الصفحة والمحاولة مجدداً أو تواصل مع الإدارة', 500);
         }
     }
 
@@ -26,9 +26,9 @@ class UnitController extends Controller
         try {
             $success = UnitService::update($request);
 
-            return $this->sendResponse(__('messages.updated_successfully'), $success);
+            return $this->sendResponse('تم التعديل بنجاح', $success);
         } catch (Exception $e) {
-            return $this->sendError(__('messages.update_error'), 500);
+            return $this->sendError('هناك خطأ في التعديل، الرجاء المحاولة مجددا', 500);
         }
     }
 
@@ -37,9 +37,9 @@ class UnitController extends Controller
         try {
             $success = PermissionService::all($request);
 
-            return $this->sendResponse(__('messages.get_data_successfully'), $success);
+            return $this->sendResponse('', $success);
         } catch (Exception $e) {
-            return $this->sendError(__('messages.get_data_error'), 500);
+            return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
         }
     }
 }

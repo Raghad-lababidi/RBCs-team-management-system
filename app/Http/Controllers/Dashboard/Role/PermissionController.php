@@ -13,9 +13,9 @@ class PermissionController extends Controller
         try {
             $success = PermissionService::all();
 
-            return $this->sendResponse(__('messages.get_data_successfully'), $success);
+            return $this->sendResponse('', $success);
         } catch (Exception $e) {
-            return $this->sendError(__('messages.get_data_error'), 500);
+            return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
         }
     }
 }
