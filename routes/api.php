@@ -22,7 +22,6 @@ Route::group(['prefix' => 'volunteer'], function () {
 
         //logout volunteer
         Route::post('logout', [App\Http\Controllers\Auth\Volunteer\AuthController::class, 'logout']);
-   
-});
+    });
 
 });
