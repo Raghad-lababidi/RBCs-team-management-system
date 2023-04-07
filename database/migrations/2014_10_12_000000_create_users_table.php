@@ -19,12 +19,12 @@ return new class extends Migration
             $table->string('ar_full_name');
             $table->string('en_full_name');
             $table->boolean('gender');
-            $table->string('personal_image')->default('');
-            $table->string('alternate_personal_image')->nullable();
+            $table->string('personal_image')->default('/images/avatar_image.png');
+            $table->string('alternate_personal_image')->default('/images/avatar_image.png');
             $table->date('university_statrt_date');
             $table->date('graduation_date');
             $table->date('volunteer_date');
-            $table->char('volunteer_semester', 1);
+            $table->char('volunteer_semester', 1)->default(0);
             $table->longText('skills_and_talents')->nullable();
             $table->longText('experiences')->nullable();
             $table->string('user_name')->uniqid();
@@ -33,7 +33,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->boolean('is_hold_volunteer_certificate');
+            $table->boolean('is_hold_volunteer_certificate')->default(0);
             
             $table->unsignedBigInteger('faculty_id')
             ->references('id')

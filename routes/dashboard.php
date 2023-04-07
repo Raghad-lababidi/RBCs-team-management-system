@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Dashboard\Auth\AuthController;
 use App\Http\Controllers\Dashboard\Department\DepartmentController;
 use App\Http\Controllers\Dashboard\Department\UnitController;
 use App\Http\Controllers\Dashboard\Role\PermissionController;
@@ -21,12 +22,12 @@ use Illuminate\Support\Facades\Route;
 Route::group(['prefix' => 'admin'], function () {
 
     //login admin
-    Route::post('login', [App\Http\Controllers\Auth\Admin\AuthController::class, 'login']);
+    Route::post('login', [AuthController::class, 'login']);
 
     Route::group(['middleware' => ['auth:sanctum', 'abilities:admin-api'] ], function () {
 
         //logout admin
-        Route::post('logout', [App\Http\Controllers\Auth\Admin\AuthController::class, 'logout']);
+        Route::post('logout', [AuthController::class, 'logout']);
 
         // Role
         Route::group(['prefix' => 'role'], function () {

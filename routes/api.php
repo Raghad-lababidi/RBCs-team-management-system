@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\API\Auth\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -16,12 +17,12 @@ use Illuminate\Support\Facades\Route;
 Route::group(['prefix' => 'volunteer'], function () {
 
     //login volunteer
-    Route::post('login', [App\Http\Controllers\Auth\Volunteer\AuthController::class, 'login']);
+    Route::post('login', [AuthController::class, 'login']);
 
     Route::group(['middleware' => ['auth:sanctum', 'abilities:volunteer-api'] ], function () {
 
         //logout volunteer
-        Route::post('logout', [App\Http\Controllers\Auth\Volunteer\AuthController::class, 'logout']);
+        Route::post('logout', [AuthController::class, 'logout']);
     });
 
 });
