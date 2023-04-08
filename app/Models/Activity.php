@@ -13,7 +13,8 @@ class Activity extends Model
     protected $fillable = [
         'title',
         'description', 
-        'start_date', 
+        'expected_start_date',
+        'actual_start_date', 
         'expected_end_date', 
         'actual_end_date',
         'status', 

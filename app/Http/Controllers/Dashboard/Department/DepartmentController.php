@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Dashboard\Department;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Department\GetAllDepartmentsRequest;
 use App\Http\Requests\Department\StoreDepartmentRequest;
 use App\Http\Requests\Department\UpdateDepartmentRequest;
 use App\Services\DepartmentService;

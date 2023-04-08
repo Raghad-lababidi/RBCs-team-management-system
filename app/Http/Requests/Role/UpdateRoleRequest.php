@@ -3,6 +3,8 @@
 namespace App\Http\Requests\Role;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Http\Exceptions\HttpResponseException;
 
 class UpdateRoleRequest extends FormRequest
 {
@@ -24,7 +26,19 @@ class UpdateRoleRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'role_id' => 'required|exists:roles,id',
+            'name' => 'required',
+            'permission' => 'required',
         ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        throw new HttpResponseException(
+            response()->json([
+                'success' => false,
+                'message' => $validator->errors()->first(),
+            ], 422)
+        );
     }
 }

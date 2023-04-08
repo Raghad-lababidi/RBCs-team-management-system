@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('departments', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->date('create_date');
+            $table->date('created_date');
             $table->timestamps();
         });
     }

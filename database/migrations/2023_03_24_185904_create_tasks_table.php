@@ -17,10 +17,10 @@ return new class extends Migration
             $table->id();
             $table->integer('index');
             $table->string('type');
-            $table->date('expected_start_date');
+            $table->date('expected_start_date')->nullable();
             $table->integer('days_needed_count');
             $table->date('expected_end_date');
-            $table->date('actual_end_date');
+            $table->date('actual_end_date')->nullable();
             $table->string('note')->nullable();
             $table->string('status');
 
@@ -29,7 +29,7 @@ return new class extends Migration
             ->on('activities')
             ->onDelete('cascade');
 
-            $table->unsignedBigInteger('user_id')
+            $table->unsignedBigInteger('user_id')->nullable()
             ->references('id')
             ->on('users')
             ->onDelete('cascade');

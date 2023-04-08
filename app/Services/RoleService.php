@@ -29,7 +29,7 @@ class RoleService
         $role = Role::create(['name' => $request->get('name')]);
         $role->syncPermissions($request->get('permissions'));
 
-        return true;
+        return [];
     }
 
     public static function update($request)
@@ -39,6 +39,6 @@ class RoleService
         $role->update($request->only('name'));
         $role->syncPermissions($request->get('permission'));
 
-        return true;
+        return [];
     }
 }

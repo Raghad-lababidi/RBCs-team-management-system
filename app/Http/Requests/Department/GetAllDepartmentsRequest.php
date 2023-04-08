@@ -3,6 +3,8 @@
 namespace App\Http\Requests\Department;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Http\Exceptions\HttpResponseException;
 
 class GetAllDepartmentsRequest extends FormRequest
 {
@@ -24,7 +26,18 @@ class GetAllDepartmentsRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'search' => 'nullable|string|max:255|min:2',
+            'per_page' => 'nullable|integer|max:50|min:1',
         ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        throw new HttpResponseException(
+            response()->json([
+                'success' => false,
+                'message' => $validator->errors()->first(),
+            ], 422)
+        );
     }
 }

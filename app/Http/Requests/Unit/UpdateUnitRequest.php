@@ -3,6 +3,8 @@
 namespace App\Http\Requests\Unit;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Http\Exceptions\HttpResponseException;
 
 class UpdateUnitRequest extends FormRequest
 {
@@ -24,7 +26,18 @@ class UpdateUnitRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'name' => 'nullable|string',
+            'department_id' => 'nullable|integer|exists:departments,id',
         ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        throw new HttpResponseException(
+            response()->json([
+                'success' => false,
+                'message' => $validator->errors()->first(),
+            ], 422)
+        );
     }
 }

@@ -12,12 +12,12 @@ class UnitService
 {
     public static function create($request)
     {
-        $unit = Unit::create([
+        Unit::create([
             'name' => $request->name,
-            'department_id' => $request->name,
+            'department_id' => $request->department_id,
         ]);
 
-        return true;
+        return [];
     }
 
 }

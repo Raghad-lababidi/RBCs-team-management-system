@@ -6,7 +6,8 @@ use Spatie\Enum\Laravel\Enum;
 
 final class ActivityStatusEnum extends Enum
 {
-    const Pending = 'pending'; 
-    const Doing = 'doing'; 
-    const Finish = 'finished'; 
+    const ToDo = '0'; 
+    const Doing = '1'; 
+    const Finish = '2'; 
+    const Cancel = '3'; 
 }

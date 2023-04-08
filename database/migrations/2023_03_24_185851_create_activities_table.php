@@ -18,10 +18,11 @@ return new class extends Migration
 
             $table->string('title');
             $table->text('description');
-            $table->date('start_date');
+            $table->date('expected_start_date');
+            $table->date('actual_start_date')->nullable();
             $table->date('expected_end_date');
-            $table->date('actual_end_date');
-            $table->string('status');
+            $table->date('actual_end_date')->nullable();
+            $table->char('status', 1)->default(0);
 
             $table->unsignedBigInteger('team_id')
             ->references('id')
