@@ -13,46 +13,55 @@ class AuthService
     public static function volunteerLogin($request)
     {
         $credentials = $request->only(['email', 'password']);
+        $result;
 
             if(Auth::guard('volunteer-api')->attempt($credentials))
             {
                 $volunteer = Auth::guard('volunteer-api')->user();
                
                 $data['token'] = $volunteer->createToken('MyApp', ['volunteer-api'])->plainTextToken;
+                $result['data']=$data;
 
-                if (!$data['token'])
-                    return false;
+                if (!$data['token']){
+                    $result['success']=false;
+                    return $result;
+                }
 
                 $volunteer->api_token = $data['token'];
-    
-               return true; 
+                $result['success']=true;
+                return $result;
             }
-        return false;
+            $result['success']=false;
+            return $result; 
     }
 
     public static function adminLogin($request)
     {
         $credentials = $request->only(['email', 'password']);
+        $result;
 
             if(Auth::guard('admin-api')->attempt($credentials))
             {
                 $admin = Auth::guard('admin-api')->user();
                
                 $data['token'] = $admin->createToken('MyApp', ['admin-api'])->plainTextToken;
+                $result['data']=$data;
 
-                if (!$data['token'])
-                    return false;
+                if (!$data['token']){
+                    $result['success']=false;
+                    return $result;
+                }
 
                 $admin->api_token = $data['token'];
-
-               return true;
+                $result['success']=true;
+                return $result;
             }
-        return false; 
+            $result['success']=false;
+            return $result; 
     }
 
     public static function logout()
     {  
         auth()->user()->tokens()->delete();
-        return true;
     }
 }
