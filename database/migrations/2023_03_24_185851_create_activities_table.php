@@ -22,7 +22,7 @@ return new class extends Migration
             $table->date('actual_start_date')->nullable();
             $table->date('expected_end_date');
             $table->date('actual_end_date')->nullable();
-            $table->char('status', 1)->default(0);
+            $table->integer('status')->default(0);
 
             $table->unsignedBigInteger('team_id')
             ->references('id')

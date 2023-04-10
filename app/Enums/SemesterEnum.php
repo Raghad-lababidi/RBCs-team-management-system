@@ -1,12 +1,17 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace App\Enums;
 
-use Spatie\Enum\Laravel\Enum;
+use BenSampo\Enum\Enum;
 
+/**
+ * @method static static OptionOne()
+ * @method static static OptionTwo()
+ * @method static static OptionThree()
+ */
 final class SemesterEnum extends Enum
 {
-    const First = 'F'; 
-    const Second = 'S'; 
-    const Third = 'T'; 
+    const OptionOne = 0;
+    const OptionTwo = 1;
+    const OptionThree = 2;
 }
