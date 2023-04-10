@@ -27,7 +27,7 @@ class StoreActivityRequest extends FormRequest
     {
         return [
             'title'=> 'required|string',
-            'description'=> 'required|text',
+            'description'=> 'required|string',
             'expected_start_date'=> 'required|date',
             'expected_end_date'=> 'required|date',
             'team_id' => 'required|integer|exists:teams,id',
