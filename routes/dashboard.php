@@ -5,6 +5,9 @@ use App\Http\Controllers\Dashboard\Department\DepartmentController;
 use App\Http\Controllers\Dashboard\Department\UnitController;
 use App\Http\Controllers\Dashboard\Role\PermissionController;
 use App\Http\Controllers\Dashboard\Role\RoleController;
+use App\Http\Controllers\Dashboard\Form\FormTypeController;
+use App\Http\Controllers\Dashboard\Form\FormController;
+use App\Http\Controllers\Dashboard\Form\FieldTypeController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -48,6 +51,22 @@ Route::group(['prefix' => 'admin'], function () {
             Route::post('update', [UnitController::class, 'update'])->name('update_unit')->middleware('can:update_unit');
             Route::get('all', [UnitController::class, 'all'])->name('get_all_units')->middleware('can:get_all_units');
         });
+
+         //Form
+         Route::group(['prefix' => 'form-type'], function () {
+            Route::post('create', [FormTypeController::class, 'create'])->name('add_type');//->middleware('can:add_type');
+            Route::post('update', [FormTypeController::class, 'update'])->name('update_type');//->middleware('can:update_type');
+            Route::get('all', [FormTypeController::class, 'all'])->name('get_all_form_types');//->middleware('can:get_all_form_types');
+        });
+
+        Route::group(['prefix' => 'form'], function () {
+            Route::post('create', [FormController::class, 'create'])->name('add_form');//->middleware('can:add_form');
+        });
+
+        Route::group(['prefix' => 'field-type'], function () {
+            Route::get('all', [FieldTypeController::class, 'all'])->name('get_all_field_types');//->middleware('can:get_all_field_types');
+        });
+
     });
 
 });
