@@ -13,7 +13,7 @@ class FormService
     public static function create($request)
     {
         if(isset($request->image)){
-            $path = Storage::disk('public')->put('Images/FormsImages', $request->image);
+            $path = Storage::disk('public')->put('images/Forms', $request->image);
         }
         
         $form=Form::create([
