@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\API\Activity\ActivityController;
 use App\Http\Controllers\API\Auth\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -23,6 +24,13 @@ Route::group(['prefix' => 'volunteer'], function () {
 
         //logout volunteer
         Route::post('logout', [AuthController::class, 'logout']);
+    });
+
+    // Activity
+    Route::group(['prefix' => 'activity'], function () {
+        // Route::post('create', [ActivityController::class, 'create'])->name('add_activity')->middleware('can:add_activity');
+        Route::post('create', [ActivityController::class, 'create']);
+
     });
 
 });
