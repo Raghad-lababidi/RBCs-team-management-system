@@ -8,6 +8,8 @@ use App\Http\Controllers\Dashboard\Role\RoleController;
 use App\Http\Controllers\Dashboard\Form\FormTypeController;
 use App\Http\Controllers\Dashboard\Form\FormController;
 use App\Http\Controllers\Dashboard\Form\FieldTypeController;
+use App\Http\Controllers\Password\ForgetPasswordController;
+use App\Http\Controllers\Password\ResetPasswordController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -26,6 +28,10 @@ Route::group(['prefix' => 'admin'], function () {
 
     //login admin
     Route::post('login', [AuthController::class, 'login']);
+
+    //forget and reset password
+    Route::post('password/forget', [ForgetPasswordController::class, 'forgetPassword']);
+    Route::post('password/reset', [ResetPasswordController::class, 'passwordReset']);
 
     Route::group(['middleware' => ['auth:sanctum', 'abilities:admin-api'] ], function () {
 
