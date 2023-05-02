@@ -26,4 +26,9 @@ class Subject extends Model
     ];
 
     // Relations
+    public function faculty()
+    {
+        return $this->belongsTo(Faculty::class);
+    }
+    
 }
