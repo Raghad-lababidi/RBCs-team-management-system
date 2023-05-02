@@ -26,6 +26,7 @@ class UpdateDepartmentRequest extends FormRequest
     public function rules()
     {
         return [
+            'department_id' => 'required|exists:departments,id',
             'name' => 'nullable|string',
             'created_date' => 'nullable|date',
         ];
