@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use Spatie\Permission\Models\Permission;
+
 /**
  * Class PermissionService
  * @package App\Services
