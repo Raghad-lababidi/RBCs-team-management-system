@@ -26,4 +26,7 @@ class FormField extends Model
     ];
 
     // Relations
+    public function options() {
+        return $this->belongsToMany('App\Models\Option', 'options_form_fields', 'form_field_id', 'option_id');
+    }
 }

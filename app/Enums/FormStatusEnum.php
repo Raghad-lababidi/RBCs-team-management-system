@@ -11,7 +11,7 @@ use BenSampo\Enum\Enum;
  */
 final class FormStatusEnum extends Enum
 {
-    const OptionOne = 0;
-    const OptionTwo = 1;
-    const OptionThree = 2;
+    const Active = 0;
+    const Cancel = 1;
+    const Expired = 2;
 }

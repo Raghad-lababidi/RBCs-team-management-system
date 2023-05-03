@@ -11,24 +11,24 @@ class AuthController extends Controller
     public function login(LoginRequest $request)
     {
         try {
-            $success = AuthService::adminLogin($request);
+            $result = AuthService::adminLogin($request);
 
-            if(!$success)
-                return $this->sendError( 'The login information is incorrect',401);
+            if(!$result['success'])
+                return $this->sendError( ' معلومات الدخول غير صحيجة ، الرجاء المحاولة مجدداً',401);
                 
-            return $this->sendResponse('login successfully',$data);
+            return $this->sendResponse('تم تسجيل الدخول بنجاح',$result['data']);
         
         } catch (\Exception $ex) {
             return $this->sendError( $ex->getMessage(),$ex->getCode());
         }
 
-        return $this->sendError( 'The login information is incorrect',401);
+        return $this->sendError( 'معلومات الدخول غير صحيجة ، الرجاء المحاولة مجدداً',401);
     }
 
     public function logout()
     {  
-        $success = AuthService::logout();
-        return $this->sendResponse('Logged out successfully');
+        AuthService::logout();
+        return $this->sendResponse('تم تسجيل الخروج بنجاح');
     }
  }
 

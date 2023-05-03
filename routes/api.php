@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\API\Activity\ActivityController;
 use App\Http\Controllers\API\Auth\AuthController;
+use App\Http\Controllers\Password\ForgetPasswordController;
+use App\Http\Controllers\Password\ResetPasswordController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -19,6 +21,10 @@ Route::group(['prefix' => 'volunteer'], function () {
 
     //login volunteer
     Route::post('login', [AuthController::class, 'login']);
+
+    //forget and reset password
+    Route::post('password/forget', [ForgetPasswordController::class, 'forgetPassword']);
+    Route::post('password/reset', [ResetPasswordController::class, 'passwordReset']);
 
     Route::group(['middleware' => ['auth:sanctum', 'abilities:volunteer-api'] ], function () {
 

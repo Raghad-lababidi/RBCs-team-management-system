@@ -8,6 +8,11 @@ use App\Http\Controllers\Dashboard\Role\RoleController;
 use App\Http\Controllers\Dashboard\University\FacultyController;
 use App\Http\Controllers\Dashboard\University\SubjectController;
 use App\Http\Controllers\Dashboard\University\UniversityController;
+use App\Http\Controllers\Dashboard\Form\FormTypeController;
+use App\Http\Controllers\Dashboard\Form\FormController;
+use App\Http\Controllers\Dashboard\Form\FieldTypeController;
+use App\Http\Controllers\Password\ForgetPasswordController;
+use App\Http\Controllers\Password\ResetPasswordController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -26,6 +31,10 @@ Route::group(['prefix' => 'admin'], function () {
 
     //login admin
     Route::post('login', [AuthController::class, 'login']);
+
+    //forget and reset password
+    Route::post('password/forget', [ForgetPasswordController::class, 'forgetPassword']);
+    Route::post('password/reset', [ResetPasswordController::class, 'passwordReset']);
 
     // Route::group(['middleware' => ['auth:sanctum', 'abilities:admin-api'] ], function () {
 
@@ -69,6 +78,22 @@ Route::group(['prefix' => 'admin'], function () {
             Route::post('update', [SubjectController::class, 'update']);//->name('update_subject')->middleware('can:update_subject');
             Route::get('all', [SubjectController::class, 'all']);//->name('get_all_subjects')->middleware('can:get_all_subjects');
         });
+
+         //Form
+         Route::group(['prefix' => 'form-type'], function () {
+            Route::post('create', [FormTypeController::class, 'create'])->name('add_type');//->middleware('can:add_type');
+            Route::post('update', [FormTypeController::class, 'update'])->name('update_type');//->middleware('can:update_type');
+            Route::get('all', [FormTypeController::class, 'all'])->name('get_all_form_types');//->middleware('can:get_all_form_types');
+        });
+
+        Route::group(['prefix' => 'form'], function () {
+            Route::post('create', [FormController::class, 'create'])->name('add_form');//->middleware('can:add_form');
+        });
+
+        Route::group(['prefix' => 'field-type'], function () {
+            Route::get('all', [FieldTypeController::class, 'all'])->name('get_all_field_types');//->middleware('can:get_all_field_types');
+        });
+
     });
 
 // });
