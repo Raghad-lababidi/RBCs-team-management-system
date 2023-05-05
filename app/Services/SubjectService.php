@@ -51,7 +51,7 @@ class SubjectService
 
         $subjects = $subjects->paginate($per_page);
 
-        $subjects = $subjects;
+        $data = $subjects;
 
         return $data;
     }

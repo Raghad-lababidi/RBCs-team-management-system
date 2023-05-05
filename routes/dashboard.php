@@ -11,6 +11,7 @@ use App\Http\Controllers\Dashboard\University\UniversityController;
 use App\Http\Controllers\Dashboard\Form\FormTypeController;
 use App\Http\Controllers\Dashboard\Form\FormController;
 use App\Http\Controllers\Dashboard\Form\FieldTypeController;
+use App\Http\Controllers\Dashboard\University\TeamController;
 use App\Http\Controllers\Password\ForgetPasswordController;
 use App\Http\Controllers\Password\ResetPasswordController;
 use Illuminate\Http\Request;
@@ -36,7 +37,7 @@ Route::group(['prefix' => 'admin'], function () {
     Route::post('password/forget', [ForgetPasswordController::class, 'forgetPassword']);
     Route::post('password/reset', [ResetPasswordController::class, 'passwordReset']);
 
-    Route::group(['middleware' => ['auth:sanctum', 'abilities:admin-api'] ], function () {
+    // Route::group(['middleware' => ['auth:sanctum', 'abilities:admin-api'] ], function () {
 
         //logout admin
         Route::post('logout', [AuthController::class, 'logout']);
@@ -49,51 +50,65 @@ Route::group(['prefix' => 'admin'], function () {
             Route::get('all-permissions', [PermissionController::class, 'all'])->name('get_all_permissions');
         });
 
+        // Department
         Route::group(['prefix' => 'department'], function () {
             Route::post('create', [DepartmentController::class, 'create'])->name('add_department');//->middleware('can:add_department');
             Route::post('update', [DepartmentController::class, 'update'])->name('update_department');//->middleware('can:update_department');
             Route::get('all', [DepartmentController::class, 'all'])->name('get_all_departments');//->middleware('can:get_all_departments');
         });
 
+        // Unit
         Route::group(['prefix' => 'unit'], function () {
             Route::post('create', [UnitController::class, 'create'])->name('add_unit');//->middleware('can:add_unit');
             Route::post('update', [UnitController::class, 'update'])->name('update_unit');//->middleware('can:update_unit');
             Route::get('all', [UnitController::class, 'all'])->name('get_all_units');//->middleware('can:get_all_units');
         });
 
+        // University
         Route::group(['prefix' => 'university'], function () {
             Route::post('create', [UniversityController::class, 'create'])->name('add_university');//->middleware('can:add_university');
             Route::post('update', [UniversityController::class, 'update'])->name('update_university');//->middleware('can:update_university');
             Route::get('all', [UniversityController::class, 'all'])->name('get_all_universities');//->middleware('can:get_all_universities');
         });
 
+        // Faculty
         Route::group(['prefix' => 'faculty'], function () {
             Route::post('create', [FacultyController::class, 'create'])->name('add_faculty');//->middleware('can:add_faculty');
             Route::post('update', [FacultyController::class, 'update'])->name('update_faculty');//->middleware('can:update_faculty');
             Route::get('all', [FacultyController::class, 'all'])->name('get_all_faculties');//->middleware('can:get_all_faculties');
         });
 
+        // Subject
         Route::group(['prefix' => 'subject'], function () {
             Route::post('create', [SubjectController::class, 'create'])->name('add_subject');//->middleware('can:add_subject');
             Route::post('update', [SubjectController::class, 'update'])->name('update_subject');//->middleware('can:update_subject');
             Route::get('all', [SubjectController::class, 'all'])->name('get_all_subjects');//->middleware('can:get_all_subjects');
         });
 
-         //Form
+        // Team
+        Route::group(['prefix' => 'team'], function () {
+            Route::post('create', [TeamController::class, 'create'])->name('add_team');//->middleware('can:add_team');
+            Route::post('update', [TeamController::class, 'update'])->name('update_team');//->middleware('can:update_team');
+            Route::get('all', [TeamController::class, 'all'])->name('get_all_teams');//->middleware('can:get_all_teams');
+        });
+
+         //Form Type
          Route::group(['prefix' => 'form-type'], function () {
             Route::post('create', [FormTypeController::class, 'create'])->name('add_type');//->middleware('can:add_type');
             Route::post('update', [FormTypeController::class, 'update'])->name('update_type');//->middleware('can:update_type');
             Route::get('all', [FormTypeController::class, 'all'])->name('get_all_form_types');//->middleware('can:get_all_form_types');
         });
 
+        // Form
         Route::group(['prefix' => 'form'], function () {
             Route::post('create', [FormController::class, 'create'])->name('add_form');//->middleware('can:add_form');
         });
 
+        // Field Type
         Route::group(['prefix' => 'field-type'], function () {
             Route::get('all', [FieldTypeController::class, 'all'])->name('get_all_field_types');//->middleware('can:get_all_field_types');
         });
 
     });
 
-});
+// });

@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\UserTeamStatusEnum;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -16,8 +17,8 @@ return new class extends Migration
         Schema::create('users_teams', function (Blueprint $table) {
             $table->id();
             $table->integer('points_count')->default(0);
-            $table->string('job_title');
-            $table->string('status');
+            $table->string('job_title')->nullable();
+            $table->string('status')->default(UserTeamStatusEnum::Active);
             $table->boolean('is_leader')->default(0);
 
             $table->unsignedBigInteger('user_id')
