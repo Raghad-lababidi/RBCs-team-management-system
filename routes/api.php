@@ -25,6 +25,7 @@ Route::group(['prefix' => 'volunteer'], function () {
 
     //forget and reset password
     Route::post('password/forget', [ForgetPasswordController::class, 'forgetPassword']);
+    Route::post('password/otp-check', [ResetPasswordController::class, 'otpCheck']);
     Route::post('password/reset', [ResetPasswordController::class, 'passwordReset']);
 
     Route::group(['middleware' => ['auth:sanctum', 'abilities:volunteer-api'] ], function () {
