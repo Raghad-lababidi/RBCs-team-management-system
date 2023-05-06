@@ -25,4 +25,9 @@ class Team extends Model
     ];
 
     // Relations
+
+    public function users()
+    {
+        return $this->belongstoMany(User::class,'users_teams');
+    }
 }
