@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests\Auth\ResetPasswordRequest;
 use App\Services\PasswordService;
 use Otp;
-use Hash;
+
 
 class ResetPasswordController extends Controller
 {
