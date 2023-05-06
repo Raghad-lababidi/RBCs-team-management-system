@@ -19,7 +19,7 @@ class FieldType extends Model
     ];
 
     protected $casts = [
-      'name' => FieldTypeEnum::class,
+      
     ];
 
     // Relations
