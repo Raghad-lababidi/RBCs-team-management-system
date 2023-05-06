@@ -26,6 +26,7 @@ class UpdateUnitRequest extends FormRequest
     public function rules()
     {
         return [
+            'unit_id' => 'required|exists:units,id',
             'name' => 'nullable|string',
             'department_id' => 'nullable|integer|exists:departments,id',
         ];

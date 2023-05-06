@@ -23,4 +23,9 @@ class Department extends Model
     ];
 
     // Relations
+    public function units()
+    {
+        return $this->hasMany(Unit::class);
+    }
+
 }

@@ -24,4 +24,9 @@ class University extends Model
     ];
 
     // Relations
+    public function faculties()
+    {
+        return $this->hasMany(Faculty::class);
+    }
+
 }

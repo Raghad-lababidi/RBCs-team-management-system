@@ -36,7 +36,18 @@ class UnitController extends Controller
     public function all(GetAllUnitsRequest $request)
     {
         try {
-            $success = PermissionService::all($request);
+            $success = UnitService::all($request);
+
+            return $this->sendResponse('', $success);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
+        }
+    }
+
+    public function getAllRoles(GetAllUnitsRequest $request)
+    {
+        try {
+            $success = UnitService::all($request);
 
             return $this->sendResponse('', $success);
         } catch (Exception $e) {

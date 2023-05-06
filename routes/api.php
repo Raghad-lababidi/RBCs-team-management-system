@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\API\Activity\ActivityController;
+use App\Http\Controllers\API\Activity\TaskController;
 use App\Http\Controllers\API\Auth\AuthController;
 use App\Http\Controllers\Password\ForgetPasswordController;
 use App\Http\Controllers\Password\ResetPasswordController;
@@ -30,13 +31,16 @@ Route::group(['prefix' => 'volunteer'], function () {
 
         //logout volunteer
         Route::post('logout', [AuthController::class, 'logout']);
+
+        // Activity
+        Route::group(['prefix' => 'activity'], function () {
+            Route::post('create', [ActivityController::class, 'create'])->name('add_activity');//->middleware('can:add_activity');
+        });
+
+        // Task
+        Route::group(['prefix' => 'task'], function () {
+            Route::post('create', [TaskController::class, 'create'])->name('add_task');//->middleware('can:add_task');
+        });
+
     });
-
-    // Activity
-    Route::group(['prefix' => 'activity'], function () {
-        // Route::post('create', [ActivityController::class, 'create'])->name('add_activity')->middleware('can:add_activity');
-        Route::post('create', [ActivityController::class, 'create']);
-
-    });
-
 });

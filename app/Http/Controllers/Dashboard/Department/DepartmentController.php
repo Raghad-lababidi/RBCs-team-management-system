@@ -36,7 +36,7 @@ class DepartmentController extends Controller
     public function all(GetAllDepartmentsRequest $request)
     {
         try {
-            $success = PermissionService::all($request);
+            $success = DepartmentService::all($request);
 
             return $this->sendResponse('', $success);
         } catch (Exception $e) {
