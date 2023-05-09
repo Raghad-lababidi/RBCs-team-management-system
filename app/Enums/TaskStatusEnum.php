@@ -11,7 +11,20 @@ use BenSampo\Enum\Enum;
  */
 final class TaskStatusEnum extends Enum
 {
-    const OptionOne = 0;
-    const OptionTwo = 1;
-    const OptionThree = 2;
+    const ToDo = 0;
+    const Doing = 1;
+    const Finish = 2;
+    const Cancel = 3;
+
+    public static function getStatus($type)
+    {
+        if($type === "to_do")
+            return self::ToDo;
+        elseif($type === "doing")
+            return self::Doing;
+        elseif($type === "finish")
+            return self::Finish;
+        elseif($type === "cancel")
+            return self::Cancel;
+    }
 }

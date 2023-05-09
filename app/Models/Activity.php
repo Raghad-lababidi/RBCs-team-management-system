@@ -34,4 +34,8 @@ class Activity extends Model
     ];
 
     // Relations
+    public function tasks()
+    {
+        return $this->hasMany(Task::class);
+    }
 }

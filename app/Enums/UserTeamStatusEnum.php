@@ -11,6 +11,6 @@ use BenSampo\Enum\Enum;
  */
 final class UserTeamStatusEnum extends Enum
 {
-    const Active = 1;
     const InActive = 0;
+    const Active = 1;
 }

@@ -11,7 +11,7 @@ use BenSampo\Enum\Enum;
  */
 final class UserUnitStatusEnum extends Enum
 {
-    const OptionOne = 0;
-    const OptionTwo = 1;
-    const OptionThree = 2;
+    const InActive = 0;
+    const Active = 1;
+    const Leaved = 2;
 }

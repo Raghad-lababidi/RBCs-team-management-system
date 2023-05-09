@@ -37,7 +37,7 @@ Route::group(['prefix' => 'admin'], function () {
     Route::post('password/forget', [ForgetPasswordController::class, 'forgetPassword']);
     Route::post('password/reset', [ResetPasswordController::class, 'passwordReset']);
 
-    // Route::group(['middleware' => ['auth:sanctum', 'abilities:admin-api'] ], function () {
+    Route::group(['middleware' => ['auth:sanctum', 'abilities:admin-api'] ], function () {
 
         //logout admin
         Route::post('logout', [AuthController::class, 'logout']);
@@ -111,4 +111,4 @@ Route::group(['prefix' => 'admin'], function () {
 
     });
 
-// });
+});

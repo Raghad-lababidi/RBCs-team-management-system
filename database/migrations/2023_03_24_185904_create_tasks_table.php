@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\TaskStatusEnum;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -19,10 +20,10 @@ return new class extends Migration
             $table->string('type');
             $table->date('expected_start_date')->nullable();
             $table->integer('days_needed_count');
-            $table->date('expected_end_date');
+            $table->date('expected_end_date')->nullable();
             $table->date('actual_end_date')->nullable();
             $table->string('note')->nullable();
-            $table->string('status');
+            $table->integer('status')->default(TaskStatusEnum::ToDo);
 
             $table->unsignedBigInteger('activity_id')
             ->references('id')

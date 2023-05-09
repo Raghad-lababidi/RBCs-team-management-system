@@ -60,4 +60,14 @@ class TeamService
         return $data;
     }
 
+    public static function details($request)
+    {
+        $data = [];
+
+        $team = Team::where('id', $request->team_id)->with('users')->first();
+
+        $data = $team;
+
+        return $data;
+    }
 }

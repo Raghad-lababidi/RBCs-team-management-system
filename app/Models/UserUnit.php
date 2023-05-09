@@ -10,6 +10,8 @@ class UserUnit extends Model
 {
     use HasFactory;
 
+    protected $table = 'users_units';
+
     protected $fillable = [
         'user_id',
         'unit_id',

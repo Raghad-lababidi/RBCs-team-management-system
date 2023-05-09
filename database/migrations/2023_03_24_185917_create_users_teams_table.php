@@ -18,7 +18,7 @@ return new class extends Migration
             $table->id();
             $table->integer('points_count')->default(0);
             $table->string('job_title')->nullable();
-            $table->string('status')->default(UserTeamStatusEnum::Active);
+            $table->integer('status')->default(UserTeamStatusEnum::Active);
             $table->boolean('is_leader')->default(0);
 
             $table->unsignedBigInteger('user_id')

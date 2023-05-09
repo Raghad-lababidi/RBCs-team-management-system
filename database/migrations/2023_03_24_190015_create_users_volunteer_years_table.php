@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\UserVolunteerStatusEnum;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -26,7 +27,7 @@ return new class extends Migration
             ->on('volunteer_years')
             ->onDelete('cascade');
 
-            $table->string('status');
+            $table->integer('status')->default(UserVolunteerStatusEnum::Active);
             $table->timestamps();
         });
     }

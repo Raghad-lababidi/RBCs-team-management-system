@@ -26,11 +26,11 @@ class StoreTaskRequest extends FormRequest
     public function rules()
     {
         return [
+            'activity_id' => 'required|integer|exists:activities,id',
             'index' => 'required|integer',
             'type' => 'required|string',
             'days_needed_count' => 'required|integer',
             'note' => 'nullable|string',
-            'activity_id' => 'required|integer|exists:activities,id',
             'user_id' => 'nullable|integer|exists:users,id',
         ];
     }

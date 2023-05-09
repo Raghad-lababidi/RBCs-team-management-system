@@ -10,6 +10,8 @@ class UserTeam extends Model
 {
     use HasFactory;
 
+    protected $table = 'users_teams';
+
     protected $fillable = [
         'points_count',
         'job_title',

@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\UserUnitStatusEnum;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -26,7 +27,7 @@ return new class extends Migration
             ->on('units')
             ->onDelete('cascade');
 
-            $table->string('status');
+            $table->integer('status')->default(UserUnitStatusEnum::Active);
             $table->date('join_date');
             $table->date('leave_date')->nullable();
 

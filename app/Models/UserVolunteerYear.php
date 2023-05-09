@@ -10,6 +10,8 @@ class UserVolunteerYear extends Model
 {
     use HasFactory;
 
+    protected $table = 'users_volunteer_years';
+
     protected $fillable = [
         'user_id',
         'volunteer_year_id',
