@@ -55,5 +55,10 @@ Route::group(['prefix' => 'volunteer'], function () {
    
         });
 
+        //profile
+        Route::group(['prefix' => 'profile'], function () {
+              Route::post('change-password', [ResetPasswordController::class, 'change']);
+            });
+
     });
 });
