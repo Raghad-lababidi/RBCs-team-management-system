@@ -35,7 +35,7 @@ return new class extends Migration
             $table->string('password');
             $table->boolean('is_hold_volunteer_certificate')->default(0);
             
-            $table->unsignedBigInteger('faculty_id')
+            $table->unsignedBigInteger('faculty_id')->nullable()
             ->references('id')
             ->on('faculties')
             ->onDelete('cascade');

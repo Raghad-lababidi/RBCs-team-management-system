@@ -27,7 +27,8 @@ class StoreTeamRequest extends FormRequest
     {
         return [
             'name' => 'required|string',
-            'academic_year' => 'required|date',
+            'academic_year.0' => 'required|digits:4',
+            'academic_year.1' => 'required|digits:4',
             'subject_id' => 'required|exists:subjects,id',
             'member_ids' => 'nullable',
         ];
