@@ -21,9 +21,9 @@ return new class extends Migration
             $table->boolean('gender');
             $table->string('personal_image')->default('/images/avatar_image.png');
             $table->string('alternate_personal_image')->default('/images/avatar_image.png');
-            $table->date('university_statrt_date');
-            $table->date('graduation_date');
-            $table->date('volunteer_date');
+            $table->json('university_statrt_date');
+            $table->json('graduation_date');
+            $table->json('volunteer_date');
             $table->char('volunteer_semester', 1)->default(0);
             $table->longText('skills_and_talents')->nullable();
             $table->longText('experiences')->nullable();

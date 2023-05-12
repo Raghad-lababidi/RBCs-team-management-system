@@ -17,7 +17,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->integer('members_count')->default(0);
-            $table->string('academic_year');
+            $table->json('academic_year');
 
             $table->unsignedBigInteger('subject_id')
             ->references('id')

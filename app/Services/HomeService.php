@@ -24,7 +24,7 @@ class HomeService
 
         if(isset($user_team)) {
 
-            $data['total_activities'] = Activity::where('team_id', $user_team->team_id)->count();
+            $data['total_activities'] = Activity::where(' team_id', $user_team->team_id)->count();
 
             $data['todo_activities'] = Activity::where('team_id', $user_team->team_id)
             ->where('status', ActivityStatusEnum::ToDo)->count();
@@ -35,7 +35,7 @@ class HomeService
             $data['finish_activities'] = Activity::where('team_id', $user_team->team_id)
             ->where('status', ActivityStatusEnum::Finish)->count();
 
-            $data['cancel_activities'] = TActivity::where('team_id', $user_team->team_id)
+            $data['cancel_activities'] = Activity::where('team_id', $user_team->team_id)
             ->where('status', ActivityStatusEnum::Cancel)->count();
 
 
