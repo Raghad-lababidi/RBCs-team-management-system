@@ -12,7 +12,7 @@ class BonusService
 {
     public static function give($request)
     {
-        $user_team = UserTeam::where('user_id', $request->user_id)->first();
+        $user_team = UserTeam::where('user_id', $request->user_id)->where('team_id', $request->team_id)->first();
 
         $user_team->points_count += 1;
 
