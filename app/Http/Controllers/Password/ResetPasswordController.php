@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 
 use App\Http\Requests\Auth\ResetPasswordRequest;
 use App\Http\Requests\Auth\OtpCheckRequest;
+use App\Http\Requests\Auth\ChangePasswordRequest;
 use App\Services\PasswordService;
 use Otp;
 
@@ -44,7 +45,7 @@ class ResetPasswordController extends Controller
 
     }
 
-    public function change(Request $request){
+    public function change(ChangePasswordRequest $request){
         try {
             $check_password = PasswordService::check($request->old_password);
             if(!$check_password){
