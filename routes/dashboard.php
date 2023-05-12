@@ -110,6 +110,11 @@ Route::group(['prefix' => 'admin'], function () {
             Route::get('all', [FieldTypeController::class, 'all'])->name('get_all_field_types');//->middleware('can:get_all_field_types');
         });
 
+          //profile
+          Route::group(['prefix' => 'profile'], function () {
+            Route::post('change-password', [ResetPasswordController::class, 'change']);
+          });
+
     });
 
 });

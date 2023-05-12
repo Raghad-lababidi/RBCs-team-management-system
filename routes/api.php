@@ -8,8 +8,10 @@ use App\Http\Controllers\API\Team\BonusController;
 use App\Http\Controllers\API\Team\TeamController;
 use App\Http\Controllers\Password\ForgetPasswordController;
 use App\Http\Controllers\Password\ResetPasswordController;
+use App\Http\Controllers\API\Form\FormTypeController;
+use App\Http\Controllers\API\Form\FormController;
+use App\Http\Controllers\API\Form\FilledFormController;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Http\Request;
 
 /*
 |--------------------------------------------------------------------------
@@ -64,6 +66,20 @@ Route::group(['prefix' => 'volunteer'], function () {
         Route::group(['prefix' => 'bonus'], function () {
             Route::post('give', [BonusController::class, 'give'])->name('give_bonus');//->middleware('can:give_bonus');
         });
+
+        //Form 
+        Route::group(['prefix' => 'form'], function () {
+            Route::get('certificate-type', [FormTypeController::class, 'getCertificateType'])->name('certificate_type');//->middleware('can:certificate_type');
+            Route::get('certificate-forms', [FormController::class, 'getCertificateForm'])->name('certificate_forms');//->middleware('can:certificate_forms');
+            Route::get('show', [FormController::class, 'showForm'])->name('show_form');//->middleware('can:show_form');
+            Route::post('create', [FilledFormController::class, 'create'])->name('add_filled_form');//->middleware('can:add_filled_form');
+   
+        });
+
+        //profile
+        Route::group(['prefix' => 'profile'], function () {
+              Route::post('change-password', [ResetPasswordController::class, 'change']);
+            });
 
     });
 });

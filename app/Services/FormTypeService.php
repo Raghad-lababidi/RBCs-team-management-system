@@ -39,4 +39,12 @@ class FormTypeService
 
         return $data;
     }
+
+    public static function getCertificateType()
+    {
+        $ids=[4,5,6];
+        $types = FormType::select('id', 'name')->wherein('id', $ids)->get();
+
+        return $types;
+    }
 }

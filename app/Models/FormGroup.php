@@ -25,4 +25,12 @@ class FormGroup extends Model
     ];
 
     // Relations
+
+    public function form() {
+        return $this->belongsTo('App\Models\Form');
+    }
+
+    public function fields() {
+        return $this->hasMany('App\Models\FormField');
+    }
 }
