@@ -64,7 +64,7 @@ class TeamService
     {
         $data = [];
 
-        $team = Team::where('id', $request->team_id)->with('users')->first();
+        $team = Team::where('id', $request->team_id)->with('subject', 'users')->first();
 
         $data = $team;
 

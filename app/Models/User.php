@@ -66,4 +66,8 @@ class User extends Authenticatable
     ];
 
     // Relations
+    public function teams()
+    {
+        return $this->belongstoMany(Team::class,'users_teams');
+    }
 }

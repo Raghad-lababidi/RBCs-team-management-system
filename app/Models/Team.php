@@ -28,6 +28,11 @@ class Team extends Model
 
     public function users()
     {
-        return $this->belongstoMany(User::class,'users_teams');
+        return $this->belongstoMany(User::class,'users_teams', 'team_id', 'user_id')->withPivot(['job_title', 'status', 'is_leader', 'points_count']);
+    }
+
+    public function subject()
+    {
+        return $this->belongsto(Subject::class);
     }
 }

@@ -31,7 +31,7 @@ Route::group(['prefix' => 'volunteer'], function () {
     Route::post('password/otp-check', [ResetPasswordController::class, 'otpCheck']);
     Route::post('password/reset', [ResetPasswordController::class, 'passwordReset']);
 
-    // Route::group(['middleware' => ['auth:sanctum', 'abilities:volunteer-api'] ], function () {
+    Route::group(['middleware' => ['auth:sanctum', 'abilities:volunteer-api'] ], function () {
 
         //logout volunteer
         Route::post('logout', [AuthController::class, 'logout']);
@@ -65,5 +65,5 @@ Route::group(['prefix' => 'volunteer'], function () {
             Route::post('give', [BonusController::class, 'give'])->name('give_bonus');//->middleware('can:give_bonus');
         });
 
-    // });
+    });
 });

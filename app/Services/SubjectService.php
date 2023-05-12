@@ -42,13 +42,13 @@ class SubjectService
 
         isset($request->per_page)? $per_page = $request->per_page: $per_page = 8;
 
+        $subjects = Subject::with('faculty');
+
         if (isset($request->search)) {
             $search_keyword = $request->search;
             $subjects = Subject::where('name', 'LIKE', '%' . $search_keyword . '%');
-        } else {
-            $subjects = Subject::get();
-        }
-
+        } 
+        
         $subjects = $subjects->paginate($per_page);
 
         $data = $subjects;
