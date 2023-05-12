@@ -21,7 +21,7 @@ class Team extends Model
     ];
 
     protected $casts = [
-        
+        'academic_year' => 'json',
     ];
 
     // Relations

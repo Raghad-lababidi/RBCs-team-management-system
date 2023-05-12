@@ -24,7 +24,7 @@ return new class extends Migration
             $table->json('university_statrt_date');
             $table->json('graduation_date');
             $table->json('volunteer_date');
-            $table->char('volunteer_semester', 1)->default(0);
+            $table->char('volunteer_semester', 1)->default(1);
             $table->longText('skills_and_talents')->nullable();
             $table->longText('experiences')->nullable();
             $table->string('user_name')->uniqid();
