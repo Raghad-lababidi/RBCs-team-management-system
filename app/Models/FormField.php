@@ -29,4 +29,8 @@ class FormField extends Model
     public function options() {
         return $this->belongsToMany('App\Models\Option', 'options_form_fields', 'form_field_id', 'option_id');
     }
+
+    public function type() {
+        return $this->belongsTo('App\Models\FieldType','field_type_id');
+    }
 }

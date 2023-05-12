@@ -5,6 +5,9 @@ use App\Http\Controllers\API\Activity\TaskController;
 use App\Http\Controllers\API\Auth\AuthController;
 use App\Http\Controllers\Password\ForgetPasswordController;
 use App\Http\Controllers\Password\ResetPasswordController;
+use App\Http\Controllers\API\Form\FormTypeController;
+use App\Http\Controllers\API\Form\FormController;
+use App\Http\Controllers\API\Form\FilledFormController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -41,6 +44,15 @@ Route::group(['prefix' => 'volunteer'], function () {
         // Task
         Route::group(['prefix' => 'task'], function () {
             Route::post('create', [TaskController::class, 'create'])->name('add_task');//->middleware('can:add_task');
+        });
+
+        //Form 
+        Route::group(['prefix' => 'form'], function () {
+            Route::get('certificate-type', [FormTypeController::class, 'getCertificateType'])->name('certificate_type');//->middleware('can:certificate_type');
+            Route::get('certificate-forms', [FormController::class, 'getCertificateForm'])->name('certificate_forms');//->middleware('can:certificate_forms');
+            Route::get('show', [FormController::class, 'showForm'])->name('show_form');//->middleware('can:show_form');
+            Route::post('create', [FilledFormController::class, 'create'])->name('add_filled_form');//->middleware('can:add_filled_form');
+   
         });
 
     });

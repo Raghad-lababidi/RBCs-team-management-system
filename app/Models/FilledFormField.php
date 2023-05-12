@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class FilledFormField extends Model
 {
     use HasFactory;
+    protected $table = 'filled_forms_fields';
 
     protected $fillable = [
         'is_checked',
@@ -15,7 +16,7 @@ class FilledFormField extends Model
         'numeric_value',
         'date_time_value',
         'filled_form_id',
-        'form_filled_id',
+        'form_field_id',
         'selected_option_id',
     ];
 

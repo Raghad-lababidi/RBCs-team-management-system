@@ -3,7 +3,7 @@
 namespace App\Services\Form;
 use App\Models\Form;
 use App\Enums\FormStatusEnum;
-
+use Carbon\Carbon;
 /**
  * Class FormService
  * @package App\Services
@@ -29,5 +29,30 @@ class FormService
 
         return $form;
     } 
+
+    public static function getForm($id)
+    { 
+        $form=Form::with('groups.fields.type')
+            ->with('groups.fields.options')
+            ->select('id','name','description','image','expired_date')
+            ->find($id);
+
+        return $form;
+    } 
+
+    public static function getFormByType($type_id)
+    { 
+        $form=Form::where('form_type_id',$type_id)->latest()->first();
+
+        return $form;
+    } 
+
+    public static function formExpired($expired_date)
+    {
+    if (Carbon::parse($expired_date) < Carbon::now()) {
+        return true;
+    }
+    return false;
+    }
 
 }

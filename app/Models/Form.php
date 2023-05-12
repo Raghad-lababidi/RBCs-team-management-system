@@ -31,4 +31,8 @@ class Form extends Model
     ];
 
     // Relations
+
+    public function groups() {
+        return $this->hasMany('App\Models\FormGroup','form_id');
+    }
 }

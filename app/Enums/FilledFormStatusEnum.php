@@ -11,7 +11,7 @@ use BenSampo\Enum\Enum;
  */
 final class FilledFormStatusEnum extends Enum
 {
-    const OptionOne = 0;
-    const OptionTwo = 1;
-    const OptionThree = 2;
+    const Unacceptable = '0';
+    const Acceptable = '1';
+    const Waiting = '2';
 }
