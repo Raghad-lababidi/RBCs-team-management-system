@@ -24,12 +24,15 @@ class HomeService
 
         $year = date('Y');
 
-        $user_team = Team::whereRaw("JSON_EXTRACT(academic_year, '$.first_year') =".$year)
+      return  $user_team = Team::whereRaw("JSON_EXTRACT(academic_year, '$.first_year') =".$year)
         ->orWhereRaw("JSON_EXTRACT(academic_year, '$.second_year') =".$year)->orderBy('created_at', 'DESC')
         ->with(['users' => function($query) use ($user_id) { 
             $query->where('user_id', $user_id);
         }])->with('subject')->first();
 
+        if(!isset($user_team)) {
+            return false;
+        }
 
         $data['subject_name'] = $user_team->subject->name;
         
