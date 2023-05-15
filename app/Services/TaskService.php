@@ -37,7 +37,7 @@ class TaskService
         ]);
 
         return [];
-    } 
+    }
 
     public static function updateStatus($request)
     {
