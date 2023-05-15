@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\TeamStatusEnum;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -23,6 +24,8 @@ return new class extends Migration
             ->references('id')
             ->on('subjects')
             ->onDelete('cascade');
+
+            $table->integer('status')->default(TeamStatusEnum::Active);
 
 
             $table->timestamps();

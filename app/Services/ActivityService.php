@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Enums\ActivityStatusEnum;
+use App\Enums\TeamStatusEnum;
 use App\Models\Activity;
 use App\Models\UserTeam;
 
@@ -12,15 +13,23 @@ use App\Models\UserTeam;
  */
 class ActivityService
 {
-    public static function create($request)
+    public static function create($request, $leader_id)
     {
+        $team = UserTeam::where('user_id', $leader_id)
+        ->where('is_leader', 1)->where('status', TeamStatusEnum::Active)
+        ->orderBy('created_at', 'DESC')->first();
+
+        if(!$team) {
+            return false;
+        }
+
         Activity::create([
             'title' => $request->title,
             'description' => $request->description,
             'expected_start_date' => $request->expected_start_date,
             'expected_end_date' => $request->expected_end_date,
             'status' => ActivityStatusEnum::ToDo,
-            'team_id' => $request->team_id,
+            'team_id' => $team->id,
         ]);
 
         return [];

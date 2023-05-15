@@ -15,7 +15,13 @@ class ActivityController extends Controller
     public function create(StoreActivityRequest $request)
     {
         try {
-            $success = ActivityService::create($request);
+
+            $leader = auth()->user()->id; 
+            $success = ActivityService::create($request, $leader);
+
+            if(!$success) {
+                return $this->sendError('انت لست قائد فريق', 500);
+            }
 
             return $this->sendResponse('تمت الإضافة بنجاح', $success);
         } catch (Exception $e) {

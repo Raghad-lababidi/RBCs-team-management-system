@@ -14,6 +14,7 @@ class Team extends Model
         'members_count',
         'academic_year',
         'subject_id',
+        'status',
     ];
 
     protected $hidden = [
