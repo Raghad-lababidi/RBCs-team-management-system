@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Enums\ActivityStatusEnum;
 use App\Enums\TeamStatusEnum;
+use App\Enums\UserTeamStatusEnum;
 use App\Models\Activity;
 use App\Models\UserTeam;
 
@@ -16,7 +17,7 @@ class ActivityService
     public static function create($request, $leader_id)
     {
         $team = UserTeam::where('user_id', $leader_id)
-        ->where('is_leader', 1)->where('status', TeamStatusEnum::Active)
+        ->where('is_leader', 1)->where('status', UserTeamStatusEnum::Active)
         ->orderBy('created_at', 'DESC')->first();
 
         if(!$team) {
@@ -32,7 +33,7 @@ class ActivityService
             'team_id' => $team->id,
         ]);
 
-        return [];
+        return true;
     }
     
     public static function all($request, $user_id)
