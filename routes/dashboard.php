@@ -63,6 +63,7 @@ Route::group(['prefix' => 'admin'], function () {
             Route::post('create', [UnitController::class, 'create'])->name('add_unit');//->middleware('can:add_unit');
             Route::post('update', [UnitController::class, 'update'])->name('update_unit');//->middleware('can:update_unit');
             Route::get('all', [UnitController::class, 'all'])->name('get_all_units');//->middleware('can:get_all_units');
+            Route::get('all_without_paginate', [UnitController::class, 'getAllWithoutPagination'])->name('get_all_units_without_pagination');//->middleware('can:get_all_units_without_pagination');
         });
 
         // University

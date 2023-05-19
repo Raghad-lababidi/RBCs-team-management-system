@@ -28,7 +28,7 @@ class RoleService
 
         isset($request->name)? $role->update($request->only('name')): $role->name;
         isset($request->unit_id)? $role->unit_id = $request->unit_id : $role->unit_id;
-        $role->syncPermissions($request->get('permission'));
+        $role->syncPermissions($request->get('permissions'));
 
         $role->save();
 

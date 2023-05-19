@@ -52,4 +52,15 @@ class UnitService
         return $data;
     }
 
+    public static function allًWithoutPagination($request)
+    {
+        $data = [];
+
+        $units = Unit::all();
+
+        $data = $units;
+
+        return $data;
+    }
+
 }
