@@ -52,7 +52,7 @@ class HomeService
             $data['cancel_activities'] = Activity::where('team_id', $user_team->team_id)
             ->where('status', ActivityStatusEnum::Cancel)->count();
 
-            $data['doing_tasks'] = Task::join('activities', 'tasks.activity_id', '=', 'activities.id')
+            $data['doing_tasks'] = Task::leftjoin('activities', 'tasks.activity_id', '=', 'activities.id')
             ->where('activities.team_id', $user_team->team_id)->where('tasks.status', TaskStatusEnum::Doing)
             ->join('users', 'users.id', '=', 'tasks.user_id')
             ->select('tasks.id', 'activities.id', 'users.ar_full_name', 'activities.title', 'tasks.type')->get();
