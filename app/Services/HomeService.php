@@ -52,15 +52,15 @@ class HomeService
             $data['cancel_activities'] = Activity::where('team_id', $user_team->team_id)
             ->where('status', ActivityStatusEnum::Cancel)->count();
 
-            $data['doing_tasks'] = Task::leftjoin('activities', 'tasks.activity_id', '=', 'activities.id')
+            $data['doing_tasks'] = Task::join('activities', 'tasks.activity_id', '=', 'activities.id')
             ->where('activities.team_id', $user_team->team_id)->where('tasks.status', TaskStatusEnum::Doing)
-            ->join('users', 'users.id', '=', 'tasks.user_id')
-            ->select('tasks.id', 'activities.id', 'users.ar_full_name', 'activities.title', 'tasks.type')->get();
+            ->leftjoin('users', 'users.id', '=', 'tasks.user_id')
+            ->select('tasks.id', 'activities.id', 'users.id','users.ar_full_name', 'activities.title', 'tasks.type')->get();
 
             $data['finish_tasks'] = Task::join('activities', 'tasks.activity_id', '=', 'activities.id')
             ->where('activities.team_id', $user_team->team_id)->where('tasks.status', TaskStatusEnum::Finish)
-            ->join('users', 'users.id', '=', 'tasks.user_id')
-            ->select('tasks.id', 'activities.id', 'users.ar_full_name', 'activities.title', 'tasks.type')->get();
+            ->leftjoin('users', 'users.id', '=', 'tasks.user_id')
+            ->select('tasks.id', 'activities.id as activity_id', 'users.ar_full_name as user_name', 'activities.title as activity_title', 'tasks.type as task_type')->get();
         }
 
         return $data;
