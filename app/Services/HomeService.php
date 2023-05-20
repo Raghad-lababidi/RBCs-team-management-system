@@ -34,6 +34,7 @@ class HomeService
             return false;
         }
 
+        $data['team_id'] = $user_team->team_id;
         $data['subject_name'] = $user_team->subject_name;
         
         if(isset($user_team)) {

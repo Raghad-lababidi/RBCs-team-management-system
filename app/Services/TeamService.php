@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Team;
+use App\Models\UserTeam;
 
 /**
  * Class TeamService
@@ -84,14 +85,20 @@ class TeamService
         return $data;
     }
 
-    public static function details($request)
+    public static function details($team_id)
     {
         $data = [];
-
-        $team = Team::where('id', $request->team_id)->with('subject', 'users')->first();
-
+        $team = Team::where('id', $team_id)->with('subject', 'users')->first();
         $data = $team;
+        return $data;
+    }
 
+    public static function getMembers($team_id)
+    {
+        $data = [];
+        $teamMembers = UserTeam::where('team_id', $team_id)->join('users', 'users_teams.user_id', '=', 'users.id')
+        ->select('users.id as user_id', 'users.ar_full_name as user_name')->get();
+        $data = $teamMembers;
         return $data;
     }
 }

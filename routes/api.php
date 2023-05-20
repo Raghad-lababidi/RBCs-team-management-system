@@ -55,6 +55,7 @@ Route::group(['prefix' => 'volunteer'], function () {
         // Team
         Route::group(['prefix' => 'team'], function () {
             Route::get('details', [TeamController::class, 'getDetails'])->name('get_details');//->middleware('can:get_details');
+            Route::get('members', [TeamController::class, 'getMembers'])->name('get_members');//->middleware('can:get_members');
         });
 
         // Home
