@@ -27,4 +27,12 @@ class FilledForm extends Model
     ];
 
     // Relations
+
+    public function fields() {
+        return $this->hasMany('App\Models\FilledFormField', 'filled_form_id');
+    }
+
+    public function user() {
+        return $this->belongsTo('App\Models\User','user_id');
+    }
 }

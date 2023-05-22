@@ -70,4 +70,16 @@ class User extends Authenticatable
     {
         return $this->belongstoMany(Team::class,'users_teams');
     }
+
+    public function filledForms() {
+        return $this->hasMany('App\Models\FilledForm', 'user_id');
+    }
+
+    public function warnings() {
+        return $this->hasMany('App\Models\Warning', 'user_id');
+    }
+
+    public function documents() {
+        return $this->hasMany('App\Models\Document', 'user_id');
+    }
 }
