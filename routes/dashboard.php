@@ -14,6 +14,7 @@ use App\Http\Controllers\Dashboard\Form\FieldTypeController;
 use App\Http\Controllers\Dashboard\University\TeamController;
 use App\Http\Controllers\Password\ForgetPasswordController;
 use App\Http\Controllers\Password\ResetPasswordController;
+use App\Http\Controllers\Dashboard\Form\FilledFormController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -104,6 +105,11 @@ Route::group(['prefix' => 'admin'], function () {
         // Form
         Route::group(['prefix' => 'form'], function () {
             Route::post('create', [FormController::class, 'create'])->name('add_form');//->middleware('can:add_form');
+            Route::get('replies', [FilledFormController::class, 'show'])->name('form_replies');//->middleware('can:form_replies');
+            Route::post('update-status', [FormController::class, 'updateStatus'])->name('update_form_status');//->middleware('can:update_form_status');
+            Route::get('templates', [FormController::class, 'getTemplateForms'])->name('template_forms');//->middleware('can:template_forms');
+            Route::post('update-template', [FormController::class, 'updateTemplate'])->name('update_form_template');//->middleware('can:update_form_template');
+            Route::post('reply/update-status', [FilledFormController::class, 'updateStatus'])->name('update_reply_status');//->middleware('can:update_reply_status');
         });
 
         // Field Type

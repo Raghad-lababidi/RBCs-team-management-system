@@ -3,6 +3,7 @@
 namespace App\Services\Form;
 use App\Models\FilledForm;
 use App\Enums\FilledFormStatusEnum;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Class FilledFormService
@@ -22,4 +23,26 @@ class FilledFormService
 
         return $filled_form;
     } 
+
+    public static function replies($form_id)
+    { 
+        $filled_forms = FilledForm::with(['fields.formField'])
+        ->with('fields.option')->with(['fields'])->with(['user' =>function($query){
+            $query->select('id','ar_full_name');
+        }])
+        ->where('form_id',$form_id)->get();
+
+        return $filled_forms;
+    }
+
+    public static function updateStatus($request)
+    {
+        $task = FilledForm::where('id', $request->filled_form_id)->first();
+
+        $task->status = FilledFormStatusEnum::getStatus($request->new_status);
+        
+        $task->save();
+
+        return [];
+    }
 }

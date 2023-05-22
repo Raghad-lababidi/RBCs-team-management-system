@@ -47,4 +47,37 @@ class FormController extends Controller
             return $this->sendError('حدث خطأ ما أثناء الإضافة، الرجاء تحديث الصفحة والمحاولة مجدداً أو تواصل مع الإدارة', 500);
         }
     }
+
+    public function updateStatus(Request $request)
+    {
+        try {
+            $success = FormService::updateStatus($request);
+
+            return $this->sendResponse('تم التعديل بنجاح', $success);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ في التعديل، الرجاء المحاولة مجددا', 500);
+        }
+    }
+
+    public function getTemplateForms(Request $request)
+    {
+        try {
+            $data = FormService::getTemplateForms();
+
+            return $this->sendResponse('', $data);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
+        }
+    }
+
+    public function updateTemplate(Request $request)
+    {
+        try {
+            $success = FormService::updateTemplate($request);
+
+            return $this->sendResponse('تم التعديل بنجاح', $success);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ في التعديل، الرجاء المحاولة مجددا', 500);
+        }
+    }
 }

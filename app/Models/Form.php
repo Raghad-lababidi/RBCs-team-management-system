@@ -35,4 +35,8 @@ class Form extends Model
     public function groups() {
         return $this->hasMany('App\Models\FormGroup','form_id');
     }
+
+    public function filledForms() {
+        return $this->hasMany('App\Models\FilledForm', 'form_ids');
+    }
 }
