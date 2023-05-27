@@ -5,7 +5,7 @@ use App\Models\User;
 use App\Models\UserTeam;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
-use App\Services\ImageService;
+use App\Services\FileService;
 
 /**
  * Class UserService
@@ -21,10 +21,10 @@ class UserService
         if (isset($request->image)) {
             $old_profile_image = $user->personal_image;
             if ($user->personal_image!= null) {
-                $new_profile_image = ImageService::update_image($request->file('image'), $old_profile_image, 'Profile');
+                $new_profile_image = FileService::update_file($request->file('image'), $old_profile_image, 'images/profile');
                 $user->personal_image = $new_profile_image;
             } else {
-                $new_profile_image = ImageService::upload_image($request->file('image'), 'Profile');
+                $new_profile_image = FileService::upload_file($request->file('image'), 'images/profile');
                 $user->personal_image = $new_profile_image;
             }
         }
@@ -52,6 +52,12 @@ class UserService
         return $warnings;
     }
 
+   public static function getHonorings()
+    {
+        $honorings =Auth::user()->honorings;
+
+        return $honorings;
+    }
 
     public static function getDocuments()
     {

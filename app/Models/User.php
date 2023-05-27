@@ -80,6 +80,10 @@ class User extends Authenticatable
         return $this->hasMany('App\Models\Warning', 'user_id');
     }
 
+    public function honorings() {
+        return $this->hasMany('App\Models\Honoring', 'user_id');
+    }
+
     public function documents() {
         return $this->hasMany('App\Models\Document', 'user_id');
     }

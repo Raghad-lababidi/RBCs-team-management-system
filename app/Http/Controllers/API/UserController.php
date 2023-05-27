@@ -24,9 +24,10 @@ class UserController extends Controller
         try {
            $data=[];
             $data['information'] = UserService::getInfo();
-            $data['warnings'] = UserService::getwarnings();
-            $data['documents'] = UserService::getdocuments();
             $data['bouns'] = UserService::getBouns();
+            $data['warnings'] = UserService::getWarnings();
+            $data['documents'] = UserService::getDocuments();
+            $data['honorings'] = UserService::getHonorings();
 
             return $this->sendResponse('',$data);
         } catch (Exception $e) {

@@ -47,6 +47,16 @@ class FormController extends Controller
             return $this->sendError('حدث خطأ ما أثناء الإضافة، الرجاء تحديث الصفحة والمحاولة مجدداً أو تواصل مع الإدارة', 500);
         }
     }
+    public function getForms(Request $request)
+    {
+        try {
+            $data = FormService::all($request);
+
+            return $this->sendResponse('', $data);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
+        }
+    }
 
     public function updateStatus(Request $request)
     {
