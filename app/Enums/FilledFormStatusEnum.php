@@ -11,9 +11,9 @@ use BenSampo\Enum\Enum;
  */
 final class FilledFormStatusEnum extends Enum
 {
-    const Unacceptable = '0';
-    const Acceptable = '1';
-    const Waiting = '2';
+    const Unacceptable = 0;
+    const Acceptable = 1;
+    const Waiting = 2;
 
     public static function getStatus($type)
 {

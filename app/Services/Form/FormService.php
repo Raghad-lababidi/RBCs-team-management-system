@@ -4,7 +4,7 @@ namespace App\Services\Form;
 use App\Models\Form;
 use App\Enums\FormStatusEnum;
 use Carbon\Carbon;
-use App\Services\ImageService;
+use App\Services\FileService;
 /**
  * Class FormService
  * @package App\Services
@@ -14,7 +14,7 @@ class FormService
     public static function create($request)
     {
         if(isset($request->image)){
-            $new_form_image = ImageService::upload_image($request->file('image'), 'images/Form');
+            $new_form_image = FileService::upload_file($request->file('image'), 'images/Form');
         }
         
         $form=Form::create([
@@ -30,6 +30,32 @@ class FormService
 
         return $form;
     } 
+    
+    public static function all($request)
+    { 
+        $data = [];
+
+        isset($request->per_page)? $per_page = $request->per_page: $per_page = 8;
+
+        $forms =Form::latest();
+        
+        if(isset($request->search)){
+        $search_keyword = $request->search;
+        $forms->where('name', 'LIKE', '%' . $search_keyword . '%');  
+        } 
+
+        if(isset($request->status)){  
+            $forms->where('status',$request->status);
+        }
+        if(isset($request->type)){  
+            $forms->where('form_type_id',$request->type);
+        }
+        $forms = $forms->paginate($per_page);
+        $data = $forms;
+
+        return $data;
+
+    }
 
     public static function getForm($id)
     { 
@@ -50,7 +76,7 @@ class FormService
 
     public static function formExpired($expired_date)
     {
-    if (Carbon::parse($expired_date) < Carbon::now()) {
+    if (Carbon::parse($expired_date) < Carbon::now() && $expired_date!=null) {
         return true;
     }
     return false;

@@ -20,6 +20,7 @@ class User extends Authenticatable
      *
      * @var array<int, string>
      */
+    protected $guard_name = 'sanctum';
     protected $fillable = [
         'uuid',
         'ar_full_name',
@@ -77,6 +78,10 @@ class User extends Authenticatable
 
     public function warnings() {
         return $this->hasMany('App\Models\Warning', 'user_id');
+    }
+
+    public function honorings() {
+        return $this->hasMany('App\Models\Honoring', 'user_id');
     }
 
     public function documents() {

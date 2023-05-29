@@ -14,7 +14,17 @@ class FilledFormController extends Controller
     public function show(Request $request)
     {
         try {
-            $filled_forms = FilledFormService::replies($request->form_id);
+            $filled_form = FilledFormService::show($request->filled_id);
+            return $this->sendResponse('',$filled_form);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
+        }
+    }
+
+    public function replies(Request $request)
+    {
+        try {
+            $filled_forms = FilledFormService::replies($request);
             return $this->sendResponse('',$filled_forms);
         } catch (Exception $e) {
             return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
