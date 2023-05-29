@@ -14,7 +14,7 @@ class FormService
     public static function create($request)
     {
         if(isset($request->image)){
-            $new_form_image = FileService::upload_file($request->file('image'), 'images/Form');
+            $new_form_image = FileService::upload_file($request->file('image'), 'Form_images');
         }
         
         $form=Form::create([

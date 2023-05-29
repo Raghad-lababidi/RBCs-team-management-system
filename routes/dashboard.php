@@ -16,6 +16,7 @@ use App\Http\Controllers\Password\ForgetPasswordController;
 use App\Http\Controllers\Password\ResetPasswordController;
 use App\Http\Controllers\Dashboard\Form\FilledFormController;
 use App\Http\Controllers\Dashboard\DocumentController;
+use App\Http\Controllers\Dashboard\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -129,6 +130,13 @@ Route::group(['prefix' => 'admin'], function () {
         Route::group(['prefix' => 'document'], function () {
           Route::post('create', [DocumentController::class, 'create'])->name('add_document');//->middleware('can:add_document');
           Route::get('all', [DocumentController::class, 'all'])->name('get_documents');//->middleware('can:get_documents');
+       });
+
+         //User
+        Route::group(['prefix' => 'user'], function () {
+          Route::post('give-role', [UserController::class, 'giveRole'])->name('give_role');//->middleware('can:give_role');
+          Route::post('remove-role', [UserController::class, 'removeRole'])->name('remove_role');//->middleware('can:remove_role');
+          Route::get('roles', [UserController::class, 'getRoles'])->name('get_roles');//->middleware('can:get_roles');
        });
     });
 

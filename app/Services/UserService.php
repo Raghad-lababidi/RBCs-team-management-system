@@ -6,6 +6,7 @@ use App\Models\UserTeam;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use App\Services\FileService;
+use Carbon\Carbon;
 
 /**
  * Class UserService
@@ -13,6 +14,33 @@ use App\Services\FileService;
  */
 class UserService
 {
+    
+    public static function create($request)
+    {
+      
+        $uuid = $request->university_id;
+
+        $user=User::create([
+            'uuid' => $uuid,
+            'ar_full_name' => $request->ar_full_name,
+            'en_full_name' => $request->en_full_name,
+            'gender' => $request->gender,
+            'university_statrt_date' => $request->university_statrt_date,
+            'graduation_date' => $request->graduation_date,      
+            'volunteer_date' => Carbon::now(),  
+            'volunteer_semester' => $request->volunteer_semester,
+            'skills_and_talents' => $request->skills_and_talents, 
+            'experiences' => $request->experiences, 
+            'user_name' => $request->user_name, 
+            'mobile_phone' => $request->mobile_phone, 
+            'facebook_account' => $request->facebook_account,
+            'email' => $request->email,
+            'password' => $request->password,
+            'faculty_id' => $request->faculty_id,
+             
+        ]);
+        return [];
+    }
 
     public static function updatePhoto($request)
     {
@@ -21,10 +49,10 @@ class UserService
         if (isset($request->image)) {
             $old_profile_image = $user->personal_image;
             if ($user->personal_image!= null) {
-                $new_profile_image = FileService::update_file($request->file('image'), $old_profile_image, 'images/profile');
+                $new_profile_image = FileService::update_file($request->file('image'), $old_profile_image, 'profile_images');
                 $user->personal_image = $new_profile_image;
             } else {
-                $new_profile_image = FileService::upload_file($request->file('image'), 'images/profile');
+                $new_profile_image = FileService::upload_file($request->file('image'), 'profile_images');
                 $user->personal_image = $new_profile_image;
             }
         }
@@ -76,4 +104,32 @@ class UserService
 
         return $bonus;
     }
+
+    public static function giveRole($request)
+    {
+        $user = User::where('id',$request->user_id)->first();
+        $user->assignRole($request->role_name);
+        $user->save();
+
+        return [];
+    }
+
+    public static function removeRole($request)
+    {
+        $user = User::where('id',$request->user_id)->first();
+        $user->removeRole($request->role_name);
+        $user->save();
+        
+        return [];
+    }
+
+    public static function getRoles($request)
+    {
+        $data=[];
+        $user = User::where('id',$request->user_id)->first();
+        $data['roles'] = $user->getRoleNames();
+        
+        return $data;
+    }
+
 }
