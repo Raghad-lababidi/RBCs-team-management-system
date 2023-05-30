@@ -33,6 +33,17 @@ class ActivityService
             'team_id' => $team->id,
         ]);
 
+        $member_ids = UserTeam::where('team_id', $team->id)->select('user_id')->get();
+        
+        $leader_name = User::where('id', $leader_id)->select('id', 'ar_full_name')->first();
+        
+        $users = User::whereIn('id', $member_ids)->select('id', 'fcm_token')->get();
+        $notification_title = "وظيفة جديدة";
+        $notification_body = " قام قائد فريق".$leader_name." بإضافة وظيفة جديدة";
+
+        // Send notification to team members
+        NotificationService::sendToSomeUsers($users, $notification_title, $notification_body);
+
         return true;
     }
     
