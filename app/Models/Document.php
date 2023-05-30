@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\DocumentTypeEnum;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\User;
 
 class Document extends Model
 {
@@ -28,4 +29,9 @@ class Document extends Model
     ];
 
     // Relations
+    
+    public function user()
+    {
+        return $this->belongsto(User::class);
+    }
 }

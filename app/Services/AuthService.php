@@ -20,6 +20,7 @@ class AuthService
                 $volunteer = Auth::guard('volunteer-api')->user();
                
                 $data['token'] = $volunteer->createToken('MyApp', ['volunteer-api'])->plainTextToken;
+                $data['role'] = $volunteer->getRoleNames();
                 $result['data']=$data;
 
                 if (!$data['token']){
@@ -45,6 +46,7 @@ class AuthService
                 $admin = Auth::guard('admin-api')->user();
                
                 $data['token'] = $admin->createToken('MyApp', ['admin-api'])->plainTextToken;
+                $data['role'] = $admin->getRoleNames();
                 $result['data']=$data;
 
                 if (!$data['token']){

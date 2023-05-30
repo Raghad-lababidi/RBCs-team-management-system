@@ -4,6 +4,7 @@ namespace App\Services\Form;
 use App\Models\Form;
 use App\Enums\FormStatusEnum;
 use Carbon\Carbon;
+use App\Services\FileService;
 /**
  * Class FormService
  * @package App\Services
@@ -13,13 +14,13 @@ class FormService
     public static function create($request)
     {
         if(isset($request->image)){
-            $path = Storage::disk('public')->put('images/Forms', $request->image);
+            $new_form_image = FileService::upload_file($request->file('image'), 'Form_images');
         }
         
         $form=Form::create([
             'name' => $request->name,
             'description' => isset($request->description)? $request->description : null,
-            'image' => isset($path)? $path : null,
+            'image' => isset($new_form_image )? $new_form_image: null,
             'status' => FormStatusEnum::Active(),
             'is_template' => $request->is_template,
             'expired_date' => isset($request->expired_date)? $request->expired_date : null,
@@ -29,6 +30,32 @@ class FormService
 
         return $form;
     } 
+    
+    public static function all($request)
+    { 
+        $data = [];
+
+        isset($request->per_page)? $per_page = $request->per_page: $per_page = 8;
+
+        $forms =Form::latest();
+        
+        if(isset($request->search)){
+        $search_keyword = $request->search;
+        $forms->where('name', 'LIKE', '%' . $search_keyword . '%');  
+        } 
+
+        if(isset($request->status)){  
+            $forms->where('status',$request->status);
+        }
+        if(isset($request->type)){  
+            $forms->where('form_type_id',$request->type);
+        }
+        $forms = $forms->paginate($per_page);
+        $data = $forms;
+
+        return $data;
+
+    }
 
     public static function getForm($id)
     { 
@@ -49,10 +76,39 @@ class FormService
 
     public static function formExpired($expired_date)
     {
-    if (Carbon::parse($expired_date) < Carbon::now()) {
+    if (Carbon::parse($expired_date) < Carbon::now() && $expired_date!=null) {
         return true;
     }
     return false;
+    }
+
+    public static function updateStatus($request)
+    {
+        $task = Form::where('id', $request->form_id)->first();
+
+        $task->status = FormStatusEnum::getStatus($request->new_status);
+        
+        $task->save();
+
+        return [];
+    }
+
+    public static function getTemplateForms()
+    { 
+        $forms=Form::select('id','name')->where('is_template',1)->get();
+
+        return $forms;
+    }
+
+    public static function updateTemplate($request)
+    {
+        $form = Form::where('id', $request->form_id)->first();
+
+        $form->is_template = $request->new_status;
+        
+        $form->save();
+
+        return [];
     }
 
 }

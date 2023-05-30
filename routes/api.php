@@ -11,6 +11,7 @@ use App\Http\Controllers\Password\ResetPasswordController;
 use App\Http\Controllers\API\Form\FormTypeController;
 use App\Http\Controllers\API\Form\FormController;
 use App\Http\Controllers\API\Form\FilledFormController;
+use App\Http\Controllers\API\UserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -80,6 +81,8 @@ Route::group(['prefix' => 'volunteer'], function () {
         //profile
         Route::group(['prefix' => 'profile'], function () {
               Route::post('change-password', [ResetPasswordController::class, 'change']);
+              Route::post('change-photo', [UserController::class, 'updatePhoto']);
+              Route::get('show', [UserController::class, 'getProfile']);
             });
 
     });

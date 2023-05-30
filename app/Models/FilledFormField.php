@@ -29,4 +29,16 @@ class FilledFormField extends Model
     ];
 
     // Relations
+
+    public function filledForm() {
+        return $this->belongsTo('App\Models\FilledForm', 'filled_form_id');
+    }
+
+    public function formField() {
+        return $this->belongsTo('App\Models\FormField', 'form_field_id');
+    }
+
+    public function option() {
+        return $this->belongsTo('App\Models\Option', 'selected_option_id');
+    }
 }
