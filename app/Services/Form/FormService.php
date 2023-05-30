@@ -5,6 +5,7 @@ use App\Models\Form;
 use App\Enums\FormStatusEnum;
 use Carbon\Carbon;
 use App\Services\FileService;
+use Illuminate\Support\Facades\Auth;
 /**
  * Class FormService
  * @package App\Services
@@ -25,7 +26,7 @@ class FormService
             'is_template' => $request->is_template,
             'expired_date' => isset($request->expired_date)? $request->expired_date : null,
             'form_type_id' => $request->form_type_id,
-            'user_id' => $request->user_id,
+            'user_id' => Auth::user()->id,
         ]);
 
         return $form;
