@@ -87,4 +87,8 @@ class User extends Authenticatable
     public function documents() {
         return $this->hasMany('App\Models\Document', 'user_id');
     }
+
+    public function faculty() {
+        return $this->belongsto('App\Models\Faculty', 'faculty_id');
+    }
 }

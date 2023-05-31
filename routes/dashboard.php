@@ -136,6 +136,8 @@ Route::group(['prefix' => 'admin'], function () {
           Route::post('give-role', [UserController::class, 'giveRole'])->name('give_role');//->middleware('can:give_role');
           Route::post('remove-role', [UserController::class, 'removeRole'])->name('remove_role');//->middleware('can:remove_role');
           Route::get('roles', [UserController::class, 'getRoles'])->name('get_roles');//->middleware('can:get_roles');
+          Route::get('all', [UserController::class, 'all'])->name('get_all_users');//->middleware('can:get_all_users');
+          Route::get('account', [UserController::class, 'getAccount'])->name('get_user_account');//->middleware('can:get_user_account');
        });
     });
 
