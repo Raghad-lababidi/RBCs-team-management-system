@@ -90,4 +90,15 @@ class FormController extends Controller
             return $this->sendError('هناك خطأ في التعديل، الرجاء المحاولة مجددا', 500);
         }
     }
+
+    public function showForm(Request $request)
+    {
+        try {
+            $form = FormService::getForm($request->id);
+    
+            return $this->sendResponse('', $form);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
+        }
+    }
 }

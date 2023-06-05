@@ -108,6 +108,7 @@ Route::group(['prefix' => 'admin'], function () {
         Route::group(['prefix' => 'form'], function () {
             Route::post('create', [FormController::class, 'create'])->name('add_form');//->middleware('can:add_form');
             Route::get('all', [FormController::class, 'getForms'])->name('get_forms');//->middleware('can:get_forms');
+            Route::get('show', [FormController::class, 'showForm'])->name('show_form');//->middleware('can:show_form');
             Route::get('replies', [FilledFormController::class, 'replies'])->name('form_replies');//->middleware('can:form_replies');
             Route::get('show-reply', [FilledFormController::class, 'show'])->name('show_reply');//->middleware('can:show_reply');
             Route::post('update-status', [FormController::class, 'updateStatus'])->name('update_form_status');//->middleware('can:update_form_status');
@@ -137,6 +138,8 @@ Route::group(['prefix' => 'admin'], function () {
           Route::post('give-role', [UserController::class, 'giveRole'])->name('give_role');//->middleware('can:give_role');
           Route::post('remove-role', [UserController::class, 'removeRole'])->name('remove_role');//->middleware('can:remove_role');
           Route::get('roles', [UserController::class, 'getRoles'])->name('get_roles');//->middleware('can:get_roles');
+          Route::get('all', [UserController::class, 'all'])->name('get_all_users');//->middleware('can:get_all_users');
+          Route::get('account', [UserController::class, 'getAccount'])->name('get_user_account');//->middleware('can:get_user_account');
        });
     });
 

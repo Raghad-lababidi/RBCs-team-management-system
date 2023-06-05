@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use App\Services\FileService;
 use Carbon\Carbon;
+use App\Enums\SemesterEnum;
 
 /**
  * Class UserService
@@ -40,6 +41,56 @@ class UserService
              
         ]);
         return [];
+    }
+
+    public static function all($request)
+    {
+        $data=[];
+        isset($request->per_page)? $per_page = $request->per_page: $per_page = 8;
+        $users = User::with(['faculty.university' =>function($query){
+            $query->select('id','name','city');
+        }])->with(['faculty' =>function($query){
+            $query->select('id','name','university_id');
+        }])->select('id', 'ar_full_name','uuid','volunteer_date','faculty_id');
+          
+        if(isset($request->search)){
+            $search_keyword = $request->search;
+            $users->where('ar_full_name', 'LIKE', '%' . $search_keyword . '%');
+        } 
+    
+        if(isset($request->faculty)){  
+            $users->where('faculty_id',$request->faculty);
+        }
+        if(isset($request->university)){  
+            $university_id = $request->university;
+            $users->whereHas('faculty.university', function ($query)use($university_id){
+                $query->where('id', $university_id);
+            });
+        }
+        if(isset($request->sort_order)){
+            $users->orderBY('volunteer_date',$request->sort_order);
+        }
+
+        $users = $users->paginate($per_page);
+        $data = $users;
+        
+        return $data;
+    }
+
+    public static function getAccount($request)
+    {
+        $data=[];
+        $user = User::with(['faculty.university' =>function($query){
+            $query->select('id','name','city');
+        }])
+        ->with(['faculty' =>function($query){
+            $query->select('id','name','university_id');
+        }])
+        ->where('id', $request->user_id)
+        ->with('warnings','honorings','documents')->first();
+       $data = $user;
+   
+        return $data;
     }
 
     public static function updatePhoto($request)

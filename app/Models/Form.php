@@ -39,4 +39,8 @@ class Form extends Model
     public function filledForms() {
         return $this->hasMany('App\Models\FilledForm', 'form_ids');
     }
+
+    public function formType() {
+        return $this->belongsTo('App\Models\FormType');
+    }
 }

@@ -5,12 +5,15 @@ namespace App\Http\Controllers\Dashboard;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Services\DocumentService;
+use App\Services\Form\FilledFormService;
 
 class DocumentController extends Controller
 {
     public function create(Request $request)
     {
         try {
+
+            $status = FilledFormService::updateStatus($request);
             $success = DocumentService::create($request);
 
             return $this->sendResponse('تمت الإضافة بنجاح', $success);
