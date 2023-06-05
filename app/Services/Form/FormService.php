@@ -23,7 +23,7 @@ class FormService
             'description' => isset($request->description)? $request->description : null,
             'image' => isset($new_form_image )? $new_form_image: null,
             'status' => FormStatusEnum::Active(),
-            'is_template' => $request->is_template,
+            'is_template' => isset($request->is_template)?$request->is_template: 0,
             'expired_date' => isset($request->expired_date)? $request->expired_date : null,
             'form_type_id' => $request->form_type_id,
             'user_id' => Auth::user()->id,
@@ -62,7 +62,6 @@ class FormService
     { 
         $form=Form::with('groups.fields.type')
             ->with('groups.fields.options')
-            ->select('id','name','description','image','expired_date')
             ->find($id);
 
         return $form;
@@ -96,7 +95,7 @@ class FormService
 
     public static function getTemplateForms()
     { 
-        $forms=Form::select('id','name')->where('is_template',1)->get();
+        $forms=Form::with('formType')->select('id','name','form_type_id')->where('is_template',1)->get()->groupBy('form_type_id');
 
         return $forms;
     }

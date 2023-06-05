@@ -107,6 +107,7 @@ Route::group(['prefix' => 'admin'], function () {
         Route::group(['prefix' => 'form'], function () {
             Route::post('create', [FormController::class, 'create'])->name('add_form');//->middleware('can:add_form');
             Route::get('all', [FormController::class, 'getForms'])->name('get_forms');//->middleware('can:get_forms');
+            Route::get('show', [FormController::class, 'showForm'])->name('show_form');//->middleware('can:show_form');
             Route::get('replies', [FilledFormController::class, 'replies'])->name('form_replies');//->middleware('can:form_replies');
             Route::get('show-reply', [FilledFormController::class, 'show'])->name('show_reply');//->middleware('can:show_reply');
             Route::post('update-status', [FormController::class, 'updateStatus'])->name('update_form_status');//->middleware('can:update_form_status');
