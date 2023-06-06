@@ -57,4 +57,15 @@ class TaskService
         return [];
     }
 
+    public static function completeTask($task_id, $note = null)
+    {
+        $task = Task::where('id', $request->task_id)->first();
+
+        $task->status = TaskStatusEnum::Finish;
+        $task->note = isset($note) ? $note : null;
+        
+        $task->save();
+
+        return [];
+    }
 }

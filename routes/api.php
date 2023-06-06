@@ -50,7 +50,7 @@ Route::group(['prefix' => 'volunteer'], function () {
         Route::group(['prefix' => 'task'], function () {
             Route::post('create', [TaskController::class, 'create'])->name('add_task');//->middleware('can:add_task');
             Route::post('update-status', [TaskController::class, 'updateStatus'])->name('update_task_status');//->middleware('can:update_task_status');
-
+            Route::post('complete', [TaskController::class, 'completeTask'])->name('complete_task');//->middleware('can:complete_task');
         });
 
         // Team
