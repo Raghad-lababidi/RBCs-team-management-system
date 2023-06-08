@@ -14,15 +14,11 @@ return new class extends Migration
     public function up()
     {
         Schema::create('faculties', function (Blueprint $table) {
-            $table->id();
+            // $table->id();
+            $table->integer('id');
+            $table->primary('id');
             $table->string('name');
             $table->date('join_date')->nullable();
-
-            $table->unsignedBigInteger('university_id')
-            ->references('id')
-            ->on('universities')
-            ->onDelete('cascade');
-
             $table->timestamps();
         });
     }

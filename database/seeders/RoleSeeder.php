@@ -16,8 +16,22 @@ class RoleSeeder extends Seeder
      */
     public function run()
     {
-        $role = Role::create(['name' => 'Super Admin']);
+        Role::create(['name' => 'البورد']);
         $permissions = Permission::pluck('id','id')->all();
         $role->syncPermissions($permissions);
+
+        Role::create(['name' => 'مدير موارد بشرية على مستوى محافظة']);
+
+        Role::create(['name' => 'مدير موارد بشرية على مستوى كلية']);
+
+        Role::create(['name' => 'مدير شهادات']);
+
+        Role::create(['name' => 'مجلس إدارة']);
+
+        Role::create(['name' => 'قائد فريق']);
+
+        Role::create(['name' => 'كرية']);
+
+
     }
 }

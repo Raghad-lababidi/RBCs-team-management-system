@@ -28,7 +28,6 @@ class StoreFacultyRequest extends FormRequest
         return [
             'name' => 'required|string',
             'join_date' => 'required|date',
-            'university_id' => 'required|exists:universities,id',
         ];
     }
 

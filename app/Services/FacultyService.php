@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use App\Models\Faculty;
+use App\Models\UniversityFaculty;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Class FacultyService
@@ -12,10 +14,12 @@ class FacultyService
 {
     public static function create($request)
     {
+        $last_id = DB::table('faculties')->orderBy('id', 'DESC')->first()->id;
+
         Faculty::create([
+            'id' => $last_id+1,
             'name' => $request->name,
             'join_date' => $request->join_date,
-            'university_id' => $request->university_id,
         ]);
 
         return [];
@@ -27,7 +31,6 @@ class FacultyService
 
         $faculty->name = isset($request->name)?$request->name : $faculty->name;
         $faculty->join_date = isset($request->join_date)?$request->join_date : $faculty->join_date;
-        $faculty->university_id = isset($request->university_id)?$request->university_id : $faculty->university_id;
         
         $faculty->save();
 
@@ -40,7 +43,10 @@ class FacultyService
 
         isset($request->per_page)? $per_page = $request->per_page: $per_page = 8;
 
-        $faculties = Faculty::with('subjects');
+
+        UniversityFaculty::join('universities', 'universities.id', '=', 'university_faculties.university_ids')
+        ->join('faculties', 'faculties.id', '=', 'university_faculties.faculty_id')
+        ->select('university_faculties.university_id', 'university_faculties.faculty_id', 'universities.name', 'faculties.name', 'faculties.join_date');
 
         if (isset($request->search)) {
             $search_keyword = $request->search;
