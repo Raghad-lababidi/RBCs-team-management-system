@@ -40,4 +40,26 @@ class UserController extends Controller
             return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
         }
     }
+
+    public function all(Request $request)
+    {
+        try {
+            $success = UserService::all($request);
+
+            return $this->sendResponse('', $success);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
+        }
+    }
+
+    public function getAccount(Request $request)
+    {
+        try {
+            $success = UserService::getAccount($request);
+
+            return $this->sendResponse('', $success);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
+        }
+    }
 }
