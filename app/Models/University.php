@@ -26,7 +26,7 @@ class University extends Model
     // Relations
     public function faculties()
     {
-        return $this->belongstoMany(Faculty::class,'university_faculties');
+        return $this->hasMany(Faculty::class,);
     }
 
 }

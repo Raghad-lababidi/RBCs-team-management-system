@@ -29,6 +29,7 @@ class UpdateFacultyRequest extends FormRequest
             'faculty_id' => 'required|exists:faculties,id',
             'name' => 'nullable|string',
             'join_date' => 'nullable|date',
+            'university_id' => 'nullable|exists:universities,id',
         ];
     }
 

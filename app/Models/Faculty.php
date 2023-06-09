@@ -13,6 +13,7 @@ class Faculty extends Model
         'id',
         'name',
         'join_date',
+        'university_id',
     ];
 
     protected $hidden = [
@@ -32,10 +33,5 @@ class Faculty extends Model
     public function subjects()
     {
         return $this->hasMany(Subject::class);
-    }
-
-    public function universities()
-    {
-        return $this->belongstoMany(University::class,'university_faculties');
     }
 }

@@ -16,7 +16,7 @@ class RoleSeeder extends Seeder
      */
     public function run()
     {
-        Role::create(['name' => 'البورد']);
+        $role = Role::create(['name' => 'البورد']);
         $permissions = Permission::pluck('id','id')->all();
         $role->syncPermissions($permissions);
 

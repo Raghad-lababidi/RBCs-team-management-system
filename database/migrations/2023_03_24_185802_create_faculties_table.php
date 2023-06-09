@@ -19,6 +19,13 @@ return new class extends Migration
             $table->primary('id');
             $table->string('name');
             $table->date('join_date')->nullable();
+
+            $table->unsignedBigInteger('university_id')
+            ->references('id')
+            ->on('universities')
+            ->onDelete('cascade');
+
+            
             $table->timestamps();
         });
     }
