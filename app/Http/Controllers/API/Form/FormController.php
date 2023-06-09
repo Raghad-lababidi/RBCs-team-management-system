@@ -24,13 +24,24 @@ class FormController extends Controller
         try {
             $form = FormService::getForm($request->id);
             if(isset($form)){
-            $is_expierd=FormService::formExpired($form->expired_date);
+            $is_expierd=FormService::formExpired($form);
 
             if($is_expierd)
               return $this->sendResponse('الاستبيان مغلق');
             }
 
             return $this->sendResponse('', $form);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
+        }
+    }
+
+    public function showForms(Request $request)
+    {
+        try {
+            $forms = FormService::getForms($request);
+
+            return $this->sendResponse('', $forms);
         } catch (Exception $e) {
             return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
         }

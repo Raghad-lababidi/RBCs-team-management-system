@@ -183,4 +183,11 @@ class UserService
         return $data;
     }
 
+    public static function getFilledForm()
+    {
+        $filled_forms =Auth::user()->filledForms;
+
+        return $filled_forms;
+    }
+
 }
