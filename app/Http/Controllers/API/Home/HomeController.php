@@ -13,9 +13,13 @@ class HomeController extends Controller
     {
         try {
             $user_id = auth()->user()->id;
-            
+
             $success = HomeService::getMobileHome($request, $user_id);
 
+            if(!$success) {
+                return $this->sendError('انت غير منتمي لأي فريق في الوقت الحالي', 500);
+            }
+            
             return $this->sendResponse('', $success);
         } catch (Exception $e) {
             return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);

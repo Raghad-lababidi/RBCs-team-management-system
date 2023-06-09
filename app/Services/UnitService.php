@@ -38,7 +38,7 @@ class UnitService
 
         isset($request->per_page)? $per_page = $request->per_page: $per_page = 8;
 
-        $units = Unit::with('roles');
+        $units = Unit::with('department','roles');
 
         if (isset($request->search)) {
             $search_keyword = $request->search;
@@ -46,6 +46,17 @@ class UnitService
         }
 
         $units = $units->paginate($per_page);
+
+        $data = $units;
+
+        return $data;
+    }
+
+    public static function allًWithoutPagination($request)
+    {
+        $data = [];
+
+        $units = Unit::all();
 
         $data = $units;
 

@@ -27,8 +27,9 @@ class UpdateRoleRequest extends FormRequest
     {
         return [
             'role_id' => 'required|exists:roles,id',
-            'name' => 'nullable|string',
+            'name' => 'nullable|string|unique:roles',
             'permissions' => 'required',
+            'unit_id' => 'nullable|exists:units,id',
         ];
     }
 

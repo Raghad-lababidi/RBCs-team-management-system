@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Faculty;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Class FacultyService
@@ -12,7 +13,10 @@ class FacultyService
 {
     public static function create($request)
     {
+        $last_id = DB::table('faculties')->orderBy('id', 'DESC')->first()->id;
+
         Faculty::create([
+            'id' => $last_id + 1,
             'name' => $request->name,
             'join_date' => $request->join_date,
             'university_id' => $request->university_id,
@@ -28,7 +32,7 @@ class FacultyService
         $faculty->name = isset($request->name)?$request->name : $faculty->name;
         $faculty->join_date = isset($request->join_date)?$request->join_date : $faculty->join_date;
         $faculty->university_id = isset($request->university_id)?$request->university_id : $faculty->university_id;
-        
+
         $faculty->save();
 
         return [];

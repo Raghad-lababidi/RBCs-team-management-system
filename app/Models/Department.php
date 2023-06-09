@@ -19,7 +19,7 @@ class Department extends Model
     ];
 
     protected $casts = [
-        
+        'created_date' => 'datetime:Y-m-d',
     ];
 
     // Relations

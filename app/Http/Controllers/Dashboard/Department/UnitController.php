@@ -54,4 +54,15 @@ class UnitController extends Controller
             return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
         }
     }
+
+    public function getAllWithoutPagination(Request $request)
+    {
+        try {
+            $success = UnitService::allًWithoutPagination($request);
+
+            return $this->sendResponse('', $success);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
+        }
+    }
 }

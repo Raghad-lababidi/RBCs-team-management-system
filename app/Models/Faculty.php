@@ -10,6 +10,7 @@ class Faculty extends Model
     use HasFactory;
 
     protected $fillable = [
+        'id',
         'name',
         'join_date',
         'university_id',

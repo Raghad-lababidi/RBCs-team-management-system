@@ -60,9 +60,9 @@ class User extends Authenticatable
     protected $casts = [
         'volunteer_semester' => SemesterEnum::class,
         'email_verified_at' => 'datetime',
-        'university_statrt_date' => 'datetime:Y-m-d',
-        'volunteer_date' => 'datetime:Y-m-d',
-        'graduation_date' => 'datetime:Y-m-d',
+        'university_statrt_date' => 'json',
+        'volunteer_date' => 'json',
+        'graduation_date' => 'json',
         'gender' => 'boolean',
     ];
 

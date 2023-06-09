@@ -20,13 +20,13 @@ class University extends Model
     ];
 
     protected $casts = [
-        
+        'join_date' => 'datetime:Y-m-d',
     ];
 
     // Relations
     public function faculties()
     {
-        return $this->hasMany(Faculty::class);
+        return $this->hasMany(Faculty::class,);
     }
 
 }

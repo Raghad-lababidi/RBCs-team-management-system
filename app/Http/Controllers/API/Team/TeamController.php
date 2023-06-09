@@ -12,12 +12,24 @@ class TeamController extends Controller
     public function getDetails(GetTeamRequest $request)
     {
         try {
-            $success = TeamService::details($request);
+            $success = TeamService::details($request->team_id);
 
             return $this->sendResponse('', $success);
         } catch (Exception $e) {
             return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
         }
     }
+
+    public function getMembers(GetTeamRequest $request)
+    {
+        try {
+            $success = TeamService::getMembers($request->team_id);
+
+            return $this->sendResponse('', $success);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
+        }
+    }
+
     
 }

@@ -31,7 +31,7 @@ class StoreTaskRequest extends FormRequest
             'type' => 'required|string',
             'days_needed_count' => 'required|integer',
             'note' => 'nullable|string',
-            'user_id' => 'nullable|integer|exists:users,id',
+            'user_id' => 'required|integer|exists:users,id',
         ];
     }
 

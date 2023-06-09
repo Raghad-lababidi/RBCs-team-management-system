@@ -4,11 +4,15 @@ namespace App\Services;
 
 use App\Enums\ActivityStatusEnum;
 use App\Enums\TaskStatusEnum;
+use App\Enums\TeamStatusEnum;
+use App\Enums\UserTeamStatusEnum;
 use App\Enums\UserVolunteerStatusEnum;
 use App\Models\Activity;
 use App\Models\Task;
+use App\Models\Team;
 use App\Models\UserTeam;
 use App\Models\UserVolunteerYear;
+use Carbon\Carbon;
 
 /**
  * Class HomeService
@@ -20,11 +24,22 @@ class HomeService
     {
         $data = [];
 
-        $user_team = UserTeam::where('user_id', $user_id)->orderBy('created_at', 'DESC')->first();
+        $user_team = UserTeam::where('user_id', $user_id)->where('users_teams.status', UserTeamStatusEnum::Active)
+        ->join('teams', 'teams.id', '=', 'users_teams.team_id')->where('teams.status', TeamStatusEnum::Active)
+        ->join('subjects', 'subjects.id', '=', 'teams.subject_id')->orderBy('teams.created_at', 'DESC')
+        ->select('teams.id as team_id', 'subjects.name as subject_name')
+        ->first();
 
+        if(!isset($user_team)) {
+            return false;
+        }
+
+        $data['team_id'] = $user_team->team_id;
+        $data['subject_name'] = $user_team->subject_name;
+        
         if(isset($user_team)) {
 
-            $data['total_activities'] = Activity::where(' team_id', $user_team->team_id)->count();
+            $data['total_activities'] = Activity::where('team_id', $user_team->team_id)->count();
 
             $data['todo_activities'] = Activity::where('team_id', $user_team->team_id)
             ->where('status', ActivityStatusEnum::ToDo)->count();
@@ -38,18 +53,15 @@ class HomeService
             $data['cancel_activities'] = Activity::where('team_id', $user_team->team_id)
             ->where('status', ActivityStatusEnum::Cancel)->count();
 
-
-            // $data['todo_tasks'] = Task::join('activities', 'tasks.activity_id', '=', 'activities.id')
-            // ->where('activities.team_id', $user_team->team_id)->where('tasks.status', TaskStatusEnum::ToDo)
-            // ->select('tasks.id')->count();
-
             $data['doing_tasks'] = Task::join('activities', 'tasks.activity_id', '=', 'activities.id')
             ->where('activities.team_id', $user_team->team_id)->where('tasks.status', TaskStatusEnum::Doing)
-            ->select('tasks.id')->count();
+            ->leftjoin('users', 'users.id', '=', 'tasks.user_id')
+            ->select('tasks.id', 'activities.id as activity_id', 'users.id as user_id', 'users.ar_full_name as user_name', 'activities.title as activity_title', 'tasks.type as task_type')->get();
 
             $data['finish_tasks'] = Task::join('activities', 'tasks.activity_id', '=', 'activities.id')
             ->where('activities.team_id', $user_team->team_id)->where('tasks.status', TaskStatusEnum::Finish)
-            ->select('tasks.id')->count();
+            ->leftjoin('users', 'users.id', '=', 'tasks.user_id')
+            ->select('tasks.id', 'activities.id as activity_id', 'users.id as user_id', 'users.ar_full_name as user_name', 'activities.title as activity_title', 'tasks.type as task_type')->get();
         }
 
         return $data;

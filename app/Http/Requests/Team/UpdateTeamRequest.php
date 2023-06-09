@@ -27,8 +27,9 @@ class UpdateTeamRequest extends FormRequest
     {
         return [
             'team_id' => 'required|exists:teams,id',
-            'name' => 'nullable|string',
-            'academic_year' => 'nullable|date',
+            'name' => 'nullable|digits:4',
+            'academic_year.0' => 'nullable|digits:4',
+            'academic_year.1' => 'nullable|digits:4',
             'subject_id' => 'nullable|exists:subjects,id',
             'member_ids' => 'nullable',
         ];

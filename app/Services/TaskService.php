@@ -33,11 +33,18 @@ class TaskService
             'note' => isset($request->note)? $request->note : null,
             'status' => TaskStatusEnum::ToDo,
             'activity_id' => $request->activity_id,
-            'user_id' => isset($request->user_id)? $request->user_id : null,
+            'user_id' => $request->user_id,
         ]);
 
+        $user = User::where('id', $request->user_id)->select('id', 'fcm_token')->first();
+        $notification_title = "مهمة جديدة لك!";
+        $notification_body = " قام قائد فريق".$leader_name." بإضافة مهمة جديدة لك";
+
+        // Send notification to specific member of team
+        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body);
+
         return [];
-    } 
+    }
 
     public static function updateStatus($request)
     {
@@ -50,4 +57,15 @@ class TaskService
         return [];
     }
 
+    public static function completeTask($task_id, $note = null)
+    {
+        $task = Task::where('id', $request->task_id)->first();
+
+        $task->status = TaskStatusEnum::Finish;
+        $task->note = isset($note) ? $note : null;
+        
+        $task->save();
+
+        return [];
+    }
 }

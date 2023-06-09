@@ -23,7 +23,7 @@ return new class extends Migration
             ->on('forms')
             ->onDelete('cascade');
 
-            $table->unsignedBigInteger('user_id')
+            $table->unsignedBigInteger('user_id')->nullable()
             ->references('id')
             ->on('users')
             ->onDelete('cascade');
