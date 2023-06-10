@@ -33,7 +33,7 @@ use Illuminate\Support\Facades\Route;
 
 //without auth
 
-Route::get('show-form', [FormController::class, 'showForm'])->name('show_form');
+Route::get('show-form', [FormController::class, 'showForm'])->name('show_volunteer_form');
 Route::post('create-reply', [FilledFormController::class, 'create'])->name('add_filled_form');
 
 Route::group(['prefix' => 'admin'], function () {

@@ -83,7 +83,7 @@ class FormService
 
     public static function formExpired($form)
     {
-    if (( $form->expired_date!=null && Carbon::parse($form->expired_date) < Carbon::now() ) || $form->status == 2) {
+    if (( $form->expired_date!=null && Carbon::parse($form->expired_date) < Carbon::now() ) || $form->status == '2') {
         return true;
     }
     return false;
