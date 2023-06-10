@@ -54,4 +54,14 @@ class UniversityService
         return $data;
     }
 
+    public static function getAllWithoutPaginate()
+    {
+        $data = [];
+
+        $universities = University::select('id', 'name')->get();
+
+        $data = $universities;
+
+        return $data;
+    }
 }

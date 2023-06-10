@@ -22,8 +22,12 @@ class Team extends Model
     ];
 
     protected $casts = [
-        'academic_year' => 'json',
     ];
+
+    public function getAcademicYearAttribute($value)
+    {
+        return json_decode($value);
+    }
 
     // Relations
 

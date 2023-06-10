@@ -43,4 +43,15 @@ class UniversityController extends Controller
             return $this->sendError('هناك خطأ في التعديل، الرجاء المحاولة مجددا', 500);
         }
     }
+
+    public function getAllWithoutPaginate()
+    {
+        try {
+            $success = UniversityService::getAllWithoutPaginate();
+
+            return $this->sendResponse('', $success);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
+        }
+    }
 }

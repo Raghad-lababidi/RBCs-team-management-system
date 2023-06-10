@@ -55,10 +55,10 @@ class UnitController extends Controller
         }
     }
 
-    public function getAllWithoutPagination(Request $request)
+    public function getAllWithoutPaginate()
     {
         try {
-            $success = UnitService::allًWithoutPagination($request);
+            $success = UnitService::getAllWithoutPaginate();
 
             return $this->sendResponse('', $success);
         } catch (Exception $e) {

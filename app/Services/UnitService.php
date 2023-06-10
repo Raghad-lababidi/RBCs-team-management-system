@@ -52,7 +52,7 @@ class UnitService
         return $data;
     }
 
-    public static function allًWithoutPagination($request)
+    public static function getAllWithoutPaginate()
     {
         $data = [];
 

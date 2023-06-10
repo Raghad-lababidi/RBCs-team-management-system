@@ -46,8 +46,7 @@ Route::group(['prefix' => 'admin'], function () {
     Route::post('password/otp-check', [ResetPasswordController::class, 'otpCheck']);
     Route::post('password/reset', [ResetPasswordController::class, 'passwordReset']);
 
-
-    // Route::group(['middleware' => ['auth:sanctum', 'abilities:admin-api'] ], function () {
+    Route::group(['middleware' => ['auth:sanctum', 'abilities:admin-api'] ], function () {
 
         //logout admin
         Route::post('logout', [AuthController::class, 'logout']);
@@ -72,7 +71,7 @@ Route::group(['prefix' => 'admin'], function () {
             Route::post('create', [UnitController::class, 'create'])->name('add_unit');//->middleware('can:add_unit');
             Route::post('update', [UnitController::class, 'update'])->name('update_unit');//->middleware('can:update_unit');
             Route::get('all', [UnitController::class, 'all'])->name('get_all_units');//->middleware('can:get_all_units');
-            Route::get('all_without_paginate', [UnitController::class, 'getAllWithoutPagination'])->name('get_all_units_without_pagination');//->middleware('can:get_all_units_without_pagination');
+            Route::get('all_without_paginate', [UnitController::class, 'getAllWithoutPaginate'])->name('get_all_units_without_pagination');//->middleware('can:get_all_units_without_pagination');
         });
 
         // University
@@ -80,6 +79,8 @@ Route::group(['prefix' => 'admin'], function () {
             Route::post('create', [UniversityController::class, 'create'])->name('add_university');//->middleware('can:add_university');
             Route::post('update', [UniversityController::class, 'update'])->name('update_university');//->middleware('can:update_university');
             Route::get('all', [UniversityController::class, 'all'])->name('get_all_universities');//->middleware('can:get_all_universities');
+            Route::get('all_without_paginate', [UniversityController::class, 'getAllWithoutPaginate'])->name('get_all_universities_without_pagination');//->middleware('can:get_all_universities_without_pagination');
+
         });
 
         // Faculty
@@ -87,6 +88,7 @@ Route::group(['prefix' => 'admin'], function () {
             Route::post('create', [FacultyController::class, 'create'])->name('add_faculty');//->middleware('can:add_faculty');
             Route::post('update', [FacultyController::class, 'update'])->name('update_faculty');//->middleware('can:update_faculty');
             Route::get('all', [FacultyController::class, 'all'])->name('get_all_faculties');//->middleware('can:get_all_faculties');
+            Route::get('all_without_paginate', [FacultyController::class, 'getAllWithoutPaginate'])->name('get_all_faculties_without_pagination');//->middleware('can:get_all_faculties_without_pagination');
         });
 
         // Subject
@@ -151,4 +153,4 @@ Route::group(['prefix' => 'admin'], function () {
        });
     });
 
-// });
+});
