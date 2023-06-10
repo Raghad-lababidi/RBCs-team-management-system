@@ -101,4 +101,15 @@ class FormController extends Controller
             return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
         }
     }
+
+    public function delete(Request $request)
+    {
+        try {
+            $success = FormService::delete($request->id);
+
+            return $this->sendResponse('تم الحذف بنجاح', $success);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ في الحذف، الرجاء المحاولة مجددا', 500);
+        }
+    }
 }

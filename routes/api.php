@@ -73,6 +73,7 @@ Route::group(['prefix' => 'volunteer'], function () {
         Route::group(['prefix' => 'form'], function () {
             Route::get('certificate-type', [FormTypeController::class, 'getCertificateType'])->name('certificate_type');//->middleware('can:certificate_type');
             Route::get('certificate-forms', [FormController::class, 'getCertificateForm'])->name('certificate_forms');//->middleware('can:certificate_forms');
+            Route::get('all', [FormController::class, 'showForms'])->name('show_forms');//->middleware('can:show_forms');
             Route::get('show', [FormController::class, 'showForm'])->name('show_form');//->middleware('can:show_form');
             Route::post('create', [FilledFormController::class, 'create'])->name('add_filled_form');//->middleware('can:add_filled_form');
    
@@ -84,6 +85,7 @@ Route::group(['prefix' => 'volunteer'], function () {
               Route::post('change-photo', [UserController::class, 'updatePhoto']);
               Route::get('show', [UserController::class, 'getProfile']);
             });
+            Route::get('filled-form', [UserController::class, 'getFilledForm']);
 
     });
 });

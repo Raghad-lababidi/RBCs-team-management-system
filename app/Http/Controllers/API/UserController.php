@@ -34,4 +34,15 @@ class UserController extends Controller
             return $this->sendError('هناك  خطأ في جلب البيانات، الرجاء المحاولة مجددا', 500);
         }
     }
+
+    public function getFilledForm(Request $request)
+    {
+        try {
+            $filled_form = UserService::getFilledForm();
+            
+            return $this->sendResponse('', $filled_form );
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
+        }
+    }
 }

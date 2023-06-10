@@ -5,9 +5,24 @@ namespace App\Http\Controllers\Dashboard;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Services\UserService;
+use App\Notifications\AddUserNotification;
 
 class UserController extends Controller
 {
+
+    public function create(Request $request)
+    {
+        try {
+
+            $success = UserService::create($request);
+            $user->notify(new AddUserNotification());
+
+            return $this->sendResponse(' تمت الإضافة بنجاح و إرسال الرد إلى البريد الإلكتروني للمتطوع', $success);
+        } catch (Exception $e) {
+            return $this->sendError('حدث خطأ ما أثناء الإضافة، الرجاء تحديث الصفحة والمحاولة مجدداً أو تواصل مع الإدارة', 500);
+        }
+    }
+
     public function giveRole(Request $request)
     {
         try {
