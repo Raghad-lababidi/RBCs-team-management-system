@@ -46,7 +46,7 @@ class SubjectService
 
         if (isset($request->search)) {
             $search_keyword = $request->search;
-            $subjects = Subject::where('name', 'LIKE', '%' . $search_keyword . '%');
+            $subjects->where('name', 'LIKE', '%' . $search_keyword . '%');
         } 
         
         $subjects = $subjects->paginate($per_page);

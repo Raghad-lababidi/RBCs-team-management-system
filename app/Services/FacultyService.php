@@ -44,7 +44,7 @@ class FacultyService
 
         isset($request->per_page)? $per_page = $request->per_page: $per_page = 8;
 
-        $faculties = Faculty::with('subjects');
+        $faculties = Faculty::with('university', 'subjects');
 
         if (isset($request->search)) {
             $search_keyword = $request->search;
@@ -52,6 +52,17 @@ class FacultyService
         }
 
         $faculties = $faculties->paginate($per_page);
+
+        $data = $faculties;
+
+        return $data;
+    }
+
+    public static function getAllWithoutPaginate()
+    {
+        $data = [];
+
+        $faculties = Faculty::select('id', 'name')->get();
 
         $data = $faculties;
 

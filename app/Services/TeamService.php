@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Team;
+use App\Models\User;
 use App\Models\UserTeam;
 
 /**
@@ -13,6 +14,8 @@ class TeamService
 {
     public static function create($request)
     {
+        $years = [];
+
         $years = [
             'first_year' => $request->academic_year[0],
             'second_year' => $request->academic_year[1],
@@ -29,12 +32,12 @@ class TeamService
 
         $team->users()->syncWithoutDetaching($request->member_ids);
 
-        $users = User::whereIn('id', $member_ids)->select('id', 'fcm_token')->get();
-        $notification_title = "انضمام لفريق جديد";
-        $notification_body = "أصبحت الآن عضو من أعضاء فريق ".$team->name;
+        // $users = User::whereIn('id', $member_ids)->select('id', 'fcm_token')->get();
+        // $notification_title = "انضمام لفريق جديد";
+        // $notification_body = "أصبحت الآن عضو من أعضاء فريق ".$team->name;
 
-        // Send notification to team members
-        NotificationService::sendToSomeUsers($users, $notification_title, $notification_body);
+        // // Send notification to team members
+        // NotificationService::sendToSomeUsers($users, $notification_title, $notification_body);
 
         return [];
     }
@@ -42,8 +45,6 @@ class TeamService
     public static function update($request)
     {
         $team = Team::where('id', $request->team_id)->first();
-
-        $team->academic_year = json_decode($team->academic_year);
 
         if(isset($request->academic_year[0])) {
             $years['first_year'] = $request->academic_year[0];
@@ -78,11 +79,11 @@ class TeamService
 
         isset($request->per_page)? $per_page = $request->per_page: $per_page = 8;
 
-        $teams = Team::with('users');
+        $teams = Team::with('subject', 'users');
 
         if (isset($request->search)) {
             $search_keyword = $request->search;
-            $teams = Team::where('name', 'LIKE', '%' . $search_keyword . '%');
+            $teams->where('name', 'LIKE', '%' . $search_keyword . '%');
         }
 
         $teams = $teams->paginate($per_page);

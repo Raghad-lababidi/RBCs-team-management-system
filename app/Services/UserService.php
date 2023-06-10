@@ -161,11 +161,11 @@ class UserService
         $user->assignRole($request->role_name);
         $user->save();
 
-        $notification_title = "دور جديد!";
-        $notification_body = "تم منحك صلاحيات جديدة ك ".$request->role_name;
+        // $notification_title = "دور جديد!";
+        // $notification_body = "تم منحك صلاحيات جديدة ك ".$request->role_name;
 
-        // Send notification to specific member of team
-        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body);
+        // // Send notification to specific member of team
+        // NotificationService::sendToSomeUsers($user, $notification_title, $notification_body);
 
         return [];
     }
