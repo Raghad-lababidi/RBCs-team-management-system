@@ -14,4 +14,14 @@ final class SemesterEnum extends Enum
     const First = '1';
     const Second = '2';
     const Supplementary = '3';
+
+    public static function getStatus($semester)
+    {
+        if($type === "first")
+            return self::First;
+        elseif($type === "second")
+            return self::Second;
+        elseif($type === "supplementary")
+            return self::Supplementary;
+    }
 }

@@ -38,7 +38,7 @@ class FormService
 
         isset($request->per_page)? $per_page = $request->per_page: $per_page = 8;
 
-        $forms =Form::latest();
+        $forms =Form::with('formType')->latest();
         
         if(isset($request->search)){
         $search_keyword = $request->search;
@@ -67,6 +67,13 @@ class FormService
         return $form;
     } 
 
+    public static function delete($id)
+    { 
+        $form=Form::where('id',$id)->delete();
+
+        return [];
+    } 
+
     public static function getFormByType($type_id)
     { 
         $form=Form::where('form_type_id',$type_id)->latest()->first();
@@ -74,9 +81,9 @@ class FormService
         return $form;
     } 
 
-    public static function formExpired($expired_date)
+    public static function formExpired($form)
     {
-    if (Carbon::parse($expired_date) < Carbon::now() && $expired_date!=null) {
+    if (( $form->expired_date!=null && Carbon::parse($form->expired_date) < Carbon::now() ) || $form->status == 2) {
         return true;
     }
     return false;
@@ -110,5 +117,22 @@ class FormService
 
         return [];
     }
+
+    public static function getForms($request)
+    { 
+        $data=[];
+        $user=Auth::user();
+        $data['faculty_forms']=Form::with('formType')->whereHas('user', function ($query)use($user){
+            $query->where('faculty_id', $user->faculty_id);
+        })->where('status', 0)->latest()->get();
+
+        $data['university_forms']=Form::with('formType')->whereHas('user', function ($query)use($user){
+            $query->whereHas('faculty', function ($query)use($user){
+                $query->where('university_id', $user->faculty->university_id);
+            });
+        })->where('status', 0)->latest()->get();
+
+        return $data;
+    } 
 
 }

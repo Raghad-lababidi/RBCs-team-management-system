@@ -4,6 +4,7 @@ namespace App\Services\Form;
 use App\Models\FilledForm;
 use App\Enums\FilledFormStatusEnum;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * Class FilledFormService
@@ -17,8 +18,7 @@ class FilledFormService
             'fill_date' => $request->fill_date,
             'status' => FilledFormStatusEnum::Waiting(),
             'form_id' => $request->form_id,
-            'user_id' => $request->user_id,
-           
+            'user_id' => isset(Auth::user()->id)? Auth::user()->id :null
         ]);
 
         return $filled_form;
@@ -30,7 +30,7 @@ class FilledFormService
         ->with('fields.option')->with(['fields'])->with(['user' =>function($query){
             $query->select('id','ar_full_name');
         }])
-        ->where('id',$filled_id)->get();
+        ->where('id',$filled_id)->first();
 
         return $filled_form;
     }

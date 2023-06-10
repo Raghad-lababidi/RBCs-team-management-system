@@ -43,4 +43,8 @@ class Form extends Model
     public function formType() {
         return $this->belongsTo('App\Models\FormType');
     }
+
+    public function user() {
+        return $this->belongsTo('App\Models\User','user_id');
+    }
 }
