@@ -31,6 +31,11 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+//without auth
+
+Route::get('show-form', [FormController::class, 'showForm'])->name('show_form');
+Route::post('create-reply', [FilledFormController::class, 'create'])->name('add_filled_form');
+
 Route::group(['prefix' => 'admin'], function () {
 
     //login admin
@@ -40,6 +45,7 @@ Route::group(['prefix' => 'admin'], function () {
     Route::post('password/forget', [ForgetPasswordController::class, 'forgetPassword']);
     Route::post('password/otp-check', [ResetPasswordController::class, 'otpCheck']);
     Route::post('password/reset', [ResetPasswordController::class, 'passwordReset']);
+
 
     // Route::group(['middleware' => ['auth:sanctum', 'abilities:admin-api'] ], function () {
 
@@ -112,7 +118,6 @@ Route::group(['prefix' => 'admin'], function () {
             Route::post('delete', [FormController::class, 'delete'])->name('delete_form');//->middleware('can:delete_form');
             Route::get('replies', [FilledFormController::class, 'replies'])->name('form_replies');//->middleware('can:form_replies');
             Route::get('show-reply', [FilledFormController::class, 'show'])->name('show_reply');//->middleware('can:show_reply');
-            Route::post('create-reply', [FilledFormController::class, 'create'])->name('add_filled_form');//->middleware('can:add_filled_form');
             Route::post('update-status', [FormController::class, 'updateStatus'])->name('update_form_status');//->middleware('can:update_form_status');
             Route::get('templates', [FormController::class, 'getTemplateForms'])->name('template_forms');//->middleware('can:template_forms');
             Route::post('update-template', [FormController::class, 'updateTemplate'])->name('update_form_template');//->middleware('can:update_form_template');
@@ -137,6 +142,7 @@ Route::group(['prefix' => 'admin'], function () {
 
          //User
         Route::group(['prefix' => 'user'], function () {
+          Route::post('add', [UserController::class, 'create'])->name('add_user');//->middleware('can:add_user');
           Route::post('give-role', [UserController::class, 'giveRole'])->name('give_role');//->middleware('can:give_role');
           Route::post('remove-role', [UserController::class, 'removeRole'])->name('remove_role');//->middleware('can:remove_role');
           Route::get('roles', [UserController::class, 'getRoles'])->name('get_roles');//->middleware('can:get_roles');

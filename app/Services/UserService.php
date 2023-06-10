@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\File;
 use App\Services\FileService;
 use Carbon\Carbon;
 use App\Enums\SemesterEnum;
+use Illuminate\Support\Str;
+use Hash;
 
 /**
  * Class UserService
@@ -18,7 +20,8 @@ class UserService
     
     public static function create($request)
     {
-        $uuid = $request->university_id;
+        $uuid = null;
+        $password = Str::password(8);
 
         $user=User::create([
             'uuid' => $uuid,
@@ -28,14 +31,14 @@ class UserService
             'university_statrt_date' => $request->university_statrt_date,
             'graduation_date' => $request->graduation_date,      
             'volunteer_date' => Carbon::now(),  
-            'volunteer_semester' => $request->volunteer_semester,
-            'skills_and_talents' => $request->skills_and_talents, 
-            'experiences' => $request->experiences, 
+            'volunteer_semester' => SemesterEnum::getStatus($request->volunteer_semester),
+            'skills_and_talents' => isset($request->skills_and_talents)? $request->skills_and_talents :null, 
+            'experiences' => isset($request->experiences)? $request->experiences :null, 
             'user_name' => $request->user_name, 
             'mobile_phone' => $request->mobile_phone, 
-            'facebook_account' => $request->facebook_account,
+            'facebook_account' => isset($request->facebook_account)? $request->facebook_account :null,
             'email' => $request->email,
-            'password' => $request->password,
+            'password' => Hash::make($password),
             'faculty_id' => $request->faculty_id,
              
         ]);
@@ -86,7 +89,9 @@ class UserService
             $query->select('id','name','university_id');
         }])
         ->where('id', $request->user_id)
-        ->with('warnings','honorings','documents')->first();
+        ->with('warnings','honorings','documents','teams.subject')->withCount(['documents' =>function($query){
+            $query->where('type', 1);
+        }])->first();
        $data = $user;
    
         return $data;
