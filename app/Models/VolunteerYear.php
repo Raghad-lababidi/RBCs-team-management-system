@@ -11,7 +11,7 @@ class VolunteerYear extends Model
     use HasFactory;
 
     protected $fillable = [
-        'year',
+        'academic_year',
         'semester',
     ];
 

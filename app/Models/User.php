@@ -40,6 +40,7 @@ class User extends Authenticatable
         'skills_and_talents',
         'experiences',
         'faculty_id',
+        'status',
     ];
 
     /**
