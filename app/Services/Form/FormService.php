@@ -3,8 +3,10 @@
 namespace App\Services\Form;
 use App\Models\Form;
 use App\Enums\FormStatusEnum;
+use App\Models\User;
 use Carbon\Carbon;
 use App\Services\FileService;
+use App\Services\NotificationService;
 use Illuminate\Support\Facades\Auth;
 /**
  * Class FormService
@@ -28,6 +30,13 @@ class FormService
             'form_type_id' => $request->form_type_id,
             'user_id' => Auth::user()->id,
         ]);
+
+        $user = User::all();
+        $notification_title = "استبيان جديد! ";
+        $notification_body = "هناك استبيان جديد يمكنك المشاركة به";
+
+        // Send notification to specific member of team
+        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body);
 
         return $form;
     } 

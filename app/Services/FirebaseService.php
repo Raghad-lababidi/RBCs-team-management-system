@@ -14,7 +14,8 @@ class FirebaseService
         $serverKey = env('FCM_SERVER_KEY');
 
         //array of token
-        $fcmTokens = $users->pluck('fcm_token')->all();
+        // $fcmTokens = $users->pluck('fcm_token')->all();
+        $fcmTokens = ["ezIAY0ZqSTCSizjk5b1Mm-:APA91bGSFjf7KKHG5vLNUYLTDew23Ulh6bVGyRfrpVuF2BPjtXYo3mippE-7jsU4RMwS0oQBCbrsytVzScHLRLEz73gWWS7aD8vZRj4Fx-EfjWq5w40f3jnHpye_lkLnyQfcGnsFVKxQ"];
  
         $data = [
             "registration_ids" => $fcmTokens,
