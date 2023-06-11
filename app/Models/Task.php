@@ -35,4 +35,9 @@ class Task extends Model
     ];
 
     // Relations
+
+    public function user()
+    {
+        return $this->belongsto(User::class);
+    }
 }
