@@ -3,6 +3,7 @@
 namespace App\Services;
 use App\Models\User;
 use App\Models\UserTeam;
+use App\Models\FilledForm;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use App\Services\FileService;
@@ -195,7 +196,8 @@ class UserService
 
     public static function getFilledForm()
     {
-        $filled_forms =Auth::user()->filledForms;
+        $user = Auth::user();
+        $filled_forms = FilledForm::with('form')->where('user_id',$user->id)->get();
 
         return $filled_forms;
     }
