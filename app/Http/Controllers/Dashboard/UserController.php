@@ -14,8 +14,8 @@ class UserController extends Controller
     {
         try {
 
-            $user = UserService::create($request);
-            $user->notify(new AddUserNotification());
+            $data = UserService::create($request);
+            $data['user']->notify(new AddUserNotification($data['password']));
 
             return $this->sendResponse(' تمت الإضافة بنجاح و إرسال الرد إلى البريد الإلكتروني للمتطوع');
         } catch (Exception $e) {
