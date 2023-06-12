@@ -190,8 +190,9 @@ class UserService
         $notification_title = "دور جديد!";
         $notification_body = "تم منحك صلاحيات جديدة ك ".$request->role_name;
 
+        $user = User::where('id',$request->user_id)->get();
         // Send notification to specific member of team
-      return  NotificationService::sendToSomeUsers($user, $notification_title, $notification_body);
+        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body);
 
         return [];
     }

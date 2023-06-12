@@ -37,7 +37,7 @@ class TeamService
         $notification_body = "أصبحت الآن عضو من أعضاء فريق ".$team->name;
 
         // Send notification to team members
-      return  NotificationService::sendToSomeUsers($users, $notification_title, $notification_body);
+        NotificationService::sendToSomeUsers($users, $notification_title, $notification_body);
 
         return [];
     }
