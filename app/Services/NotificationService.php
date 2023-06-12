@@ -12,13 +12,6 @@ use App\Models\UserNotification;
  */
 class NotificationService
 {
-    public static function all()
-    {
-        $notifications = Notification::orderBy('created_at', 'desc')->get();
-
-        return $notifications;
-    }
-
     public static function send($request)
     {
         $users = User::select('id','fcm_token')->whereNotNull('fcm_token')->get();
@@ -43,10 +36,8 @@ class NotificationService
        return  FirebaseService::sendNotification($users, $title, $body, $data);
     }
 
-    public static function getNotifications($request, $user)
+    public static function show($user, $per_page = 8)
     {
-        $per_page = $request->per_page ?? 8;
-
         $notifications = Notification::where('is_public', 1)
         ->select('id', 'title', 'body', 'created_at');
 
@@ -56,10 +47,6 @@ class NotificationService
 
         $notifications->union($user_notifications);
 
-        if(isset($request->last_five)) {
-           
-           return $notifications->orderBy('created_at', 'desc')->latest()->take(5)->get();
-        }
        return $notifications->orderBy('created_at', 'desc')->paginate($per_page);
     }
 

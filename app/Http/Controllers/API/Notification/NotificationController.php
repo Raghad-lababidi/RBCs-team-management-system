@@ -1,29 +1,18 @@
 <?php
 
-namespace App\Http\Controllers\Dashboard;
+namespace App\Http\Controllers\API\Notification;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Notification\SendNotificationRequest;
+use App\Http\Requests\Notification\ShowNotificationsRequest;
 use App\Services\NotificationService;
 
 class NotificationController extends Controller
 {
-    public function send_notification(SendNotificationRequest $request)
-    {
-        try {
-            
-            $success = NotificationService::send($request);
-
-            return $this->sendResponse(__('notifications.send_notification_successfully'), $success);
-        } catch (Exception $e) {
-            return $this->sendError(__('notifications.send_notification_error'), 500);
-        }
-    }
-
-    public function all() 
+    public function show(ShowNotificationsRequest $request) 
     {
         try{
-            $success = NotificationService::all();
+            $user = auth()->user();
+            $success = NotificationService::show($user, $request->per_page);
             return $this->sendResponse('', $success);
         }catch(Exception $e){
             return $this->sendError(__('messages.get_data_error'), 500);
