@@ -58,12 +58,14 @@ class UserService
             'mobile_phone' => $request->mobile_phone, 
             'facebook_account' => isset($request->facebook_account)? $request->facebook_account :null,
             'email' => $request->email,
-            'password' => Crypt::encryptString($password),
+            'password' => Hash::make($password),
             'is_hold_volunteer_certificate' => 0,
             'faculty_id' => $request->faculty_id,
              
         ]);
-        return $user;
+        $data['user']=$user;
+        $data['password']=$password;
+        return $data;
     }
 
     public static function all($request)

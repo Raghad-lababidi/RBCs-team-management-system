@@ -12,17 +12,22 @@ use Illuminate\Support\Facades\Crypt;
 class AddUserNotification extends Notification
 {
     use Queueable;
+    public $message;
+    public $subject;
+    public $mailer;
+    public $password;
 
     /**
      * Create a new notification instance.
      *
      * @return void
      */
-    public function __construct()
+    public function __construct($password)
     {
         $this->message= 'أهلاً بك في فريق RBCs لقد تم قبولك في الفريق';
         $this->subject= 'رسالة قبول';
         $this->mailer= 'smtp';
+        $this->password=$password;
     }
 
     /**
@@ -50,7 +55,7 @@ class AddUserNotification extends Notification
         ->line($this->message)
         ->line('يمكنك تحميل التطبيق الخاص بالمتطوعين من الرابط التالي :')
         ->line('your email : '.$notifiable->email)
-        ->line('your password : ' . Crypt::decryptString($notifiable->password));
+        ->line('your password : ' . $this->password);
     }
 
     /**
