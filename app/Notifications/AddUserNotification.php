@@ -7,6 +7,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 use Hash;
+use Illuminate\Support\Facades\Crypt;
 
 class AddUserNotification extends Notification
 {
@@ -48,8 +49,8 @@ class AddUserNotification extends Notification
         ->subject($this->subject)
         ->line($this->message)
         ->line('يمكنك تحميل التطبيق الخاص بالمتطوعين من الرابط التالي :')
-        ->greeting('your email : '.$notifiable->email)
-        ->greeting('your password : ' .bcrypt($notifiable->email));
+        ->line('your email : '.$notifiable->email)
+        ->line('your password : ' . Crypt::decryptString($notifiable->password));
     }
 
     /**

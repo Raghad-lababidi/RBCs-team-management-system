@@ -17,11 +17,11 @@ final class SemesterEnum extends Enum
 
     public static function getStatus($semester)
     {
-        if($type === "first")
+        if($semester === "first")
             return self::First;
-        elseif($type === "second")
+        elseif($semester === "second")
             return self::Second;
-        elseif($type === "supplementary")
+        elseif($semester === "supplementary")
             return self::Supplementary;
     }
 }
