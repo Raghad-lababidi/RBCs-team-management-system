@@ -28,6 +28,11 @@ class AuthService
                     return $result;
                 }
 
+                if (isset($request->token)) {
+                    $volunteer->fcm_token = $request->token;
+                    $volunteer->save();
+                }
+
                 $volunteer->api_token = $data['token'];
                 $result['success']=true;
                 return $result;

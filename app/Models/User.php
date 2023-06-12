@@ -41,6 +41,7 @@ class User extends Authenticatable
         'experiences',
         'password',
         'faculty_id',
+        'status',
     ];
 
     /**

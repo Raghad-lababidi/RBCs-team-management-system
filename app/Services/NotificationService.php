@@ -40,7 +40,7 @@ class NotificationService
 
         $notifications->users()->syncWithoutDetaching($users->pluck('id'));
 
-        FirebaseService::sendNotification($users, $title, $body, $data);
+       return  FirebaseService::sendNotification($users, $title, $body, $data);
     }
 
     public static function getNotifications($request, $user)
