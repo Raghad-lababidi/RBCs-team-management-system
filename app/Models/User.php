@@ -39,6 +39,7 @@ class User extends Authenticatable
         'is_hold_volunteer_certificate',
         'skills_and_talents',
         'experiences',
+        'password',
         'faculty_id',
     ];
 

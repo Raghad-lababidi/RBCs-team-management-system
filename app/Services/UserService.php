@@ -11,6 +11,7 @@ use Carbon\Carbon;
 use App\Enums\SemesterEnum;
 use Illuminate\Support\Str;
 use Hash;
+use Illuminate\Support\Facades\Crypt;
 
 /**
  * Class UserService
@@ -22,16 +23,34 @@ class UserService
     public static function create($request)
     {
         $uuid = null;
-        $password = Str::password(8);
+        $password = Str::random(8);
+        $university = [
+            'first_year' => $request->university_statrt_date[0],
+            'second_year' => $request->university_statrt_date[1],
+        ];
+        $graduation = [
+            'first_year' => $request->graduation_date[0],
+            'second_year' => $request->graduation_date[1],
+        ];
+        $volunteer = [
+            'first_year' => $request->volunteer_date[0],
+            'second_year' => $request->volunteer_date[1],
+        ];
+
+        $university_statrt_date = json_encode($university);
+
+        $graduation_date = json_encode($graduation);
+
+        $volunteer_date = json_encode($volunteer);
 
         $user=User::create([
             'uuid' => $uuid,
             'ar_full_name' => $request->ar_full_name,
             'en_full_name' => $request->en_full_name,
             'gender' => $request->gender,
-            'university_statrt_date' => $request->university_statrt_date,
-            'graduation_date' => $request->graduation_date,      
-            'volunteer_date' => Carbon::now(),  
+            'university_statrt_date' => $university_statrt_date,
+            'graduation_date' => $graduation_date,      
+            'volunteer_date' => $volunteer_date,  
             'volunteer_semester' => SemesterEnum::getStatus($request->volunteer_semester),
             'skills_and_talents' => isset($request->skills_and_talents)? $request->skills_and_talents :null, 
             'experiences' => isset($request->experiences)? $request->experiences :null, 
@@ -39,11 +58,12 @@ class UserService
             'mobile_phone' => $request->mobile_phone, 
             'facebook_account' => isset($request->facebook_account)? $request->facebook_account :null,
             'email' => $request->email,
-            'password' => Hash::make($password),
+            'password' => Crypt::encryptString($password),
+            'is_hold_volunteer_certificate' => 0,
             'faculty_id' => $request->faculty_id,
              
         ]);
-        return [];
+        return $user;
     }
 
     public static function all($request)

@@ -16,7 +16,7 @@ class FilledFormController extends Controller
             DB::beginTransaction();
             $filled_form = FilledFormService::create($request);
             if(isset($request->fields)){
-            $fields = $request->fields;
+            $fields = json_decode($request->fields);
             
             foreach ($fields as $field) {
                 $filled_field = FilledFormFieldService::create($field, $filled_form->id);

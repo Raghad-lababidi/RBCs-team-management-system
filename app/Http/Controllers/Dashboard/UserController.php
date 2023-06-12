@@ -14,10 +14,10 @@ class UserController extends Controller
     {
         try {
 
-            $success = UserService::create($request);
+            $user = UserService::create($request);
             $user->notify(new AddUserNotification());
 
-            return $this->sendResponse(' تمت الإضافة بنجاح و إرسال الرد إلى البريد الإلكتروني للمتطوع', $success);
+            return $this->sendResponse(' تمت الإضافة بنجاح و إرسال الرد إلى البريد الإلكتروني للمتطوع');
         } catch (Exception $e) {
             return $this->sendError('حدث خطأ ما أثناء الإضافة، الرجاء تحديث الصفحة والمحاولة مجدداً أو تواصل مع الإدارة', 500);
         }
