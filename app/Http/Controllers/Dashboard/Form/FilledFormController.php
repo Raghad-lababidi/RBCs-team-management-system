@@ -20,7 +20,7 @@ class FilledFormController extends Controller
             $fields = $request->fields;
             
             foreach ($fields as $field) {
-                $filled_field = FilledFormFieldService::create($field, $filled_form->id);
+                $filled_field = FilledFormFieldService::add($field, $filled_form->id);
             }
             }
             DB::commit();
@@ -30,6 +30,7 @@ class FilledFormController extends Controller
             return $this->sendError('حدث خطأ ما أثناء الإضافة، الرجاء تحديث الصفحة والمحاولة مجدداً أو تواصل مع الإدارة', 500);
         }
     }
+
    
     public function show(Request $request)
     {
