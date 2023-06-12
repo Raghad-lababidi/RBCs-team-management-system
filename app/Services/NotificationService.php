@@ -32,15 +32,15 @@ class NotificationService
 
     public static function sendToSomeUsers($users, $title, $body, $data = [])
     {
-        // $notifications = Notification::create([
-        //     'title' => $title,
-        //     'body' => $body,
-        //     'is_public' => false,
-        //  ]);
+        $notifications = Notification::create([
+            'title' => $title,
+            'body' => $body,
+            'is_public' => false,
+         ]);
 
-        // $notifications->users()->syncWithoutDetaching($users->pluck('id'));
+        $notifications->users()->syncWithoutDetaching($users->pluck('id'));
 
-        FirebaseService::sendNotification($users, $title, $body, $data);
+       return  FirebaseService::sendNotification($users, $title, $body, $data);
     }
 
     public static function getNotifications($request, $user)
