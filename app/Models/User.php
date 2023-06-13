@@ -21,6 +21,7 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $guard_name = 'sanctum';
+
     protected $fillable = [
         'uuid',
         'ar_full_name',
@@ -62,11 +63,13 @@ class User extends Authenticatable
     protected $casts = [
         'volunteer_semester' => SemesterEnum::class,
         'email_verified_at' => 'datetime',
-        'university_statrt_date' => 'json',
-        'volunteer_date' => 'json',
-        'graduation_date' => 'json',
         'gender' => 'boolean',
     ];
+
+    public function getVolunteerDateAttribute($value)
+    {
+        return json_decode($value);
+    }
 
     // Relations
     public function teams()

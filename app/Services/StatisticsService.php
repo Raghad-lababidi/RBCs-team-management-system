@@ -5,11 +5,13 @@ namespace App\Services;
 use App\Enums\FilledFormStatusEnum;
 use App\Enums\UserVolunteerStatusEnum;
 use App\Models\Activity;
+use App\Models\Faculty;
 use App\Models\FilledForm;
 use App\Models\Task;
 use App\Models\Team;
 use App\Models\User;
 use App\Models\UserVolunteerYear;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Class StatisticsService
@@ -34,6 +36,12 @@ class StatisticsService
     {
         $faculties_count = Faculty::get()->count();
         return $faculties_count;
+    }
+
+    public static function teamsCount()
+    {
+        $teams_count = Team::get()->count();
+        return $teams_count;
     }
 
     /******************************مجلس دفعة******************************/
@@ -93,8 +101,8 @@ class StatisticsService
     /******************************مسؤول شهادات******************************/
     public static function acceptedCertificatesCount()
     {
-        $accepted_certificates_count = FilledForm::where('status', FilledFormStatusEnum::Acceptable)
-        ->join('forms', 'forms', '=', 'filled_forms.form_id')
+        $accepted_certificates_count = FilledForm::where('filled_forms.status', FilledFormStatusEnum::Acceptable)
+        ->join('forms', 'forms.id', '=', 'filled_forms.form_id')
         ->join('form_types', 'form_types.id', '=', 'forms.form_type_id')
         ->where('form_types.name', 'طلب شهادة تطوع')->select('filled_forms.id')
         ->get()->count();
@@ -129,11 +137,18 @@ class StatisticsService
         return $university_users_count;
     }
 
-
     // Charts
     public static function volunteersDuringYear()
     {
-        //
+        $volunteers_during_year = DB::table('users') ->select([DB::raw('count(id) as users_count'),  
+        DB::raw('volunteer_date')],)
+        ->groupBy(DB::raw('volunteer_date'))
+        ->get();
+        
+        foreach ($volunteers_during_year as $item) {
+            $item->volunteer_date = json_decode($item->volunteer_date);
+        }
+        return $volunteers_during_year ; 
     }
 
     public static function tasksFacultyTeams()
@@ -150,4 +165,19 @@ class StatisticsService
     {
         //
     }
+
+    public static function show()
+    {
+        $data = [];
+
+        $data['accepted_certificates_count'] = Self::acceptedCertificatesCount();
+        $data['users_count'] = Self::usersCount();
+        $data['faculties_count'] = Self::facultiesCount();
+        $data['teams_count'] = Self::teamsCount();
+
+        $data['volunteers_during_year'] = Self::volunteersDuringYear();
+        
+        return $data;
+    }
+    
 }
