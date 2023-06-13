@@ -34,7 +34,7 @@ class ActivityService
             'team_id' => $team->id,
         ]);
 
-        $member_ids = UserTeam::where('team_id', $team->id)->select('user_id')->get();
+        $member_ids = UserTeam::where('team_id', $team->id)->where('is_leader', 0)->select('user_id')->get();
         
         $leader_name = User::where('id', $leader_id)->select('id', 'ar_full_name')->first();
         $users = User::whereIn('id', $member_ids)->select('id', 'fcm_token')->get();
