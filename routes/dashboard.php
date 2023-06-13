@@ -16,6 +16,7 @@ use App\Http\Controllers\Password\ForgetPasswordController;
 use App\Http\Controllers\Password\ResetPasswordController;
 use App\Http\Controllers\Dashboard\Form\FilledFormController;
 use App\Http\Controllers\Dashboard\DocumentController;
+use App\Http\Controllers\Dashboard\Statistics\StatisticsController;
 use App\Http\Controllers\Dashboard\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -51,6 +52,11 @@ Route::group(['prefix' => 'admin'], function () {
         //logout admin
         Route::post('logout', [AuthController::class, 'logout']);
 
+        // Statistics
+        Route::group(['prefix' => 'statistics'], function () {
+            Route::get('/show', [StatisticsController::class, 'show']);
+        });
+        
         // Role
         Route::group(['prefix' => 'role'], function () {
             Route::post('create', [RoleController::class, 'create'])->name('add_role');//->middleware('can:add_role');
