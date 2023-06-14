@@ -53,7 +53,7 @@ class ActivityService
 
         isset($request->per_page)? $per_page = $request->per_page: $per_page = 8;
 
-        $user_team = UserTeam::where('user_id', $user_id)->orderBy('created_at', 'DESC')->first();
+      return  $user_team = UserTeam::where('user_id', $user_id)->orderBy('created_at', 'DESC')->first();
 
         $activities = Activity::where('team_id', $user_team->team_id)->with('tasks', 'tasks.user')->orderBy('expected_start_date', 'DESC');
 
