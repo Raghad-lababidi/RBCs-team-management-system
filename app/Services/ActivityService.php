@@ -42,7 +42,7 @@ class ActivityService
         $notification_body = " قام قائد فريق ".$leader_name->ar_full_name." بإضافة وظيفة جديدة ";
 
         // Send notification to team members
-        return NotificationService::sendToSomeUsers($users, $notification_title, $notification_body);
+         NotificationService::sendToSomeUsers($users, $notification_title, $notification_body);
 
         return true;
     }
