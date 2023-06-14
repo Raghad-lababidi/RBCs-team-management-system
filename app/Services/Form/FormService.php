@@ -85,9 +85,13 @@ class FormService
 
     public static function getFormByType($type_id)
     { 
-        $form=Form::where('form_type_id',$type_id)->latest()->first();
+        $form = Form::where('form_type_id',$type_id)->latest()->first();
 
-        return $form;
+        if(isset($form)) {
+            return $form;
+        }
+        
+        return [];
     } 
 
     public static function formExpired($form)
