@@ -31,5 +31,17 @@ class TeamController extends Controller
         }
     }
 
-    
+    public function getMyTeams()
+    {
+        try {
+
+            $user_id = auth()->user()->id; 
+            
+            $success = TeamService::getMyTeams($user_id);
+
+            return $this->sendResponse('', $success);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
+        }
+    }
 }

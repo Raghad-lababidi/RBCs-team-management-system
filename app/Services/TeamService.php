@@ -109,4 +109,22 @@ class TeamService
         $data = $teamMembers;
         return $data;
     }
+
+    public static function getMyTeams($user_id)
+    {
+        $data = [];
+
+        $myTeams = UserTeam::where('user_id', $user_id)
+        ->leftjoin('teams', 'users_teams.team_id', '=', 'teams.id')
+        ->leftjoin('subjects', 'teams.subject_id', '=', 'subjects.id')
+        ->select('teams.id', 'teams.name', 'teams.members_count', 'teams.academic_year', 'teams.status as team_status', 'users_teams.job_title', 'users_teams.status as user_status', 'users_teams.points_count', 'subjects.name as subject_name', 'users_teams.is_leader')
+        ->get();
+
+        foreach($myTeams as $myTeam) {
+            $myTeam->academic_year = json_decode($myTeam->academic_year);
+        }
+
+        $data = $myTeams;
+        return $data;
+    }
 }
