@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API\Activity;
 
 use App\Enums\ActivityStatusEnum;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Activity\GetActivityRequest;
 use App\Http\Requests\Activity\GetAllActivitiesRequest;
 use App\Http\Requests\Activity\StoreActivityRequest;
 use App\Http\Requests\Activity\UpdateActivityStatusRequest;
@@ -32,7 +33,7 @@ class ActivityController extends Controller
     public function updateStatus(UpdateActivityStatusRequest $request)
     {
         try {
-            $success = ActivityService::updateStatus($request);
+            $success = ActivityService::updateStatus($request->activity_id, $request->new_status);
 
             return $this->sendResponse('تم التعديل بنجاح', $success);
         } catch (Exception $e) {
@@ -51,6 +52,17 @@ class ActivityController extends Controller
             return $this->sendResponse('', $success);
         } catch (Exception $e) {
             return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
+        }
+    }
+
+    public function delete(GetActivityRequest $request)
+    {
+        try {
+            $success = ActivityService::delete($request->activity_id);
+
+            return $this->sendResponse('تم الحذف بنجاح', $success);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ في الحذف الرجاء المحاولة مجددا', 500);
         }
     }
 }

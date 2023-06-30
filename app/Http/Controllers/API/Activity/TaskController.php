@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API\Activity;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Task\CompleteTaskRequest;
+use App\Http\Requests\Task\GetTaskRequest;
 use App\Http\Requests\Task\StoreTaskRequest;
 use App\Http\Requests\Task\UpdateTaskStatusRequest;
 use App\Services\TaskService;
@@ -25,7 +26,7 @@ class TaskController extends Controller
     public function updateStatus(UpdateTaskStatusRequest $request)
     {
         try {
-            $success = TaskService::updateStatus($request);
+            $success = TaskService::updateStatus($request->task_id, $request->new_status);
 
             return $this->sendResponse('تم التعديل بنجاح', $success);
         } catch (Exception $e) {
@@ -36,11 +37,28 @@ class TaskController extends Controller
     public function completeTask(CompleteTaskRequest $request)
     {
         try {
-            $success = TaskService::completeTask($request->task_id, $request->note);
+            $user_id = auth()->user()->id;
 
-            return $this->sendResponse('تم إتمام المهمة بنجاح', $success);
+            $success = TaskService::completeTask($user_id ,$request->task_id, $request->note);
+
+            if(!$success) {
+                return $this->sendError('ليس لديك الصلاحية لإتمام هذه المهمة', 401);
+            }
+
+            return $this->sendResponse('تم إتمام المهمة بنجاح', []);
         } catch (Exception $e) {
             return $this->sendError('هناك خطأ أثناء الإتمام، الرجاء المحاولة مجدداً', 500);
+        }
+    }
+
+    public function delete(GetTaskRequest $request)
+    {
+        try {
+            $success = TaskService::delete($request->task_id);
+
+            return $this->sendResponse('تم الحذف بنجاح', $success);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ في الحذف الرجاء المحاولة مجددا', 500);
         }
     }
 }

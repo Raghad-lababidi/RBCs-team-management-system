@@ -48,25 +48,38 @@ class TaskService
         return [];
     }
 
-    public static function updateStatus($request)
+    public static function updateStatus($task_id, $new_status)
     {
-        $task = Task::where('id', $request->task_id)->first();
+        $task = Task::where('id', $task_id)->first();
 
-        $task->status = TaskStatusEnum::getStatus($request->new_status);
+        $task->status = TaskStatusEnum::getStatus($new_status);
         
         $task->save();
 
         return [];
     }
 
-    public static function completeTask($task_id, $note = null)
+    public static function completeTask($user_id, $task_id, $note = null)
     {
-        $task = Task::where('id', $request->task_id)->first();
+        $task = Task::where('id', $task_id)->first();
+
+        if($task->user_id != $user_id) {
+            return false;
+        }
 
         $task->status = TaskStatusEnum::Finish;
         $task->note = isset($note) ? $note : null;
         
         $task->save();
+
+        return true;
+    }
+
+    public static function delete($task_id)
+    {
+        $task = Task::where('id', $task_id)->first();
+        
+        $task->delete();
 
         return [];
     }

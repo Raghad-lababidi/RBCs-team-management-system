@@ -67,13 +67,23 @@ class ActivityService
         return $data;
     }
 
-    public static function updateStatus($request)
+    public static function updateStatus($activity_id, $new_status)
     {
-        $activity = Activity::where('id', $request->activity_id)->first();
+        $activity = Activity::where('id', $activity_id)->first();
 
-        $activity->status = ActivityStatusEnum::getStatus($request->new_status);
+        $activity->status = ActivityStatusEnum::getStatus($new_status);
         
         $activity->save();
+
+        return [];
+    }
+
+    public static function delete($activity_id)
+    {
+        $activity = Activity::where('id', $activity_id)->first();
+        
+        $activity->tasks()->delete();
+        $activity->delete();
 
         return [];
     }

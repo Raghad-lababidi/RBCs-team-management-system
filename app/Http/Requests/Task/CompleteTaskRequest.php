@@ -3,7 +3,8 @@
 namespace App\Http\Requests\Task;
 
 use Illuminate\Foundation\Http\FormRequest;
-
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Http\Exceptions\HttpResponseException;
 class CompleteTaskRequest extends FormRequest
 {
     /**
@@ -13,7 +14,7 @@ class CompleteTaskRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,7 +25,18 @@ class CompleteTaskRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'task_id' => 'required|exists:tasks,id',
+            'note' => 'nullable|string',
         ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        throw new HttpResponseException(
+            response()->json([
+                'success' => false,
+                'message' => $validator->errors()->first(),
+            ], 422)
+        );
     }
 }
