@@ -45,7 +45,7 @@ class TaskService
         $notification_body = " قام قائد فريق ".$leader_name." بإضافة مهمة جديدة لك ";
 
         // Send notification to specific member of team
-        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body);
+      return  NotificationService::sendToSomeUsers($user, $notification_title, $notification_body);
 
         return [];
     }

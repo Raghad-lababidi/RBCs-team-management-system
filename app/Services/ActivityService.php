@@ -45,7 +45,7 @@ class ActivityService
         $additional_data['action'] = "activity"; 
 
         // Send notification to team members
-         NotificationService::sendToSomeUsers($users, $notification_title, $notification_body, $additional_data);
+       return  NotificationService::sendToSomeUsers($users, $notification_title, $notification_body, $additional_data);
 
         return true;
     }
