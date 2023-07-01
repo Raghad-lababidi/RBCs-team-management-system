@@ -39,15 +39,17 @@ class TaskService
         ]);
 
         /*--------------------------- Notification ---------------------------*/
+        $additional_data = [];
+        
         $user = User::where('id', $request->user_id)->select('id', 'fcm_token')->get();
         
         $notification_title = "مهمة جديدة لك!";
         $notification_body = " قام قائد فريق ".$leader_name." بإضافة مهمة جديدة لك ";
 
         $additional_data['action'] = "activity";
-        
+
         // Send notification to specific member of team
-      return  NotificationService::sendToSomeUsers($user, $notification_title, $notification_body);
+      return  NotificationService::sendToSomeUsers($user, $notification_title, $notification_body, $additional_data);
 
         return [];
     }

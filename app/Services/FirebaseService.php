@@ -21,10 +21,10 @@ class FirebaseService
             "registration_ids" => $fcmTokens,
             "notification" => [
                 "title" => $title,
-                "body" => $body
+                "body" => $body,
+                "data" => $additional_data
             ],
             
-            "data" => [],
         ];
 
         $encodedData = json_encode($data);
