@@ -24,7 +24,7 @@ class FirebaseService
                 "body" => $body
             ],
             
-            // "data" => $additional_data
+            "data" => [],
         ];
 
         $encodedData = json_encode($data);
