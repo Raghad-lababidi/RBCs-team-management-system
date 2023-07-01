@@ -19,9 +19,11 @@ class BonusService
 
         $user_team->save();
         
+        /*--------------------------- Notification ---------------------------*/
         $user = User::where('id', $request->user_id)->select('id', 'fcm_token')->first();
+
         $notification_title = "نقطة جديدة بحوزتك! ";
-        $notification_body = " قام قائد فريق".$leader_name." بمنحك نقطة";
+        $notification_body = " قام قائد فريق ".$leader_name." بمنحك نقطة ";
 
         // Send notification to specific member of team
         NotificationService::sendToSomeUsers($user, $notification_title, $notification_body);

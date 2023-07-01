@@ -34,15 +34,18 @@ class ActivityService
             'team_id' => $team->id,
         ]);
 
-        $member_ids = UserTeam::where('team_id', $team->id)->where('is_leader', 0)->select('user_id')->get();
+        /*--------------------------- Notification ---------------------------*/
+        $member_ids = UserTeam::where('team_id', $team->id)->where('user_id', '!=', $leader_id)->select('user_id')->get();
         
         $leader_name = User::where('id', $leader_id)->select('id', 'ar_full_name')->first();
         $users = User::whereIn('id', $member_ids)->select('id', 'fcm_token')->get();
         $notification_title = "وظيفة جديدة";
         $notification_body = " قام قائد فريق ".$leader_name->ar_full_name." بإضافة وظيفة جديدة ";
 
+        $additional_data['action'] = "activity"; 
+
         // Send notification to team members
-         NotificationService::sendToSomeUsers($users, $notification_title, $notification_body);
+         NotificationService::sendToSomeUsers($users, $notification_title, $notification_body, $additional_data);
 
         return true;
     }

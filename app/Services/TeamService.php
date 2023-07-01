@@ -32,9 +32,11 @@ class TeamService
 
         $team->users()->syncWithoutDetaching($request->member_ids);
 
+        /*--------------------------- Notification ---------------------------*/
         $users = User::whereIn('id', $request->member_ids)->select('id', 'fcm_token')->get();
+
         $notification_title = "انضمام لفريق جديد";
-        $notification_body = "أصبحت الآن عضو من أعضاء فريق ".$team->name;
+        $notification_body = "أصبحت الآن عضو من أعضاء فريق ".$team->name.".";
 
         // Send notification to team members
         NotificationService::sendToSomeUsers($users, $notification_title, $notification_body);
