@@ -39,7 +39,7 @@ class TaskController extends Controller
         try {
             $user_id = auth()->user()->id;
 
-            $success = TaskService::completeTask($user_id ,$request->task_id, $request->note);
+            $success = TaskService::completeTask($user_id, $request->task_id, $request->note);
 
             if(!$success) {
                 return $this->sendError('ليس لديك الصلاحية لإتمام هذه المهمة', 401);

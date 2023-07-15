@@ -16,6 +16,8 @@ class FormService
 {
     public static function create($request)
     {
+        $user = Auth::user();
+
         if(isset($request->image)){
             $new_form_image = FileService::upload_file($request->file('image'), 'Form_images');
         }
@@ -28,14 +30,17 @@ class FormService
             'is_template' => isset($request->is_template)?$request->is_template: 0,
             'expired_date' => isset($request->expired_date)? $request->expired_date : null,
             'form_type_id' => $request->form_type_id,
-            'user_id' => Auth::user()->id,
+            'user_id' => $user->id,
         ]);
 
-        $user = User::all();
+        $user = User::where('faculty_id', $user->faculty_id)->where('id', '!=', $user->id)->select('id', 'fcm_token')->get();
+
         $notification_title = "استبيان جديد! ";
         $notification_body = "هناك استبيان جديد يمكنك المشاركة به";
 
-        // Send notification to specific member of team
+        $additional_data['action'] = "activity";
+
+        // Send notification to users in same unite
         NotificationService::sendToSomeUsers($user, $notification_title, $notification_body);
 
         return $form;
@@ -96,10 +101,10 @@ class FormService
 
     public static function formExpired($form)
     {
-    if (( $form->expired_date!=null && Carbon::parse($form->expired_date) < Carbon::now() ) || $form->status == '2') {
-        return true;
-    }
-    return false;
+        if (( $form->expired_date!=null && Carbon::parse($form->expired_date) < Carbon::now() ) || $form->status == '2') {
+            return true;
+        }
+        return false;
     }
 
     public static function updateStatus($request)

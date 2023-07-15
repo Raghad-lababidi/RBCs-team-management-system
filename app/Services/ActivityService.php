@@ -8,6 +8,7 @@ use App\Enums\UserTeamStatusEnum;
 use App\Models\Activity;
 use App\Models\User;
 use App\Models\UserTeam;
+use Carbon\Carbon;
 
 /**
  * Class ActivityService
@@ -17,11 +18,11 @@ class ActivityService
 {
     public static function create($request, $leader_id)
     {
-        $team = UserTeam::where('user_id', $leader_id)
-        ->where('is_leader', 1)->where('status', UserTeamStatusEnum::Active)
-        ->orderBy('created_at', 'DESC')->first();
+        $leader_name = User::where('id', $leader_id)->select('id', 'ar_full_name')->first();
 
-        if(!$team) {
+        $team = UserTeam::where('team_id', $request->team_id)->where('user_id', $leader_id)->first();
+
+        if($team->is_leader == 0) {
             return false;
         }
 
@@ -31,21 +32,24 @@ class ActivityService
             'expected_start_date' => $request->expected_start_date,
             'expected_end_date' => $request->expected_end_date,
             'status' => ActivityStatusEnum::ToDo,
-            'team_id' => $team->id,
+            'team_id' => $request->team_id,
         ]);
 
         /*--------------------------- Notification ---------------------------*/
-        $member_ids = UserTeam::where('team_id', $team->id)->where('user_id', '!=', $leader_id)->select('user_id')->get();
+        $member_ids = UserTeam::where('team_id', $request->team_id)->where('user_id', '!=', $leader_id)->select('user_id')->get();
         
-        $leader_name = User::where('id', $leader_id)->select('id', 'ar_full_name')->first();
-        $users = User::whereIn('id', $member_ids)->select('id', 'fcm_token')->get();
-        $notification_title = "وظيفة جديدة";
-        $notification_body = " قام قائد فريق ".$leader_name->ar_full_name." بإضافة وظيفة جديدة ";
+        if(isset($member_ids)) {
+            
+            $users = User::whereIn('id', $member_ids)->select('id', 'fcm_token')->get();
 
-        $additional_data['action'] = "activity"; 
-
-        // Send notification to team members
-       return  NotificationService::sendToSomeUsers($users, $notification_title, $notification_body, $additional_data);
+            $notification_title = "وظيفة جديدة";
+            $notification_body = " قام قائد فريق ".$leader_name->ar_full_name." بإضافة وظيفة جديدة ";
+    
+            $additional_data['action'] = "activity"; 
+    
+            // Send notification to team members
+            NotificationService::sendToSomeUsers($users, $notification_title, $notification_body, $additional_data);
+        }
 
         return true;
     }
@@ -89,5 +93,34 @@ class ActivityService
         $activity->delete();
 
         return [];
+    }
+
+    public static function completeActivity($activity_id)
+    {
+        $leader = auth()->user();
+
+        $activity = Activity::where('id', $activity_id)->first();
+
+        $activity->status = ActivityStatusEnum::Finish;
+        $activity->actual_end_date = Carbon::now();
+        $activity->save();
+
+        /*--------------------------- Notification ---------------------------*/
+        $member_ids = UserTeam::where('team_id', $activity->team_id)->where('user_id', '!=', $leader->id)->select('user_id')->get();
+        
+        if(isset($member_ids)) {
+           
+            $users = User::whereIn('id', $member_ids)->select('id', 'fcm_token')->get();
+
+            $notification_title = "إتمام وظيفة";
+            $notification_body = " قام قائد فريق ".$leader->ar_full_name." بإتمام الوظيفة  ";
+    
+            $additional_data['action'] = "activity"; 
+    
+            // Send notification to team members
+            NotificationService::sendToSomeUsers($users, $notification_title, $notification_body, $additional_data);
+        }
+
+        return true;
     }
 }

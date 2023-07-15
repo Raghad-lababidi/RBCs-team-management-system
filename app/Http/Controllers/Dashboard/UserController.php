@@ -7,6 +7,10 @@ use Illuminate\Http\Request;
 use App\Services\UserService;
 use App\Notifications\AddUserNotification;
 
+use App\Http\Requests\Warning\GiveWarningRequest;
+use App\Http\Requests\Honoring\GiveHonoringRequest;
+
+
 class UserController extends Controller
 {
 
@@ -75,6 +79,28 @@ class UserController extends Controller
             return $this->sendResponse('', $success);
         } catch (Exception $e) {
             return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
+        }
+    }
+
+    public function giveWarning(GiveWarningRequest $request)
+    {
+        try {
+            $success = UserService::giveWarning($request);
+
+            return $this->sendResponse('تمت الإضافة بنجاح', $success);
+        } catch (Exception $e) {
+            return $this->sendError('حدث خطأ ما أثناء الإضافة، الرجاء تحديث الصفحة والمحاولة مجدداً أو تواصل مع الإدارة', 500);
+        }
+    }
+
+    public function giveHonoring(GiveHonoringRequest $request)
+    {
+        try {
+            $success = UserService::giveHonoring($request);
+
+            return $this->sendResponse('تمت الإضافة بنجاح', $success);
+        } catch (Exception $e) {
+            return $this->sendError('حدث خطأ ما أثناء الإضافة، الرجاء تحديث الصفحة والمحاولة مجدداً أو تواصل مع الإدارة', 500);
         }
     }
 }

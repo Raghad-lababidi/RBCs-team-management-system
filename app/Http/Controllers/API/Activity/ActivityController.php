@@ -8,6 +8,7 @@ use App\Http\Requests\Activity\GetActivityRequest;
 use App\Http\Requests\Activity\GetAllActivitiesRequest;
 use App\Http\Requests\Activity\StoreActivityRequest;
 use App\Http\Requests\Activity\UpdateActivityStatusRequest;
+use App\Http\Requests\Activity\CompleteActivityRequest;
 use App\Services\ActivityService;
 use Illuminate\Http\Request;
 
@@ -63,6 +64,17 @@ class ActivityController extends Controller
             return $this->sendResponse('تم الحذف بنجاح', $success);
         } catch (Exception $e) {
             return $this->sendError('هناك خطأ في الحذف الرجاء المحاولة مجددا', 500);
+        }
+    }
+
+    public function completeActivity(CompleteActivityRequest $request)
+    {
+        try {
+            $success = ActivityService::completeActivity($request->activity_id);
+
+            return $this->sendResponse('تم إتمام الوظيفة بنجاح', []);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ أثناء الإتمام، الرجاء المحاولة مجدداً', 500);
         }
     }
 }

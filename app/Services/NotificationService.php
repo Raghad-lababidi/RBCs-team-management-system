@@ -30,7 +30,7 @@ class NotificationService
             'body' => $body,
             'is_public' => false,
          ]);
-
+       
         $notifications->users()->syncWithoutDetaching($users->pluck('id'));
 
        return  FirebaseService::sendNotification($users, $title, $body, $data);

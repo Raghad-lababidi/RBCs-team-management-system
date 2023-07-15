@@ -21,7 +21,7 @@ class Honoring extends Model
     ];
 
     protected $casts = [
-        
+        'date' => 'datetime:Y-m-d',
     ];
 
     // Relations

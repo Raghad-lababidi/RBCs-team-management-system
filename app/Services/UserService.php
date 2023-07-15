@@ -1,9 +1,7 @@
 <?php
 
 namespace App\Services;
-use App\Models\User;
-use App\Models\UserTeam;
-use App\Models\FilledForm;
+
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use App\Services\FileService;
@@ -12,6 +10,12 @@ use App\Enums\SemesterEnum;
 use Illuminate\Support\Str;
 use Hash;
 use Illuminate\Support\Facades\Crypt;
+
+use App\Models\User;
+use App\Models\UserTeam;
+use App\Models\FilledForm;
+use App\Models\Warning;
+use App\Models\Honoring;
 
 /**
  * Class UserService
@@ -195,8 +199,10 @@ class UserService
 
         $user = User::where('id',$request->user_id)->get();
         
-        // Send notification to specific member of team
-        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body);
+        $additional_data['action'] = "profile";
+
+        // Send notification to specific user
+        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body, $additional_data);
 
         return [];
     }
@@ -225,6 +231,53 @@ class UserService
         $filled_forms = FilledForm::with('form')->where('user_id',$user->id)->get();
 
         return $filled_forms;
+    }
+
+    public static function giveWarning($request)
+    {
+        Warning::create([
+            'reason' => $request->reason,
+            'description' => $request->description,
+            'date' => $request->date,
+            'type' => $request->type,
+            'user_id' => $request->user_id,
+        ]);
+
+        /*--------------------------- Notification ---------------------------*/
+        $notification_title = "إنذار لك!";
+        $notification_body = "تم توجيه إنذار جديد بحقك. ";
+
+        $user = User::where('id', $request->user_id)->get();
+        
+        $additional_data['action'] = "warning";
+
+        // Send notification to specific user
+        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body, $additional_data);
+
+        return [];
+    }
+
+    public static function giveHonoring($request)
+    {
+        Honoring::create([
+            'reason' => $request->reason,
+            'description' => $request->description,
+            'date' => $request->date,
+            'user_id' => $request->user_id,
+        ]);
+
+        /*--------------------------- Notification ---------------------------*/
+        $notification_title = "تكريم لك!";
+        $notification_body = "تم منحك تكريم جديد.";
+
+        $user = User::where('id',$request->user_id)->get();
+        
+        $additional_data['action'] = "honoring";
+
+        // Send notification to specific user
+        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body, $additional_data);
+
+        return [];
     }
 
 }
