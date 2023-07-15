@@ -52,6 +52,7 @@ class AuthService
                
                 $data['token'] = $admin->createToken('MyApp', ['admin-api'])->plainTextToken;
                 $data['role'] = $admin->getRoleNames();
+                $data['Permissions'] = $admin->getAllPermissions()->pluck('name');
                 $result['data']=$data;
 
                 if (!$data['token']){
