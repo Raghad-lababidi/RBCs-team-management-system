@@ -51,16 +51,17 @@ class Handler extends ExceptionHandler
                 'status'  => 403,
             ]);
         });
-        // $this->renderable(function (\Illuminate\Auth\AuthenticationException $e, $request) {
-        //     App::setLocale($request->header('language'));
-        //     if ($request->is('api/*')) {
-        //         return response()->json([
-        //             'success' => false,
-        //             'data' => [],
-        //             'message' => __('messages.unauthenticated')
-        //         ], 401);
-        //     }
-        // });
+        
+        $this->renderable(function (\Illuminate\Auth\AuthenticationException $e, $request) {
+            App::setLocale($request->header('language'));
+            if ($request->is('api/*')) {
+                return response()->json([
+                    'success' => false,
+                    'data' => [],
+                    'message' => __('messages.unauthenticated')
+                ], 401);
+            }
+        });
 
 
         // $this->reportable(function (Throwable $e) {
