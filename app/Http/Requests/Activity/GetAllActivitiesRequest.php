@@ -28,6 +28,7 @@ class GetAllActivitiesRequest extends FormRequest
         return [
             'search' => 'nullable|string|max:255|min:2',
             'per_page' => 'nullable|integer|max:50|min:1',
+            'team_id' => 'required|exists:teams,id',
         ];
     }
 

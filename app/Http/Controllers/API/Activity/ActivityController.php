@@ -46,9 +46,7 @@ class ActivityController extends Controller
     {
         try {
 
-            $user_id = auth()->user()->id;
-
-            $success = ActivityService::all($request, $user_id);
+            $success = ActivityService::all($request, $request->team_id);
 
             return $this->sendResponse('', $success);
         } catch (Exception $e) {

@@ -54,15 +54,13 @@ class ActivityService
         return true;
     }
     
-    public static function all($request, $user_id)
+    public static function all($request, $team_id)
     {
         $data = [];
 
         isset($request->per_page)? $per_page = $request->per_page: $per_page = 8;
 
-        $user_team = UserTeam::where('users_teams.status', UserTeamStatusEnum::Active)->where('user_id', $user_id)->orderBy('created_at', 'DESC')->first();
-
-        $activities = Activity::where('team_id', $user_team->team_id)->with('tasks', 'tasks.user')->orderBy('expected_start_date', 'DESC');
+        $activities = Activity::where('team_id', $team_id)->with('tasks', 'tasks.user')->orderBy('expected_start_date', 'DESC');
 
         if (isset($request->search)) {
             $search_keyword = $request->search;
