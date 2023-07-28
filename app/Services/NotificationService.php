@@ -42,7 +42,7 @@ class NotificationService
     public static function show($user, $per_page = 8)
     {
         $notifications = Notification::where('is_public', 1)
-        ->select('id', 'title', 'body', 'created_at');
+        ->select('id', 'title', 'body', 'created_at', 'notifications.action');
 
         $user_notifications = UserNotification::where('user_notifications.user_id', $user->id)
         ->join('notifications', 'user_notifications.notification_id', '=', 'notifications.id')
