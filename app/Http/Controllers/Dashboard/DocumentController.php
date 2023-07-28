@@ -35,10 +35,11 @@ class DocumentController extends Controller
                     $notification_body = "تم قبول طلبك ومنحك شهادة تدريب.";
                 }
             
-                $additional_data['action'] = "certificate"; 
+                $action = "certificate";
+                $additional_data['action'] = $action; 
         
                 // Send notification to team members
-                NotificationService::sendToSomeUsers($user, $notification_title, $notification_body, $additional_data);
+                NotificationService::sendToSomeUsers($user, $notification_title, $notification_body, $action, $additional_data);
            
             }
            

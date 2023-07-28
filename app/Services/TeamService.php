@@ -38,10 +38,11 @@ class TeamService
         $notification_title = "انضمام لفريق جديد";
         $notification_body = "أصبحت الآن عضو من أعضاء فريق ".$team->name.".";
 
-        $additional_data['action'] = "team";
-
+        $action = "team";
+        $additional_data['action'] = $action;
+        
         // Send notification to team members
-        NotificationService::sendToSomeUsers($users, $notification_title, $notification_body, $additional_data);
+        NotificationService::sendToSomeUsers($users, $notification_title, $notification_body, $action, $additional_data);
 
         return [];
     }

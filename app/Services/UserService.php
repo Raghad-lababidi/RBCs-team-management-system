@@ -199,10 +199,11 @@ class UserService
 
         $user = User::where('id',$request->user_id)->get();
         
-        $additional_data['action'] = "profile";
+        $action = "profile";
+        $additional_data['action'] = $action;
 
         // Send notification to specific user
-        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body, $additional_data);
+        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body, $action, $additional_data);
 
         return [];
     }
@@ -249,10 +250,11 @@ class UserService
 
         $user = User::where('id', $request->user_id)->get();
         
-        $additional_data['action'] = "warning";
+        $action = "warning";
+        $additional_data['action'] = $action;
 
         // Send notification to specific user
-        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body, $additional_data);
+        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body, $action, $additional_data);
 
         return [];
     }
@@ -270,12 +272,13 @@ class UserService
         $notification_title = "تكريم لك!";
         $notification_body = "تم منحك تكريم جديد.";
 
-        $user = User::where('id',$request->user_id)->get();
+        $user = User::where('id', $request->user_id)->get();
         
-        $additional_data['action'] = "honoring";
+        $action = "honoring";
+        $additional_data['action'] = $action;
 
         // Send notification to specific user
-        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body, $additional_data);
+        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body, $action, $additional_data);
 
         return [];
     }

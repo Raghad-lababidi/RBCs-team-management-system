@@ -20,8 +20,8 @@ class HomeService
     {
         $data = [];
 
-        $user_team = UserTeam::where('user_id', $user_id)->where('users_teams.status', UserTeamStatusEnum::Active)
-        ->join('teams', 'teams.id', '=', 'users_teams.team_id')->where('teams.status', TeamStatusEnum::Active)
+        $user_team = UserTeam::where('user_id', $user_id)//->where('users_teams.status', UserTeamStatusEnum::Active)
+        ->join('teams', 'teams.id', '=', 'users_teams.team_id')//->where('teams.status', TeamStatusEnum::Active)
         ->join('subjects', 'subjects.id', '=', 'teams.subject_id')->orderBy('teams.created_at', 'DESC')
         ->select('teams.id as team_id', 'subjects.name as subject_name')
         ->first();

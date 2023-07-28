@@ -27,10 +27,11 @@ class BonusService
         $notification_title = "نقطة جديدة بحوزتك! ";
         $notification_body = " قام قائد فريق ".$leader_name." بمنحك نقطة ";
 
-        $additional_data['action'] = "profile";
+        $action = "profile";
+        $additional_data['action'] = $action;
 
         // Send notification to specific member of team
-        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body, $additional_data);
+        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body, $action, $additional_data);
 
         return [];
     }

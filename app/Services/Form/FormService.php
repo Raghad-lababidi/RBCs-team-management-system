@@ -38,10 +38,11 @@ class FormService
         $notification_title = "استبيان جديد! ";
         $notification_body = "هناك استبيان جديد يمكنك المشاركة به";
 
-        $additional_data['action'] = "activity";
+        $action = "form";
+        $additional_data['action'] = $action;
 
         // Send notification to users in same unite
-        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body);
+        NotificationService::sendToSomeUsers($user, $notification_title, $action, $notification_body);
 
         return $form;
     } 

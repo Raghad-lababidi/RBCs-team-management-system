@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\API\Activity;
 
-use App\Enums\ActivityStatusEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Activity\GetActivityRequest;
 use App\Http\Requests\Activity\GetAllActivitiesRequest;
@@ -21,11 +20,15 @@ class ActivityController extends Controller
             $leader = auth()->user()->id; 
             $success = ActivityService::create($request, $leader);
 
-            if(!$success) {
-                return $this->sendError('انت لست قائد فريق', 500);
+            if($success == "unactive") {
+                return $this->sendError('لا يمكنك الإضافة، فعالية الفريق انتهت', 401);
             }
 
-            return $this->sendResponse('تمت الإضافة بنجاح', $success);
+            if(!$success) {
+                return $this->sendError('انت لست قائد فريق', 401);
+            }
+            
+            return $this->sendResponse('تمت الإضافة بنجاح', []);
         } catch (Exception $e) {
             return $this->sendError('حدث خطأ ما أثناء الإضافة، الرجاء تحديث الصفحة والمحاولة مجدداً أو تواصل مع الإدارة', 500);
         }

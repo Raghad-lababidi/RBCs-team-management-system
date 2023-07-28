@@ -48,10 +48,11 @@ class TaskService
         $notification_title = "مهمة جديدة لك!";
         $notification_body = " قام قائد فريق ".$leader_name." بإضافة مهمة جديدة لك ";
 
-        $additional_data['action'] = "activity";
-
+        $action = "activity";
+        $additional_data['action'] = $action;
+        
         // Send notification to specific member of team
-        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body, $additional_data);
+        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body, $action, $additional_data);
 
         return [];
     }
@@ -95,10 +96,11 @@ class TaskService
             $notification_title = "إتمام مهمة";
             $notification_body = " قام ".$user_name." بإتمام مهمته. ";
     
-            $additional_data['action'] = "activity"; 
-    
+            $action = "activity"; 
+            $additional_data['action'] = $action;
+
             // Send notification to team members
-            NotificationService::sendToSomeUsers($users, $notification_title, $notification_body, $additional_data);
+            NotificationService::sendToSomeUsers($users, $notification_title, $notification_body, $action, $additional_data);
         }
 
         return true;

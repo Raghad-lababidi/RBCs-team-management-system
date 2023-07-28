@@ -13,6 +13,7 @@ class Notification extends Model
         'title',
         'body',
         'is_public',
+        'action',
     ];
 
     public function users()

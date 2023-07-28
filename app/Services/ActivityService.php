@@ -4,10 +4,10 @@ namespace App\Services;
 
 use App\Enums\ActivityStatusEnum;
 use App\Enums\TeamStatusEnum;
-use App\Enums\UserTeamStatusEnum;
 use App\Models\Activity;
 use App\Models\User;
 use App\Models\UserTeam;
+use App\Models\Team;
 use Carbon\Carbon;
 
 /**
@@ -24,6 +24,12 @@ class ActivityService
 
         if($team->is_leader == 0) {
             return false;
+        }
+
+        $team = Team::where('id', $request->team_id)->first();
+
+        if($team->status == TeamStatusEnum::InActive) {
+            return "unactive";
         }
 
         Activity::create([
@@ -45,13 +51,14 @@ class ActivityService
             $notification_title = "وظيفة جديدة";
             $notification_body = " قام قائد فريق ".$leader_name->ar_full_name." بإضافة وظيفة جديدة ";
     
-            $additional_data['action'] = "activity"; 
+            $action = "activity";
+            $additional_data['action'] = $action; 
     
             // Send notification to team members
-            NotificationService::sendToSomeUsers($users, $notification_title, $notification_body, $additional_data);
+            NotificationService::sendToSomeUsers($users, $notification_title, $notification_body, $action, $additional_data);
         }
 
-        return true;
+        return "add_done";
     }
     
     public static function all($request, $team_id)
@@ -113,10 +120,11 @@ class ActivityService
             $notification_title = "إتمام وظيفة";
             $notification_body = " قام قائد فريق ".$leader->ar_full_name." بإتمام الوظيفة  ";
     
-            $additional_data['action'] = "activity"; 
+            $action = "activity";
+            $additional_data['action'] = $action; 
     
             // Send notification to team members
-            NotificationService::sendToSomeUsers($users, $notification_title, $notification_body, $additional_data);
+            NotificationService::sendToSomeUsers($users, $notification_title, $notification_body, $action, $additional_data);
         }
 
         return true;
