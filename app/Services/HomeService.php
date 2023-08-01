@@ -49,15 +49,20 @@ class HomeService
             $data['cancel_activities'] = Activity::where('team_id', $user_team->team_id)
             ->where('status', ActivityStatusEnum::Cancel)->count();
 
+            $data['pending_tasks'] = Task::join('activities', 'tasks.activity_id', '=', 'activities.id')
+            ->where('activities.team_id', $user_team->team_id)->where('tasks.status', TaskStatusEnum::ToDo)
+            ->leftjoin('users', 'users.id', '=', 'tasks.user_id')
+            ->select('tasks.id', 'activities.id as activity_id', 'users.id as user_id', 'users.ar_full_name as user_name', 'activities.title as activity_title', 'tasks.type as task_type', 'tasks.status')->get();
+
             $data['doing_tasks'] = Task::join('activities', 'tasks.activity_id', '=', 'activities.id')
             ->where('activities.team_id', $user_team->team_id)->where('tasks.status', TaskStatusEnum::Doing)
             ->leftjoin('users', 'users.id', '=', 'tasks.user_id')
-            ->select('tasks.id', 'activities.id as activity_id', 'users.id as user_id', 'users.ar_full_name as user_name', 'activities.title as activity_title', 'tasks.type as task_type')->get();
+            ->select('tasks.id', 'activities.id as activity_id', 'users.id as user_id', 'users.ar_full_name as user_name', 'activities.title as activity_title', 'tasks.type as task_type', 'tasks.status')->get();
 
             $data['finish_tasks'] = Task::join('activities', 'tasks.activity_id', '=', 'activities.id')
             ->where('activities.team_id', $user_team->team_id)->where('tasks.status', TaskStatusEnum::Finish)
             ->leftjoin('users', 'users.id', '=', 'tasks.user_id')
-            ->select('tasks.id', 'activities.id as activity_id', 'users.id as user_id', 'users.ar_full_name as user_name', 'activities.title as activity_title', 'tasks.type as task_type')->get();
+            ->select('tasks.id', 'activities.id as activity_id', 'users.id as user_id', 'users.ar_full_name as user_name', 'activities.title as activity_title', 'tasks.type as task_type', 'tasks.status')->get();
         }
 
         return $data;
