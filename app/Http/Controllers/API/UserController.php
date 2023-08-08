@@ -5,10 +5,11 @@ namespace App\Http\Controllers\API;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Services\UserService;
+use App\Http\Requests\User\UpdatePhotoRequest;
 
 class UserController extends Controller
 {
-    public function updatePhoto(Request $request)
+    public function updatePhoto(UpdatePhotoRequest $request)
     {
         try {
             $success = UserService::updatePhoto($request);

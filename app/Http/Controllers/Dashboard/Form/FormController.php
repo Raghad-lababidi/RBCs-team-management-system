@@ -10,10 +10,17 @@ use App\Services\Form\OptionService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
+use App\Http\Requests\Form\StoreFormRequest;
+use App\Http\Requests\Form\DeleteFormRequest;
+use App\Http\Requests\Form\GetFormRequest;
+use App\Http\Requests\Form\GetFormsRequest;
+use App\Http\Requests\Form\UpdateFormStatusRequest;
+use App\Http\Requests\Form\UpdateTemplateRequest;
+
 
 class FormController extends Controller
 {
-    public function create(Request $request)
+    public function create(StoreFormRequest $request)
     {
         try {
             DB::beginTransaction();
@@ -47,7 +54,7 @@ class FormController extends Controller
             return $this->sendError('حدث خطأ ما أثناء الإضافة، الرجاء تحديث الصفحة والمحاولة مجدداً أو تواصل مع الإدارة', 500);
         }
     }
-    public function getForms(Request $request)
+    public function getForms(GetFormsRequest $request)
     {
         try {
             $data = FormService::all($request);
@@ -58,7 +65,7 @@ class FormController extends Controller
         }
     }
 
-    public function updateStatus(Request $request)
+    public function updateStatus(UpdateFormStatusRequest $request)
     {
         try {
             $success = FormService::updateStatus($request);
@@ -80,7 +87,7 @@ class FormController extends Controller
         }
     }
 
-    public function updateTemplate(Request $request)
+    public function updateTemplate(UpdateTemplateRequest $request)
     {
         try {
             $success = FormService::updateTemplate($request);
@@ -91,7 +98,7 @@ class FormController extends Controller
         }
     }
 
-    public function showForm(Request $request)
+    public function showForm(GetFormRequest $request)
     {
         try {
             $form = FormService::getForm($request->id);
@@ -102,7 +109,7 @@ class FormController extends Controller
         }
     }
 
-    public function delete(Request $request)
+    public function delete(DeleteFormRequest $request)
     {
         try {
             $success = FormService::delete($request->id);

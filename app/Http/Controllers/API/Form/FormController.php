@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Services\Form\FormService;
 
+use App\Http\Requests\Form\ShowFormRequest;
+
 class FormController extends Controller
 {
     public function getCertificateForm(Request $request)
@@ -19,7 +21,7 @@ class FormController extends Controller
         }
     }
 
-    public function showForm(Request $request)
+    public function showForm(ShowFormRequest $request)
     {
         try {
             $form = FormService::getForm($request->id);

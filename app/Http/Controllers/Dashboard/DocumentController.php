@@ -21,7 +21,7 @@ class DocumentController extends Controller
 
             /*--------------------------- Notification ---------------------------*/
             if($success) {
-                $user = User::where('id', $request->user_iي)->select('id', 'fcm_token')->get();
+                $user = User::where('id', $request->user_id)->select('id', 'fcm_token')->get();
 
                 $notification_title = "تم قبول طلبك.";
 

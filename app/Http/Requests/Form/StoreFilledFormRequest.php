@@ -15,7 +15,7 @@ class StoreFilledFormRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -26,7 +26,25 @@ class StoreFilledFormRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'fill_date' => 'required|date|date_format:Y-m-d',
+            'form_id' => 'required|exists:forms,id',
+            'fields' => 'required|array',
+            'fields.*.form_field_id' => 'required|exists:form_fields,id',
+            'fields.*.selected_option_id' => 'nullable|exists:options,id',
+            'fields.*.is_checked' => 'nullable|in:1,0',
+            'fields.*.text_value' => 'nullable|string',
+            'fields.*.numeric_value' => 'nullable|string',
+            'fields.*.date_time_value' => 'nullable|string',
         ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        throw new HttpResponseException(
+            response()->json([
+                'success' => false,
+                'message' => $validator->errors()->first(),
+            ], 422)
+        );
     }
 }

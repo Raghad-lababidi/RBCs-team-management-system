@@ -6,9 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Services\FormTypeService;
 use Illuminate\Http\Request;
 
+use App\Http\Requests\FormStoreFormTypeRequest;
+
 class FormTypeController extends Controller
 {
-    public function create(Request $request)
+    public function create(StoreFormTypeRequest $request)
     {
         try {
             $success = FormTypeService::create($request);
