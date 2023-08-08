@@ -4,6 +4,7 @@ namespace App\Services;
 use App\Models\User;
 use App\Models\UserTeam;
 use App\Models\FilledForm;
+use App\Models\Faculty;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use App\Services\FileService;
@@ -22,7 +23,16 @@ class UserService
     
     public static function create($request)
     {
-        $uuid = null;
+        $university_id= Faculty::where('id',$request->faculty_id)->pluck('university_id');
+        if($request->volunteer_semester='first'){
+            $month='09';
+        }
+        else{
+            $month='02';
+        }
+
+        $count=User::where('faculty_id',$request->faculty_id)->where('university_statrt_date->first_year',$request->university_statrt_date[0])->count();
+        $uuid = $university_id[0].$request->faculty_id.$request->volunteer_date[0].$month.$request->university_statrt_date[0].dechex($count+1);
         $password = Str::random(8);
         $university = [
             'first_year' => $request->university_statrt_date[0],
@@ -102,6 +112,7 @@ class UserService
         return $data;
     }
 
+  
     public static function getAccount($request)
     {
         $data=[];
@@ -122,6 +133,7 @@ class UserService
 
     public static function updatePhoto($request)
     {
+        $data=[];
         $user =Auth::user();
 
         if (isset($request->image)) {
@@ -135,18 +147,20 @@ class UserService
             }
         }
         $user->save();
-
-        return [];
+        $data['new_image']=$user->personal_image;
+        return $data;
     }
 
     public static function getInfo()
     {
         $data=[];
         $user=Auth::user();
-        $data['user'] = User::select('id','uuid','ar_full_name','personal_image')->where('id', $user->id)
+        $data['user'] = User::select('id','ar_full_name','en_full_name','personal_image','volunteer_semester','user_name','mobile_phone','facebook_account','email')
+        ->where('id', $user->id)
         ->withCount('warnings','documents')->first();
         $data['position'] = UserTeam::select('is_leader')->where('user_id', $user->id)->latest()->first();
         $data['role'] = $user->getRoleNames();
+    
 
         return $data;
     }

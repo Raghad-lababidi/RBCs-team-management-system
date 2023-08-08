@@ -24,8 +24,8 @@ class AddUserNotification extends Notification
      */
     public function __construct($password)
     {
-        $this->message= 'أهلاً بك في فريق RBCs لقد تم قبولك في الفريق';
-        $this->subject= 'رسالة قبول';
+        $this->message= 'you have been accepted , Welcome to RBCs team ';
+        $this->subject= 'Application accepted';
         $this->mailer= 'smtp';
         $this->password=$password;
     }
@@ -52,10 +52,13 @@ class AddUserNotification extends Notification
         return (new MailMessage)
         ->mailer('smtp')
         ->subject($this->subject)
+        ->greeting('Congratulations!')
         ->line($this->message)
-        ->line('يمكنك تحميل التطبيق الخاص بالمتطوعين من الرابط التالي :')
+        ->line('you can download the volunteer application through the fallowing link :')
+        ->action('Download Now',url('/'))
+        ->line('your account information :')
         ->line('your email : '.$notifiable->email)
-        ->line('your password : ' . $this->password);
+        ->line('your password : '. $this->password);
     }
 
     /**
