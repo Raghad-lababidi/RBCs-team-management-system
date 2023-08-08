@@ -71,6 +71,28 @@ class UserController extends Controller
         }
     }
 
+    public function allUniversity(Request $request)
+    {
+        try {
+            $success = UserService::allUniversity($request);
+
+            return $this->sendResponse('', $success);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
+        }
+    }
+
+    public function allFaculty(Request $request)
+    {
+        try {
+            $success = UserService::allFaculty($request);
+
+            return $this->sendResponse('', $success);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
+        }
+    }
+
     public function getAccount(Request $request)
     {
         try {

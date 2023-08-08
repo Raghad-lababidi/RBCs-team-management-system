@@ -115,6 +115,60 @@ class UserService
         
         return $data;
     }
+
+    public static function allUniversity($request)
+    {
+        $data=[];
+        isset($request->per_page)? $per_page = $request->per_page: $per_page = 8;
+        $users = User::with(['faculty.university' =>function($query){
+            $query->select('id','name','city')->where('id', Auth::user()->faculty->university_id);
+        }])->with(['faculty' =>function($query){
+            $query->select('id','name','university_id');
+        }])->select('id', 'ar_full_name','uuid','volunteer_date','faculty_id');
+          
+        if(isset($request->search)){
+            $search_keyword = $request->search;
+            $users->where('ar_full_name', 'LIKE', '%' . $search_keyword . '%');
+        } 
+    
+        if(isset($request->faculty)){  
+            $users->where('faculty_id',$request->faculty);
+        }
+       
+        if(isset($request->sort_order)){
+            $users->orderBY('volunteer_date',$request->sort_order);
+        }
+
+        $users = $users->paginate($per_page);
+        $data = $users;
+        
+        return $data;
+    }
+
+    public static function allFaculty($request)
+    {
+        $data=[];
+        isset($request->per_page)? $per_page = $request->per_page: $per_page = 8;
+        $users = User::with(['faculty.university' =>function($query){
+            $query->select('id','name','city');
+        }])->with(['faculty' =>function($query){
+            $query->select('id','name','university_id')->where('id', Auth::user()->faculty->id);
+        }])->select('id', 'ar_full_name','uuid','volunteer_date','faculty_id');
+          
+        if(isset($request->search)){
+            $search_keyword = $request->search;
+            $users->where('ar_full_name', 'LIKE', '%' . $search_keyword . '%');
+        } 
+       
+        if(isset($request->sort_order)){
+            $users->orderBY('volunteer_date',$request->sort_order);
+        }
+
+        $users = $users->paginate($per_page);
+        $data = $users;
+        
+        return $data;
+    }
   
     public static function getAccount($request)
     {
