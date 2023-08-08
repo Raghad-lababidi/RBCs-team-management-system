@@ -3,7 +3,9 @@
 namespace App\Exceptions;
 
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Support\Facades\App;
 use Throwable;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 class Handler extends ExceptionHandler
 {
@@ -43,8 +45,27 @@ class Handler extends ExceptionHandler
      */
     public function register()
     {
-        $this->reportable(function (Throwable $e) {
-            //
+        $this->renderable(function (AccessDeniedHttpException $e, $request) {
+            return response()->json([
+                'message' => 'You do not have the required authorization.',
+                'status'  => 403,
+            ]);
         });
+        
+        $this->renderable(function (\Illuminate\Auth\AuthenticationException $e, $request) {
+            App::setLocale($request->header('language'));
+            if ($request->is('api/*')) {
+                return response()->json([
+                    'success' => false,
+                    'data' => [],
+                    'message' => __('messages.unauthenticated')
+                ], 401);
+            }
+        });
+
+
+        // $this->reportable(function (Throwable $e) {
+        //     //
+        // });
     }
 }

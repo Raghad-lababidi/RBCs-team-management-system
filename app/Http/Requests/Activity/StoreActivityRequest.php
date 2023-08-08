@@ -26,10 +26,11 @@ class StoreActivityRequest extends FormRequest
     public function rules()
     {
         return [
-            'title'=> 'required|string',
-            'description'=> 'required|string',
-            'expected_start_date'=> 'required|date',
-            'expected_end_date'=> 'required|date',
+            'title' => 'required|string',
+            'description' => 'required|string',
+            'expected_start_date' => 'required|date',
+            'expected_end_date' => 'required|date',
+            'team_id' => 'required|exists:teams,id'
         ];
     }
 

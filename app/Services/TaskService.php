@@ -6,6 +6,7 @@ use App\Enums\TaskStatusEnum;
 use App\Models\Activity;
 use App\Models\Task;
 use App\Models\User;
+use App\Models\UserTeam;
 use Carbon\Carbon;
 
 /**
@@ -17,6 +18,7 @@ class TaskService
     public static function create($request)
     {
         $leader_name = auth()->user()->ar_full_name; 
+
         $activity = Activity::where('id', $request->activity_id)->first();
 
         if($request->index == 0) {
@@ -38,12 +40,19 @@ class TaskService
             'user_id' => $request->user_id,
         ]);
 
+        /*--------------------------- Notification ---------------------------*/
+        $additional_data = [];
+        
         $user = User::where('id', $request->user_id)->select('id', 'fcm_token')->get();
+        
         $notification_title = "مهمة جديدة لك!";
         $notification_body = " قام قائد فريق ".$leader_name." بإضافة مهمة جديدة لك ";
 
+        $action = "activity";
+        $additional_data['action'] = $action;
+        
         // Send notification to specific member of team
-        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body);
+        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body, $action, $additional_data);
 
         return [];
     }
@@ -63,14 +72,36 @@ class TaskService
     {
         $task = Task::where('id', $task_id)->first();
 
+        $user_name = User::where('id', $user_id)->first()->ar_full_name;
+
+        $activity = Activity::where('id', $task->activity_id)->first();
+
         if($task->user_id != $user_id) {
             return false;
         }
 
         $task->status = TaskStatusEnum::Finish;
         $task->note = isset($note) ? $note : null;
+        $task->actual_end_date = Carbon::now();
         
         $task->save();
+
+        /*--------------------------- Notification ---------------------------*/
+        $member_ids = UserTeam::where('team_id', $activity->team_id)->where('user_id', '!=', $user_id)->select('user_id')->get();
+        
+        if(isset($member_ids)) {
+          
+            $users = User::whereIn('id', $member_ids)->select('id', 'fcm_token')->get();
+            
+            $notification_title = "إتمام مهمة";
+            $notification_body = " قام ".$user_name." بإتمام مهمته. ";
+    
+            $action = "activity"; 
+            $additional_data['action'] = $action;
+
+            // Send notification to team members
+            NotificationService::sendToSomeUsers($users, $notification_title, $notification_body, $action, $additional_data);
+        }
 
         return true;
     }

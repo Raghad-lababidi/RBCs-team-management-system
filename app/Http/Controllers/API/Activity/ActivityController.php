@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers\API\Activity;
 
-use App\Enums\ActivityStatusEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Activity\GetActivityRequest;
 use App\Http\Requests\Activity\GetAllActivitiesRequest;
 use App\Http\Requests\Activity\StoreActivityRequest;
 use App\Http\Requests\Activity\UpdateActivityStatusRequest;
+use App\Http\Requests\Activity\CompleteActivityRequest;
 use App\Services\ActivityService;
 use Illuminate\Http\Request;
 
@@ -20,11 +20,15 @@ class ActivityController extends Controller
             $leader = auth()->user()->id; 
             $success = ActivityService::create($request, $leader);
 
-            if(!$success) {
-                return $this->sendError('انت لست قائد فريق', 500);
+            if($success == "unactive") {
+                return $this->sendError('لا يمكنك الإضافة، فعالية الفريق انتهت', 401);
             }
 
-            return $this->sendResponse('تمت الإضافة بنجاح', $success);
+            if(!$success) {
+                return $this->sendError('انت لست قائد فريق', 401);
+            }
+            
+            return $this->sendResponse('تمت الإضافة بنجاح', []);
         } catch (Exception $e) {
             return $this->sendError('حدث خطأ ما أثناء الإضافة، الرجاء تحديث الصفحة والمحاولة مجدداً أو تواصل مع الإدارة', 500);
         }
@@ -45,9 +49,7 @@ class ActivityController extends Controller
     {
         try {
 
-            $user_id = auth()->user()->id;
-
-            $success = ActivityService::all($request, $user_id);
+            $success = ActivityService::all($request, $request->team_id);
 
             return $this->sendResponse('', $success);
         } catch (Exception $e) {
@@ -63,6 +65,17 @@ class ActivityController extends Controller
             return $this->sendResponse('تم الحذف بنجاح', $success);
         } catch (Exception $e) {
             return $this->sendError('هناك خطأ في الحذف الرجاء المحاولة مجددا', 500);
+        }
+    }
+
+    public function completeActivity(CompleteActivityRequest $request)
+    {
+        try {
+            $success = ActivityService::completeActivity($request->activity_id);
+
+            return $this->sendResponse('تم إتمام الوظيفة بنجاح', []);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ أثناء الإتمام، الرجاء المحاولة مجدداً', 500);
         }
     }
 }

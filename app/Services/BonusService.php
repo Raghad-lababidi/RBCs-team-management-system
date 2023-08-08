@@ -13,18 +13,25 @@ class BonusService
 {
     public static function give($request)
     {
+        $leader_name = auth()->user()->ar_full_name;
+        
         $user_team = UserTeam::where('user_id', $request->user_id)->where('team_id', $request->team_id)->first();
 
         $user_team->points_count += 1;
 
         $user_team->save();
         
-        $user = User::where('id', $request->user_id)->select('id', 'fcm_token')->first();
+        /*--------------------------- Notification ---------------------------*/
+        $user = User::where('id', $request->user_id)->select('id', 'fcm_token')->get();
+
         $notification_title = "نقطة جديدة بحوزتك! ";
-        $notification_body = " قام قائد فريق".$leader_name." بمنحك نقطة";
+        $notification_body = " قام قائد فريق ".$leader_name." بمنحك نقطة ";
+
+        $action = "profile";
+        $additional_data['action'] = $action;
 
         // Send notification to specific member of team
-        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body);
+        NotificationService::sendToSomeUsers($user, $notification_title, $notification_body, $action, $additional_data);
 
         return [];
     }

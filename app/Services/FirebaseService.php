@@ -15,16 +15,15 @@ class FirebaseService
 
         //array of token
         $fcmTokens = $users->pluck('fcm_token')->all();
-        // $fcmTokens = ["ezIAY0ZqSTCSizjk5b1Mm-:APA91bGSFjf7KKHG5vLNUYLTDew23Ulh6bVGyRfrpVuF2BPjtXYo3mippE-7jsU4RMwS0oQBCbrsytVzScHLRLEz73gWWS7aD8vZRj4Fx-EfjWq5w40f3jnHpye_lkLnyQfcGnsFVKxQ"];
- 
+    
         $data = [
             "registration_ids" => $fcmTokens,
             "notification" => [
                 "title" => $title,
-                "body" => $body
+                "body" => $body,
             ],
-            
-            // "data" => $additional_data
+
+            "data" => $additional_data
         ];
 
         $encodedData = json_encode($data);
@@ -42,7 +41,7 @@ class FirebaseService
         curl_setopt($ch, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_POSTFIELDS, $encodedData);
-        $result = curl_exec($ch);
+     return   $result = curl_exec($ch);
         if ($result === FALSE) {
             die('Curl failed: ' . curl_error($ch));
         }

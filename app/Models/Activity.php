@@ -19,7 +19,6 @@ class Activity extends Model
         'actual_end_date',
         'status', 
         'team_id',
-        
     ];
 
     protected $hidden = [

@@ -11,7 +11,7 @@ use BenSampo\Enum\Enum;
  */
 final class WarningTypeEnum extends Enum
 {
-    const OptionOne = 0;
-    const OptionTwo = 1;
-    const OptionThree = 2;
+    const Stimulation = 0;
+    const Warning = 1;
+    const Punishment = 2;
 }
