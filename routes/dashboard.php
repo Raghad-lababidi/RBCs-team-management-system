@@ -152,7 +152,7 @@ Route::group(['prefix' => 'admin'], function () {
 
         //User
         Route::group(['prefix' => 'user'], function () {
-          Route::post('add', [UserController::class, 'create'])->name('add_user')->middleware('can:add_user');
+          Route::post('add', [UserController::class, 'create'])->name('add_user');//->middleware('can:add_user');
           Route::post('give-role', [UserController::class, 'giveRole'])->name('give_role');
           Route::post('remove-role', [UserController::class, 'removeRole'])->name('remove_role')->middleware('can:remove_role');
           Route::get('roles', [UserController::class, 'getRoles'])->name('get_roles')->middleware('can:get_roles');

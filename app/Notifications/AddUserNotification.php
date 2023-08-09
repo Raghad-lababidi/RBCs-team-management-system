@@ -54,7 +54,7 @@ class AddUserNotification extends Notification
         ->subject($this->subject)
         ->greeting('Congratulations!')
         ->line($this->message)
-        ->line('you can download the volunteer application through the fallowing link :')
+        ->line('you can download the volunteer application through the following link :')
         ->action('Download Now',url('/'))
         ->line('your account information :')
         ->line('your email : '.$notifiable->email)
