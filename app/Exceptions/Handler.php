@@ -58,14 +58,9 @@ class Handler extends ExceptionHandler
                 return response()->json([
                     'success' => false,
                     'data' => [],
-                    'message' => __('messages.unauthenticated')
+                    'message' => __('لم يتم تسجيل الدخول')
                 ], 401);
             }
         });
-
-
-        // $this->reportable(function (Throwable $e) {
-        //     //
-        // });
     }
 }
