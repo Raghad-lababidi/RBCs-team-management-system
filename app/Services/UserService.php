@@ -16,6 +16,7 @@ use App\Models\UserTeam;
 use App\Models\FilledForm;
 use App\Models\Warning;
 use App\Models\Honoring;
+use App\Models\Faculty;
 
 /**
  * Class UserService
@@ -26,7 +27,16 @@ class UserService
     
     public static function create($request)
     {
-        $uuid = null;
+        $university_id= Faculty::where('id',$request->faculty_id)->pluck('university_id');
+        if($request->volunteer_semester='first'){
+            $month='09';
+        }
+        else{
+            $month='02';
+        }
+
+        $count=User::where('faculty_id',$request->faculty_id)->where('university_statrt_date->first_year',$request->university_statrt_date[0])->count();
+        $uuid = $university_id[0].$request->faculty_id.$request->volunteer_date[0].$month.$request->university_statrt_date[0].dechex($count+1);
         $password = Str::random(8);
         $university = [
             'first_year' => $request->university_start_date[0],
@@ -106,6 +116,60 @@ class UserService
         return $data;
     }
 
+    public static function allUniversity($request)
+    {
+        $data=[];
+        isset($request->per_page)? $per_page = $request->per_page: $per_page = 8;
+        $users = User::with(['faculty.university' =>function($query){
+            $query->select('id','name','city')->where('id', Auth::user()->faculty->university_id);
+        }])->with(['faculty' =>function($query){
+            $query->select('id','name','university_id');
+        }])->select('id', 'ar_full_name','uuid','volunteer_date','faculty_id');
+          
+        if(isset($request->search)){
+            $search_keyword = $request->search;
+            $users->where('ar_full_name', 'LIKE', '%' . $search_keyword . '%');
+        } 
+    
+        if(isset($request->faculty)){  
+            $users->where('faculty_id',$request->faculty);
+        }
+       
+        if(isset($request->sort_order)){
+            $users->orderBY('volunteer_date',$request->sort_order);
+        }
+
+        $users = $users->paginate($per_page);
+        $data = $users;
+        
+        return $data;
+    }
+
+    public static function allFaculty($request)
+    {
+        $data=[];
+        isset($request->per_page)? $per_page = $request->per_page: $per_page = 8;
+        $users = User::with(['faculty.university' =>function($query){
+            $query->select('id','name','city');
+        }])->with(['faculty' =>function($query){
+            $query->select('id','name','university_id')->where('id', Auth::user()->faculty->id);
+        }])->select('id', 'ar_full_name','uuid','volunteer_date','faculty_id');
+          
+        if(isset($request->search)){
+            $search_keyword = $request->search;
+            $users->where('ar_full_name', 'LIKE', '%' . $search_keyword . '%');
+        } 
+       
+        if(isset($request->sort_order)){
+            $users->orderBY('volunteer_date',$request->sort_order);
+        }
+
+        $users = $users->paginate($per_page);
+        $data = $users;
+        
+        return $data;
+    }
+  
     public static function getAccount($request)
     {
         $data=[];
@@ -126,6 +190,7 @@ class UserService
 
     public static function updatePhoto($request)
     {
+        $data=[];
         $user =Auth::user();
 
         if (isset($request->image)) {
@@ -139,18 +204,20 @@ class UserService
             }
         }
         $user->save();
-
-        return [];
+        $data['new_image']=$user->personal_image;
+        return $data;
     }
 
     public static function getInfo()
     {
         $data=[];
         $user=Auth::user();
-        $data['user'] = User::select('id','uuid','ar_full_name','personal_image')->where('id', $user->id)
+        $data['user'] = User::select('id','ar_full_name','en_full_name','personal_image','volunteer_semester','user_name','mobile_phone','facebook_account','email')
+        ->where('id', $user->id)
         ->withCount('warnings','documents')->first();
         $data['position'] = UserTeam::select('is_leader')->where('user_id', $user->id)->latest()->first();
         $data['role'] = $user->getRoleNames();
+    
 
         return $data;
     }

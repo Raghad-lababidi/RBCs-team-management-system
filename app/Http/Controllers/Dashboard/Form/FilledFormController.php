@@ -8,10 +8,15 @@ use App\Services\Form\FilledFormService;
 use App\Services\Form\FilledFormFieldService;
 use Illuminate\Support\Facades\DB;
 
+use App\Http\Requests\Form\StoreFilledFormRequest;
+use App\Http\Requests\Form\ShowRepliesRequest;
+use App\Http\Requests\Form\ShowFilledFormRequest;
+use App\Http\Requests\Form\UpdateReplyStatusRequest;
+
 class FilledFormController extends Controller
 {
 
-    public function create(Request $request)
+    public function create(StoreFilledFormRequest  $request)
     {
         try {
             DB::beginTransaction();
@@ -32,7 +37,7 @@ class FilledFormController extends Controller
     }
 
    
-    public function show(Request $request)
+    public function show(ShowFilledFormRequest $request)
     {
         try {
             $filled_form = FilledFormService::show($request->filled_id);
@@ -42,7 +47,7 @@ class FilledFormController extends Controller
         }
     }
 
-    public function replies(Request $request)
+    public function replies(ShowRepliesRequest $request)
     {
         try {
             $filled_forms = FilledFormService::replies($request);
@@ -52,7 +57,7 @@ class FilledFormController extends Controller
         }
     }
 
-    public function updateStatus(Request $request)
+    public function updateStatus(UpdateReplyStatusRequest $request)
     {
         try {
             $success = FilledFormService::updateStatus($request);
