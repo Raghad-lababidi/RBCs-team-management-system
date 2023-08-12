@@ -56,7 +56,11 @@ Route::group(['prefix' => 'admin'], function () {
 
         // Statistics
         Route::group(['prefix' => 'statistics'], function () {
-            Route::get('/show', [StatisticsController::class, 'show']);
+            Route::get('admin/show', [StatisticsController::class, 'adminStatistics']);
+            Route::get('university/show', [StatisticsController::class, 'universityStatistics']);
+            Route::get('faculty/show', [StatisticsController::class, 'facultyStatistics']);
+            Route::get('certification/show', [StatisticsController::class, 'certificationStatistics']);
+            Route::get('batch-board/show', [StatisticsController::class, 'batchBoardStatistics']);
         });
         
         // Role

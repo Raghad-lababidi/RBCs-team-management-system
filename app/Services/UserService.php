@@ -29,8 +29,8 @@ class UserService
         $uuid = null;
         $password = Str::random(8);
         $university = [
-            'first_year' => $request->university_statrt_date[0],
-            'second_year' => $request->university_statrt_date[1],
+            'first_year' => $request->university_start_date[0],
+            'second_year' => $request->university_start_date[1],
         ];
         $graduation = [
             'first_year' => $request->graduation_date[0],
@@ -41,7 +41,7 @@ class UserService
             'second_year' => $request->volunteer_date[1],
         ];
 
-        $university_statrt_date = json_encode($university);
+        $university_start_date = json_encode($university);
 
         $graduation_date = json_encode($graduation);
 
@@ -52,7 +52,7 @@ class UserService
             'ar_full_name' => $request->ar_full_name,
             'en_full_name' => $request->en_full_name,
             'gender' => $request->gender,
-            'university_statrt_date' => $university_statrt_date,
+            'university_start_date' => $university_start_date,
             'graduation_date' => $graduation_date,      
             'volunteer_date' => $volunteer_date,  
             'volunteer_semester' => SemesterEnum::getStatus($request->volunteer_semester),
