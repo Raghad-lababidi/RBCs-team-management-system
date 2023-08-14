@@ -296,7 +296,7 @@ class UserService
     public static function getFilledForm()
     {
         $user = Auth::user();
-        $filled_forms = FilledForm::with('form')->where('user_id',$user->id)->get();
+        $filled_forms = FilledForm::with('form')->where('user_id',$user->id)->orderBy('created_at', 'DESC')->get();
 
         return $filled_forms;
     }
