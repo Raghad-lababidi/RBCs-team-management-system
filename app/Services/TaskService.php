@@ -21,10 +21,10 @@ class TaskService
 
         $activity = Activity::where('id', $request->activity_id)->first();
 
-        if($request->index == 0) {
+        if($request->index == 1) {
             $expected_start_date = $activity->expected_start_date;
         } else {
-            $task = Task::where('index', $request->index - 1)->first();
+            $task = Task::where('activity_id', $request->activity_id)->where('index', $request->index - 1)->first();
             $expected_start_date = isset($task->actual_end_date)? $task->actual_end_date : null;
         }
 
