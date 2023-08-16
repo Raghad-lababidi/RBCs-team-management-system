@@ -21,21 +21,31 @@ class TaskService
 
         $activity = Activity::where('id', $request->activity_id)->first();
 
-        if($request->index == 1) {
+        $last_task = Task::where('activity_id', $request->activity_id)->orderBy('created_at', 'DESC')->first();
+
+        if(!isset($last_task)) {
+            $index = 1;
             $expected_start_date = $activity->expected_start_date;
+           
         } else {
-            $task = Task::where('activity_id', $request->activity_id)->where('index', $request->index - 1)->first();
-            $expected_start_date = isset($task->actual_end_date)? $task->actual_end_date : null;
+            $index = $last_task->index + 1;
+            $expected_start_date = isset($last_task->actual_end_date)? $last_task->actual_end_date : null;
+        }
+        
+        if(!$expected_start_date) {
+            $status = TaskStatusEnum::ToDo;
+        } else {
+            $status = TaskStatusEnum::Doing;
         }
 
         Task::create([
-            'index' => $request->index,
+            'index' =>$index,
             'type' => $request->type,
             'expected_start_date' => $expected_start_date,
             'days_needed_count' => $request->days_needed_count,
             'expected_end_date' => isset($expected_start_date)? Carbon::createFromFormat('Y-m-d', $expected_start_date)->addDays($request->days_needed_count) : null,
             'note' => isset($request->note)? $request->note : null,
-            'status' => TaskStatusEnum::ToDo,
+            'status' => $status,
             'activity_id' => $request->activity_id,
             'user_id' => $request->user_id,
         ]);
@@ -86,6 +96,14 @@ class TaskService
         
         $task->save();
 
+        $next_task = Task::where('activity_id', $request->activity_id)->where('index', $task->index+1)->first();
+
+        if(isset($next_task)) {
+            $next_task->expected_start_date = $task->actual_end_date;
+            $next_task->status = TaskStatusEnum::Doing;
+            $next_task->save();
+        }
+       
         /*--------------------------- Notification ---------------------------*/
         $member_ids = UserTeam::where('team_id', $activity->team_id)->where('user_id', '!=', $user_id)->select('user_id')->get();
         

@@ -9,6 +9,17 @@ use Illuminate\Http\Request;
 
 class StatisticsController extends Controller
 {
+    public function showDefault(AllStatisticRequest $request)
+    {
+        try {
+          return  $success = StatisticsService::showDefault($request);
+
+            return $this->sendResponse('', $success);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ في جلب البيانات، الرجاء المحاولة مجدداً أو التواصل مع الإدارة', 500);
+        }
+    }
+    
     public function adminStatistics(AllStatisticRequest $request)
     {
         try {
@@ -53,10 +64,14 @@ class StatisticsController extends Controller
         }
     }
 
-    public function batchBoardStatistics(AllStatisticRequest $request)
+    public function groupBoardStatistics(AllStatisticRequest $request)
     {
+        $user = auth()->user();
+        $group_first_year = $user->university_start_date->first_year;
+        $group_second_year = $user->university_start_date->second_year;
+
         try {
-          return  $success = StatisticsService::batchBoardStatistics($request);
+            $success = StatisticsService::groupBoardStatistics($user->faculty_id, $group_first_year, $group_second_year);
 
             return $this->sendResponse('', $success);
         } catch (Exception $e) {

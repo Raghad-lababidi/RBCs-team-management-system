@@ -58,6 +58,46 @@ class StatisticsService
         return $users;
     }
 
+    /******************************مسؤول شهادات******************************/
+    public static function acceptedCertificatesCount()
+    {
+        $accepted_certificates_count = FilledForm::where('filled_forms.status', FilledFormStatusEnum::Acceptable)
+        ->join('forms', 'forms.id', '=', 'filled_forms.form_id')
+        ->join('form_types', 'form_types.id', '=', 'forms.form_type_id')
+        ->where('form_types.name', 'طلب شهادة تطوع')->select('filled_forms.id')
+        ->get()->count();
+
+        return $accepted_certificates_count;
+    }
+
+    public static function regictedCertificatesCount()
+    {
+        $rejected_certificates_count = FilledForm::where('filled_forms.status', FilledFormStatusEnum::Unacceptable)
+        ->join('forms', 'forms.id', '=', 'filled_forms.form_id')
+        ->join('form_types', 'form_types.id', '=', 'forms.form_type_id')
+        ->where('form_types.name', 'طلب شهادة تطوع')->select('filled_forms.id')
+        ->get()->count();
+
+        return $rejected_certificates_count;
+    }
+
+    // Charts
+    public static function certificatesCountInFaculties()
+    {
+        $accepted_certificates_count_is_single_faculty = DB::table('filled_forms')
+        ->where('filled_forms.status', FilledFormStatusEnum::Acceptable)
+        ->where('form_types.name', 'طلب شهادة تطوع')
+        ->join('forms', 'forms.id', '=', 'filled_forms.form_id')
+        ->join('form_types', 'form_types.id', '=', 'forms.form_type_id')
+        ->join('users', 'filled_forms.user_id', '=', 'users.id')
+        ->join('faculties', 'users.faculty_id', '=', 'faculties.id')
+        ->select('faculties.id', 'faculties.name', DB::raw('count(*) as certificates_count'))
+        ->groupBy('faculties.id', 'faculties.name')
+        ->get();
+
+        return $accepted_certificates_count_is_single_faculty;
+    }
+
     /******************************مجلس دفعة******************************/
     public static function usersCountInGrourpOfFaculty($faculty_id, $group_first_year, $group_second_year)
     {
@@ -153,42 +193,19 @@ class StatisticsService
        //
     }
 
-    /******************************مسؤول شهادات******************************/
-    public static function acceptedCertificatesCount()
-    {
-        $accepted_certificates_count = FilledForm::where('filled_forms.status', FilledFormStatusEnum::Acceptable)
-        ->join('forms', 'forms.id', '=', 'filled_forms.form_id')
-        ->join('form_types', 'form_types.id', '=', 'forms.form_type_id')
-        ->where('form_types.name', 'طلب شهادة تطوع')->select('filled_forms.id')
-        ->get()->count();
-
-        return $accepted_certificates_count;
-    }
-
-    public static function regictedCertificatesCount()
-    {
-        $rejected_certificates_count = FilledForm::where('status', FilledFormStatusEnum::Unacceptable)
-        ->join('forms', 'forms', '=', 'filled_forms.form_id')
-        ->join('form_types', 'form_types.id', '=', 'forms.form_type_id')
-        ->where('form_types.name', 'طلب شهادة تطوع')->select('filled_forms.id')
-        ->get()->count();
-
-        return $rejected_certificates_count;
-    }
-
-    // Charts
-    public static function certificatesCountInFaculties()
-    {
-       //
-    }
+    
      
     /******************************البورد******************************/
 
 
-    
-    
+
+
+
+
+
+
     // Call Statistics.
-    public static function adminStatistics()
+    public static function showDefault()
     {
         $data = [];
 
@@ -202,15 +219,20 @@ class StatisticsService
         return $data;
     }
 
+    public static function adminStatistics()
+    {
+        $data = [];
+
+        
+        return $data;
+    }
+
     public static function universityStatistics()
     {
         $data = [];
 
-        $data['volunteers_count'] = Self::volunteersCount();
-        $data['active_volunteers_count'] = Self::activeVolunteersCount();
-        $data['faculties_count'] = Self::facultiesCount();
-        $data['teams_count'] = Self::teamsCount();
-        $data['users_last_ten_years'] = Self::usersLastTenYears();
+        $data['user_count_in_university'] = Self::userCountInUniversity($university_id);
+        $data['users_in_faculties_count'] = Self::usersInFacultiesCount($university_id);
 
         return $data;
     }
@@ -219,12 +241,9 @@ class StatisticsService
     {
         $data = [];
 
-        $data['volunteers_count'] = Self::volunteersCount();
-        $data['active_volunteers_count'] = Self::activeVolunteersCount();
-        $data['faculties_count'] = Self::facultiesCount();
-        $data['teams_count'] = Self::teamsCount();
-        $data['users_last_ten_years'] = Self::usersLastTenYears();
-
+        $data['user_count_in_faculty'] = Self::userCountInFaculty($faculty_id);
+        $data['users_count_in_last_ten_years_in_faculty'] = Self::usersCountInLastTenYearsInFaculty($faculty_id);
+        
         return $data;
     }
 
@@ -232,24 +251,21 @@ class StatisticsService
     {
         $data = [];
 
-        $data['volunteers_count'] = Self::volunteersCount();
-        $data['active_volunteers_count'] = Self::activeVolunteersCount();
-        $data['faculties_count'] = Self::facultiesCount();
-        $data['teams_count'] = Self::teamsCount();
-        $data['users_last_ten_years'] = Self::usersLastTenYears();
+        $data['accepted_certificates_count'] = Self::acceptedCertificatesCount();
+        $data['regicted_certificates_count'] = Self::regictedCertificatesCount();
+        $data['certificates_count_in_faculties'] = Self::certificatesCountInFaculties();
 
         return $data;
     }
 
-    public static function batchBoardStatistics()
+    public static function groupBoardStatistics($faculty_id, $group_first_year, $group_second_year)
     {
         $data = [];
 
-        $data['volunteers_count'] = Self::volunteersCount();
-        $data['active_volunteers_count'] = Self::activeVolunteersCount();
-        $data['faculties_count'] = Self::facultiesCount();
-        $data['teams_count'] = Self::teamsCount();
-        $data['users_last_ten_years'] = Self::usersLastTenYears();
+        $data['users_count_in_grourp_of_faculty'] = Self::usersCountInGrourpOfFaculty($faculty_id, $group_first_year, $group_second_year);
+        // $data['teamsCountInGrourOfFaculty'] = Self::teamsCountInGrourOfFaculty($faculty_id, $group_first_year, $group_second_year);
+        // $data['threeMostActiveTeamsInGroupOfFaculty'] = Self::threeMostActiveTeamsInGroupOfFaculty($faculty_id, $group_first_year, $group_second_year);
+        // $data['teams_tasks_count_in_group_of_faculty'] = Self::teamsTasksCountInGroupOfFaculty($faculty_id, $group_first_year, $group_second_year);
         
         return $data;
     }

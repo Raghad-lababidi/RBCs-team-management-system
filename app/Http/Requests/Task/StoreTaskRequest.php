@@ -27,7 +27,6 @@ class StoreTaskRequest extends FormRequest
     {
         return [
             'activity_id' => 'required|integer|exists:activities,id',
-            'index' => 'required|integer',
             'type' => 'required|string',
             'days_needed_count' => 'required|integer',
             'note' => 'nullable|string',

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\API\Form;
 
 use App\Http\Controllers\Controller;
+use App\Models\Form;
 use Illuminate\Http\Request;
 use App\Services\Form\FilledFormService;
 use App\Services\Form\FilledFormFieldService;
@@ -14,6 +15,12 @@ class FilledFormController extends Controller
     {
         try {
             DB::beginTransaction();
+
+            // $form = Form::join('field_types', 'field_types.id', '=', 'forms.form_type_id')->where('forms.id', $request->form_id)->first();
+            // if($form->name == "طلب تجميد") {
+            //     //
+            // }
+
             $filled_form = FilledFormService::create($request);
             if(isset($request->fields)){
             $fields = json_decode($request->fields);

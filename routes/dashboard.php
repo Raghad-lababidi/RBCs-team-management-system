@@ -56,11 +56,12 @@ Route::group(['prefix' => 'admin'], function () {
 
         // Statistics
         Route::group(['prefix' => 'statistics'], function () {
+            Route::get('default/show', [StatisticsController::class, 'showDefault'])->name('show_default_statistics')->middleware('can:show_default_statistics');
             Route::get('admin/show', [StatisticsController::class, 'adminStatistics']);
             Route::get('university/show', [StatisticsController::class, 'universityStatistics']);
             Route::get('faculty/show', [StatisticsController::class, 'facultyStatistics']);
             Route::get('certification/show', [StatisticsController::class, 'certificationStatistics']);
-            Route::get('batch-board/show', [StatisticsController::class, 'batchBoardStatistics']);
+            Route::get('group-board/show', [StatisticsController::class, 'groupBoardStatistics']);
         });
         
         // Role

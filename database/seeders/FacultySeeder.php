@@ -15,12 +15,12 @@ class FacultySeeder extends Seeder
      */
     public function run()
     {
-        // Faculty::create([
-        //     'id' => 0,
-        //     'name' => 'الهندسة الميكانيكية',
-        //     'join_date' => '2010-10-1',
-        //     'university_id' => '1',
-        // ]);
+        Faculty::create([
+            'id' => 0,
+            'name' => 'الهندسة الميكانيكية',
+            'join_date' => '2010-10-1',
+            'university_id' => '1',
+        ]);
 
         Faculty::create([
             'id' => 1,

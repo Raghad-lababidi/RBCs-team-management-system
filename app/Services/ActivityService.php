@@ -28,7 +28,7 @@ class ActivityService
 
         $team = Team::where('id', $request->team_id)->first();
 
-        if($team->status == TeamStatusEnum::InActive) {
+        if($team->status == TeamStatusEnum::UnActive) {
             return "unactive";
         }
 

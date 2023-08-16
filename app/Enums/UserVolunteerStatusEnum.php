@@ -11,7 +11,7 @@ use BenSampo\Enum\Enum;
  */
 final class UserVolunteerStatusEnum extends Enum
 {
-    const InActive = 0;
+    const UnActive = 0;
     const Active = 1;
     const Leaved = 2;
 }
