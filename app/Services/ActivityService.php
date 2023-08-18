@@ -3,8 +3,10 @@
 namespace App\Services;
 
 use App\Enums\ActivityStatusEnum;
+use App\Enums\TaskStatusEnum;
 use App\Enums\TeamStatusEnum;
 use App\Models\Activity;
+use App\Models\Task;
 use App\Models\User;
 use App\Models\UserTeam;
 use App\Models\Team;
@@ -105,6 +107,14 @@ class ActivityService
         $leader = auth()->user();
 
         $activity = Activity::where('id', $activity_id)->first();
+
+        $tasks_to_do = Task::where('activity_id', $activity_id)->where('status', TaskStatusEnum::ToDo)->first();
+
+        $tasks_doing = Task::where('activity_id', $activity_id)->where('status', TaskStatusEnum::Doing)->first();
+
+        if(isset($tasks_to_do) || isset($tasks_doing)) {
+            return 0;
+        }
 
         $activity->status = ActivityStatusEnum::Finish;
         $activity->actual_end_date = Carbon::now();

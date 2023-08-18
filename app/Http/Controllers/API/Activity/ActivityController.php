@@ -73,6 +73,9 @@ class ActivityController extends Controller
         try {
             $success = ActivityService::completeActivity($request->activity_id);
 
+            if(!$success) {
+                return $this->sendError('لا يمكنك إتمام الوظيفة، هناك مهام بحالة انتظار أو مهام جارية يجب انهائها', 500);
+            }
             return $this->sendResponse('تم إتمام الوظيفة بنجاح', []);
         } catch (Exception $e) {
             return $this->sendError('هناك خطأ أثناء الإتمام، الرجاء المحاولة مجدداً', 500);
