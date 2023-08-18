@@ -12,6 +12,7 @@ use App\Http\Controllers\API\Form\FormTypeController;
 use App\Http\Controllers\API\Form\FormController;
 use App\Http\Controllers\API\Form\FilledFormController;
 use App\Http\Controllers\API\Notification\NotificationController;
+use App\Http\Controllers\API\Recommendation\RecommendationController;
 use App\Http\Controllers\API\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -96,6 +97,10 @@ Route::group(['prefix' => 'volunteer'], function () {
 
         Route::group(['prefix' => 'notification'], function () {
             Route::get('show', [NotificationController::class, 'show']);
+          });
+
+        Route::group(['prefix' => 'recommendation'], function () {
+            Route::get('get', [RecommendationController::class, 'get']);
           });
     });
 });

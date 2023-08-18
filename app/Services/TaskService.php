@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\ActivityStatusEnum;
 use App\Enums\TaskStatusEnum;
 use App\Models\Activity;
 use App\Models\Task;
@@ -23,19 +24,18 @@ class TaskService
 
         $last_task = Task::where('activity_id', $request->activity_id)->orderBy('created_at', 'DESC')->first();
 
+        $task_status = TaskStatusEnum::ToDo;
+        
         if(!isset($last_task)) {
             $index = 1;
             $expected_start_date = $activity->expected_start_date;
+            if($activity->status == ActivityStatusEnum::Doing) {
+                $task_status = TaskStatusEnum::Doing;
+            } 
            
         } else {
             $index = $last_task->index + 1;
             $expected_start_date = isset($last_task->actual_end_date)? $last_task->actual_end_date : null;
-        }
-        
-        if(!$expected_start_date) {
-            $status = TaskStatusEnum::ToDo;
-        } else {
-            $status = TaskStatusEnum::Doing;
         }
 
         Task::create([
@@ -45,7 +45,7 @@ class TaskService
             'days_needed_count' => $request->days_needed_count,
             'expected_end_date' => isset($expected_start_date)? Carbon::createFromFormat('Y-m-d', $expected_start_date)->addDays($request->days_needed_count) : null,
             'note' => isset($request->note)? $request->note : null,
-            'status' => $status,
+            'status' => $task_status,
             'activity_id' => $request->activity_id,
             'user_id' => $request->user_id,
         ]);
@@ -96,11 +96,12 @@ class TaskService
         
         $task->save();
 
-        $next_task = Task::where('activity_id', $request->activity_id)->where('index', $task->index+1)->first();
+        $next_task = Task::where('activity_id', $task->activity_id)->where('index', $task->index+1)->first();
 
         if(isset($next_task)) {
             $next_task->expected_start_date = $task->actual_end_date;
             $next_task->status = TaskStatusEnum::Doing;
+            $next_task->expected_end_date = $next_task->expected_start_date->addDays($next_task->days_needed_count);
             $next_task->save();
         }
        

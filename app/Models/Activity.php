@@ -26,7 +26,7 @@ class Activity extends Model
     ];
 
     protected $casts = [
-        'status' => ActivityStatusEnum::class,
+        // 'status' => ActivityStatusEnum::class,
         'start_date' => 'datetime:Y-m-d',
         'expected_end_date' => 'datetime:Y-m-d',
         'actual_end_date' => 'datetime:Y-m-d', 

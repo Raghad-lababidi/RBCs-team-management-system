@@ -32,9 +32,10 @@ class AuthService
                 $data['role'] = ["كرية"];
             }
 
+            $data['id'] = $user_team->user_id;
+
             // $data['role'] = ["كرية", "قائد فريق"];
             $result['data'] = $data;
-            ;
 
             if (!$data['token']) {
                 $result['success'] = false;

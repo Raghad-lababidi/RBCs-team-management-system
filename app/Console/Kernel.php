@@ -15,8 +15,10 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        $schedule->command('volunteerYear:first-semester')->yearlyOn(15, 9, "12:00");
-        $schedule->command('volunteerYear:second-semester')->yearlyOn(15, 2, "12:00");
+        // $schedule->command('volunteerYear:first-semester')->yearlyOn(15, 9, "12:00");
+        // $schedule->command('volunteerYear:second-semester')->yearlyOn(15, 2, "12:00");
+        $schedule->command('first-task:start')->everyMinute();
+
     }
 
     /**
