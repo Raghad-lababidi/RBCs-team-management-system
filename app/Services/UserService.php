@@ -35,7 +35,7 @@ class UserService
             $month='02';
         }
 
-        $count=User::where('faculty_id',$request->faculty_id)->where('university_start_date->first_year',$request->university_start_date[0])->count();
+        $count=User::where('faculty_id',$request->faculty_id)->where('university_statrt_date->first_year',$request->university_start_date[0])->count();
         $uuid = $university_id[0].$request->faculty_id.$request->volunteer_date[0].$month.$request->university_start_date[0].dechex($count+1);
         $password = Str::random(8);
         $university = [
@@ -62,7 +62,7 @@ class UserService
             'ar_full_name' => $request->ar_full_name,
             'en_full_name' => $request->en_full_name,
             'gender' => $request->gender,
-            'university_start_date' => $university_start_date,
+            'university_statrt_date' => $university_start_date,
             'graduation_date' => $graduation_date,      
             'volunteer_date' => $volunteer_date,  
             'volunteer_semester' => SemesterEnum::getStatus($request->volunteer_semester),
