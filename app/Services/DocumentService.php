@@ -15,7 +15,7 @@ class DocumentService
     {
         $new_document_file = FileService::upload_file($request->file('file'), 'documents');
        
-        $document=Document::create([
+        $document = Document::create([
             'name' => $request->name,
             'grant_date' => $request->grant_date,
             'type' => DocumentTypeEnum::getStatus($request->type),
@@ -23,7 +23,7 @@ class DocumentService
             'user_id' => $request->user_id,   
         ]);
 
-        return [];
+        return $document;
     } 
 
     public static function all($request)

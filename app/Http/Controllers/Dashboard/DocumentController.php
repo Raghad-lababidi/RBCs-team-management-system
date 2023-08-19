@@ -6,6 +6,7 @@ use App\Enums\DocumentTypeEnum;
 use App\Enums\FilledFormStatusEnum;
 use App\Http\Controllers\Controller;
 use App\Models\FilledForm;
+use App\Models\Form;
 use App\Models\User;
 use Illuminate\Http\Request;
 use App\Services\DocumentService;
@@ -19,39 +20,37 @@ class DocumentController extends Controller
         try {
 
             $filled_form = FilledForm::where('id', $request->filled_form_id)->first();
-
-            if($filled_form->status != 2){
+            
+            if($filled_form->status != "2"){
                 return $this->sendError('تم اتخاذ إجراء من قبل لهذا الاستبيان', 500);
             }
 
             $status = FilledFormService::updateStatus($request);
-            $success = DocumentService::create($request);
+            $document = DocumentService::create($request);
 
             /*--------------------------- Notification ---------------------------*/
-            if($success) {
-                $user = User::where('id', $request->user_id)->select('id', 'fcm_token')->get();
 
-                $notification_title = "تم قبول طلبك.";
+            $user = User::where('id', $request->user_id)->select('id', 'fcm_token')->get();
 
-                if($request->type == DocumentTypeEnum::VOLUNTEER) {
-                    $notification_body = "تم قبول طلبك ومنحك شهادة تطوع.";
-                }else if($request->type == DocumentTypeEnum::EXPERIENCE) {
-                    $notification_body = "تم قبول طلبك ومنحك شهادة خبرة.";
-                }else if($request->type == DocumentTypeEnum::RECOMMENDATION) {
-                    $notification_body = "تم قبول طلبك ومنحك رسالة توصية.";
-                }else if($request->type == DocumentTypeEnum::TRAINING) {
-                    $notification_body = "تم قبول طلبك ومنحك شهادة تدريب.";
-                }
-            
-                $action = "certificate";
-                $additional_data['action'] = $action; 
-        
-                // Send notification to team members
-                NotificationService::sendToSomeUsers($user, $notification_title, $notification_body, $action, $additional_data);
-           
+            $notification_title = "تم قبول طلبك.";
+
+            if($document->type == "0") {
+                $notification_body = "تم قبول طلبك ومنحك شهادة تطوع.";
+            }else if($document->type == "1") {
+                $notification_body = "تم قبول طلبك ومنحك شهادة خبرة.";
+            }else if($document->type =="2") {
+                $notification_body = "تم قبول طلبك ومنحك رسالة توصية.";
+            }else if($document->type == "3") {
+                $notification_body = "تم قبول طلبك ومنحك شهادة تدريب.";
             }
+        
+            $action = "certificate";
+            $additional_data['action'] = $action; 
+    
+            // Send notification to team members
+            NotificationService::sendToSomeUsers($user, $notification_title, $notification_body, $action, $additional_data);
            
-            return $this->sendResponse('تمت الإضافة بنجاح', $success);
+            return $this->sendResponse('تمت الإضافة بنجاح', []);
         } catch (Exception $e) {
             return $this->sendError('حدث خطأ ما أثناء الإضافة، الرجاء تحديث الصفحة والمحاولة مجدداً أو تواصل مع الإدارة', 500);
         }
