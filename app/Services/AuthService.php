@@ -26,13 +26,13 @@ class AuthService
             $user_team = UserTeam::where('user_id', $volunteer->id)->join('teams', 'teams.id', '=', 'users_teams.team_id')
             ->orderBy('teams.created_at', 'DESC')->first();
 
-            if($user_team->is_leader == UserTeamStatusEnum::Active) {
+            if(isset($user_team->is_leader) && $user_team->is_leader == UserTeamStatusEnum::Active) {
                 $data['role'] = ["كرية", "قائد فريق"];
             }else {
                 $data['role'] = ["كرية"];
             }
 
-            $data['id'] = $user_team->user_id;
+            $data['id'] = $volunteer->id;
 
             // $data['role'] = ["كرية", "قائد فريق"];
             $result['data'] = $data;
