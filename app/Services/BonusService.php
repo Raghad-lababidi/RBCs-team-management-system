@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Task;
 use App\Models\User;
 use App\Models\UserTeam;
 
@@ -14,10 +15,15 @@ class BonusService
     public static function give($request)
     {
         $leader_name = auth()->user()->ar_full_name;
-        
-        $user_team = UserTeam::where('user_id', $request->user_id)->where('team_id', $request->team_id)->first();
 
+        $user_team = UserTeam::where('user_id', $request->user_id)->where('team_id', $request->team_id)->first();
         $user_team->points_count += 1;
+
+        $taske = Task::where('id', $request->task_id)->first();
+
+        if($taske->give_point) {
+            return false;
+        }
 
         $user_team->save();
         
@@ -33,6 +39,6 @@ class BonusService
         // Send notification to specific member of team
         NotificationService::sendToSomeUsers($user, $notification_title, $notification_body, $action, $additional_data);
 
-        return [];
+        return true;
     }
 }

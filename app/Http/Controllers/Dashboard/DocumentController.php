@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Enums\DocumentTypeEnum;
+use App\Enums\FilledFormStatusEnum;
 use App\Http\Controllers\Controller;
+use App\Models\FilledForm;
 use App\Models\User;
 use Illuminate\Http\Request;
 use App\Services\DocumentService;
@@ -15,6 +17,12 @@ class DocumentController extends Controller
     public function create(Request $request)
     {
         try {
+
+            $filled_form = FilledForm::where('id', $request->filled_form_id)->first();
+
+            if($filled_form->status != FilledFormStatusEnum::Waiting){
+                return $this->sendError('تم اتخاذ إجراء من قبل لهذا الاستبيان', 500);
+            }
 
             $status = FilledFormService::updateStatus($request);
             $success = DocumentService::create($request);

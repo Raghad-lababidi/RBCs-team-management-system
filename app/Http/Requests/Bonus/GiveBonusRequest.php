@@ -28,6 +28,7 @@ class GiveBonusRequest extends FormRequest
         return [
             'user_id' => 'required|exists:users,id',
             'team_id' => 'required|exists:teams,id',
+            'task_id' => 'required|exists:tasks,id',
         ];
     }
 

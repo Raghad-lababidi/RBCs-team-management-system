@@ -19,6 +19,7 @@ class Task extends Model
         'actual_end_date',
         'note',
         'status',
+        'give_point',
         'activity_id',
         'user_id',
     ];
