@@ -21,9 +21,9 @@ class FilledFormController extends Controller
 
             DB::beginTransaction();
 
-            $form = Form::join('field_types', 'field_types.id', '=', 'forms.form_type_id')
+           return $form = Form::join('form_types', 'form_types.id', '=', 'forms.form_type_id')
             ->where('forms.id', $request->form_id)
-            ->select('field_types.name as form_type')->first();
+            ->select('form_types.name as form_type')->first();
             
             if($form->form_type == "طلب تجميد") {
 
