@@ -21,7 +21,7 @@ class FilledFormController extends Controller
 
             DB::beginTransaction();
 
-           return $form = Form::join('form_types', 'form_types.id', '=', 'forms.form_type_id')
+            $form = Form::join('form_types', 'form_types.id', '=', 'forms.form_type_id')
             ->where('forms.id', $request->form_id)
             ->select('form_types.name as form_type')->first();
             
