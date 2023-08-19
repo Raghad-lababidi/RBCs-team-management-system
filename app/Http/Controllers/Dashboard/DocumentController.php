@@ -20,7 +20,7 @@ class DocumentController extends Controller
 
             $filled_form = FilledForm::where('id', $request->filled_form_id)->first();
 
-            if((int)$filled_form->status != (int)FilledFormStatusEnum::Waiting){
+            if($filled_form->status != 2){
                 return $this->sendError('تم اتخاذ إجراء من قبل لهذا الاستبيان', 500);
             }
 
