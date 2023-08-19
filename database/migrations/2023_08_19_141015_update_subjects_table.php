@@ -14,7 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::table('subjects', function (Blueprint $table) {
-            $table->boolean('en_name')->after('name')->nullable();
+            $table->string('en_name')->after('name')->nullable();
         });
     }
 
