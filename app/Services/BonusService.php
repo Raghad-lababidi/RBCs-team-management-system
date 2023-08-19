@@ -14,17 +14,20 @@ class BonusService
 {
     public static function give($request)
     {
-        $leader_name = auth()->user()->ar_full_name;
-
-        $user_team = UserTeam::where('user_id', $request->user_id)->where('team_id', $request->team_id)->first();
-        $user_team->points_count += 1;
-
         $taske = Task::where('id', $request->task_id)->first();
 
         if($taske->give_point) {
             return false;
         }
 
+        $leader_name = auth()->user()->ar_full_name;
+
+        $user_team = UserTeam::where('user_id', $request->user_id)->where('team_id', $request->team_id)->first();
+        $user_team->points_count += 1;
+
+        $taske->give_point = true;
+
+        $taske->save();
         $user_team->save();
         
         /*--------------------------- Notification ---------------------------*/
