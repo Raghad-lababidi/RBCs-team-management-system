@@ -22,7 +22,7 @@ class FilledForm extends Model
     ];
 
     protected $casts = [
-        // 'status' => FilledFormStatusEnum::class,
+        'status' => FilledFormStatusEnum::class,
         'fill_date' => 'datetime:Y-m-d',
     ];
 

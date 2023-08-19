@@ -125,7 +125,7 @@ class TaskService
         return true;
     }
 
-    public static function delete($task_id)
+    public static function delete($task_id, $user_id)
     {
         $task = Task::where('id', $task_id)->first();
         

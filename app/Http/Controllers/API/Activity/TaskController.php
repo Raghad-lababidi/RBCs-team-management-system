@@ -54,7 +54,8 @@ class TaskController extends Controller
     public function delete(GetTaskRequest $request)
     {
         try {
-            $success = TaskService::delete($request->task_id);
+            $user = auth()->user();
+            $success = TaskService::delete($request->task_id, $user->id);
 
             return $this->sendResponse('تم الحذف بنجاح', $success);
         } catch (Exception $e) {
