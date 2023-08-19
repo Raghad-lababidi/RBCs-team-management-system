@@ -30,7 +30,7 @@ class User extends Authenticatable
         'gender',
         'personal_image',
         'alternate_personal_image',
-        'university_statrt_date',
+        'university_start_date',
         'graduation_date',
         'volunteer_date',
         'volunteer_semester',

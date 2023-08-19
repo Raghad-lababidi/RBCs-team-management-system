@@ -12,6 +12,7 @@ class Subject extends Model
 
     protected $fillable = [
         'name',
+        'en_name',
         'year',
         'semester',
         'faculty_id',

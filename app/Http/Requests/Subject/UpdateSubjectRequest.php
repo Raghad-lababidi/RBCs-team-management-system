@@ -29,6 +29,7 @@ class UpdateSubjectRequest extends FormRequest
         return [
             'subject_id' => 'required|exists:subjects,id',
             'name' => 'nullable|string',
+            'en_name' => 'nullable|string|regex:/^[a-zA-Z]+$/u',
             'year' => 'nullable|string',
             'semester' => ['nullable', Rule::in(['1','2','3'])],
             'faculty_id' => 'nullable|exists:faculties,id',

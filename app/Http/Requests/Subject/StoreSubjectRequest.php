@@ -28,6 +28,7 @@ class StoreSubjectRequest extends FormRequest
     {
         return [
             'name' => 'required|string',
+            'en_name' => 'required|string|regex:/^[a-zA-Z]+$/u',
             'year' => 'required|string',
             'semester' => ['required', Rule::in(['1','2','3'])],
             'faculty_id' => 'required|exists:faculties,id',

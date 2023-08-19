@@ -14,6 +14,7 @@ class SubjectService
     {
         Subject::create([
             'name' => $request->name,
+            'en_name' => $request->en_name,
             'year' => $request->year,
             'semester' => $request->semester,
             'faculty_id' => $request->faculty_id,
@@ -27,6 +28,7 @@ class SubjectService
         $subject = Subject::where('id', $request->subject_id)->first();
 
         $subject->name = isset($request->name)?$request->name : $subject->name;
+        $subject->en_name = isset($request->en_name)?$request->en_name : $subject->en_name;
         $subject->year = isset($request->year)?$request->year : $subject->year;
         $subject->semester = isset($request->semester)?$request->semester : $subject->semester;
         $subject->faculty_id = isset($request->faculty_id)?$request->faculty_id : $subject->faculty_id;
