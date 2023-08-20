@@ -121,10 +121,10 @@ class FormController extends Controller
         }
     }
 
-    public function replayLeave(ReplayRequest $request)
+    public function replyLeave(ReplayRequest $request)
     {
         try {
-            $success = FormService::replayLeave($request->user_id, $request->filled_form_id, $is_accept);
+            $success = FormService::replyLeave($request->user_id, $request->filled_form_id, $is_accept);
 
             if(!$success) {
                 return $this->sendError('تم اتخاذ إجراء من قبل بشأن هذا الطلب.', 500);
@@ -135,10 +135,10 @@ class FormController extends Controller
         }
     }
 
-    public function replayUnactive(ReplayRequest $request)
+    public function replyUnactive(ReplayRequest $request)
     {
         try {
-            $success = FormService::replayUnactive($request->user_id, $request->filled_form_id, $is_accept);
+            $success = FormService::replyUnactive($request->user_id, $request->filled_form_id, $is_accept);
 
             if(!$success) {
                 return $this->sendError('تم اتخاذ إجراء من قبل بشأن هذا الطلب.', 500);

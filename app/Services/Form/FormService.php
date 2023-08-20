@@ -159,7 +159,7 @@ class FormService
         return $data;
     } 
 
-    public static function replayUnactive($user_id, $filled_form_id, $is_accept)
+    public static function replyUnactive($user_id, $filled_form_id, $is_accept)
     { 
         $filled_form = FilledForm::where('id', $filled_form_id)->first();
 
@@ -188,7 +188,7 @@ class FormService
         return true;
     } 
 
-    public static function replayLeave($user_id, $filled_form_id, $is_accept)
+    public static function replyLeave($user_id, $filled_form_id, $is_accept)
     { 
         $filled_form = FilledForm::where('id', $filled_form_id)->first();
 
