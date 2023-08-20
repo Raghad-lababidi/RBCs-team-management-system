@@ -181,7 +181,7 @@ class StatisticsService
     /******************************المحافظة HR ******************************/
     public static function userCountInUniversity($university_id)
     {
-        $university_users_count = User::join('faculties', 'user.faculty_id', '=', 'faculties.id')
+        $university_users_count = User::join('faculties', 'users.faculty_id', '=', 'faculties.id')
         ->where('faculties.university_id', $university_id)->get()->count();
 
         return $university_users_count;
@@ -230,7 +230,7 @@ class StatisticsService
         return $data;
     }
 
-    public static function universityStatistics()
+    public static function universityStatistics($university_id)
     {
         $data = [];
 
