@@ -149,12 +149,12 @@ Route::group(['prefix' => 'admin'], function () {
 
         // Leave Form
         Route::group(['prefix' => 'leave'], function () {
-            Route::post('replay', [FormController::class, 'replayLeave'])->name('replay_leave')->middleware('can:replay_leave');
+            Route::post('reply', [FormController::class, 'replyLeave'])->name('reply_leave')->middleware('can:reply_leave');
         });
 
         // Off-Unactive Form
         Route::group(['prefix' => 'unactive'], function () {
-            Route::post('replay', [FormController::class, 'replayUnactive'])->name('replay_unactive')->middleware('can:replay_unactive');
+            Route::post('reply', [FormController::class, 'replyUnactive'])->name('reply_unactive')->middleware('can:reply_unactive');
         });
 
         // Field Type
