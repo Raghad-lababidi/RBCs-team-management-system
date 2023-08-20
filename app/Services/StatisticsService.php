@@ -190,7 +190,15 @@ class StatisticsService
     // Chart
     public static function usersInFacultiesCount($university_id)
     {
-       //
+        $data = [];
+
+        $data = DB::table('users')
+       ->join('faculties', 'faculties.id', '=', 'users.faculty_id')
+    //    ->where('faculties.university_id', $university_id)
+       ->select('faculties.id', 'faculties.name', DB::raw('count(*) as volunteers_count'))
+       ->groupBy('faculties.id', 'faculties.name')->get();
+
+       return $data;
     }
 
     
@@ -230,12 +238,15 @@ class StatisticsService
         return $data;
     }
 
-    public static function universityStatistics($university_id)
+    public static function universityStatistics($faculty_id)
     {
         $data = [];
 
-        $data['user_count_in_university'] = Self::userCountInUniversity($university_id);
-        $data['users_in_faculties_count'] = Self::usersInFacultiesCount($university_id);
+        $faculty = Faculty::where('id', $faculty_id)->first();
+        $university = Faculty::where('id', $faculty->university_id)->first();
+
+        $data['user_count_in_university'] = Self::userCountInUniversity($university->id);
+        $data['users_in_faculties_count'] = Self::usersInFacultiesCount($university->id);
 
         return $data;
     }

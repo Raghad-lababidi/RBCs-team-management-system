@@ -35,7 +35,7 @@ class StatisticsController extends Controller
     {
         try {
             $user = auth()->user();
-            $success = StatisticsService::universityStatistics($user->university_id);
+            $success = StatisticsService::universityStatistics($user->faculty_id);
 
             return $this->sendResponse('', $success);
         } catch (Exception $e) {
