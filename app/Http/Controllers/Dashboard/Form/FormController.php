@@ -124,7 +124,7 @@ class FormController extends Controller
     public function replyLeave(ReplayRequest $request)
     {
         try {
-            $success = FormService::replyLeave($request->user_id, $request->filled_form_id, $is_accept);
+            $success = FormService::replyLeave($request->filled_form_id, $request->is_accept);
 
             if(!$success) {
                 return $this->sendError('تم اتخاذ إجراء من قبل بشأن هذا الطلب.', 500);
@@ -138,7 +138,7 @@ class FormController extends Controller
     public function replyUnactive(ReplayRequest $request)
     {
         try {
-            $success = FormService::replyUnactive($request->user_id, $request->filled_form_id, $is_accept);
+            $success = FormService::replyUnactive($request->filled_form_id, $request->is_accept);
 
             if(!$success) {
                 return $this->sendError('تم اتخاذ إجراء من قبل بشأن هذا الطلب.', 500);

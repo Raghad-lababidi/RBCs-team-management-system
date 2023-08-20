@@ -16,7 +16,7 @@ class ReplayRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -27,7 +27,6 @@ class ReplayRequest extends FormRequest
     public function rules()
     {
         return [
-            'user_id' => 'required|exists:users,id',
             'filled_form_id' => 'required|exists:filled_forms,id',
             'is_accept' => ['required', Rule::in([0, 1])],
         ];

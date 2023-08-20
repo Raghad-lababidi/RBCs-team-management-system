@@ -159,7 +159,7 @@ class FormService
         return $data;
     } 
 
-    public static function replyUnactive($user_id, $filled_form_id, $is_accept)
+    public static function replyUnactive($filled_form_id, $is_accept)
     { 
         $filled_form = FilledForm::where('id', $filled_form_id)->first();
 
@@ -168,12 +168,12 @@ class FormService
         }
 
         if($is_accept == 1) {
-            $user = User::where('id', $user_id)->first();
+            $user = User::where('id', $filled_form->user_id)->first();
             $user->status = UserVolunteerStatusEnum::UnActive;
 
             $filled_form->status = FilledFormStatusEnum::Acceptable;
 
-            $user_volunteer_year = UserVolunteerYear::where('user_id', $user_id)->orderBy('created_at', 'DESC')->first();
+            $user_volunteer_year = UserVolunteerYear::where('user_id', $filled_form->user_id)->orderBy('created_at', 'DESC')->first();
             $user_volunteer_year->status = UserVolunteerStatusEnum::UnActive;
 
             $user_volunteer_year->save();
@@ -188,7 +188,7 @@ class FormService
         return true;
     } 
 
-    public static function replyLeave($user_id, $filled_form_id, $is_accept)
+    public static function replyLeave($filled_form_id, $is_accept)
     { 
         $filled_form = FilledForm::where('id', $filled_form_id)->first();
 
@@ -197,12 +197,12 @@ class FormService
         }
 
         if($is_accept == 1) {
-            $user = User::where('id', $user_id)->first();
+            $user = User::where('id', $filled_form->user_id)->first();
             $user->status = UserVolunteerStatusEnum::Leaved;
 
             $filled_form->status = FilledFormStatusEnum::Acceptable;
 
-            $user_volunteer_year = UserVolunteerYear::where('user_id', $user_id)->orderBy('created_at', 'DESC')->first();
+            $user_volunteer_year = UserVolunteerYear::where('user_id', $filled_form->user_id)->orderBy('created_at', 'DESC')->first();
             $user_volunteer_year->status = UserVolunteerStatusEnum::Leaved;
 
             $user_volunteer_year->save();
