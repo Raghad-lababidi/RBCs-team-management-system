@@ -25,8 +25,8 @@ class ProfileController extends Controller
     public function getProfile(Request $request)
     {
         try {
-            
-            $success = UserService::getProfile($request);
+            $user = auth()->user();
+            $success = UserService::getProfile($user->id);
 
             return $this->sendResponse('', $success);
         } catch (Exception $e) {

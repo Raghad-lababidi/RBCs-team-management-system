@@ -350,7 +350,7 @@ class UserService
         return [];
     }
 
-    public static function getProfile()
+    public static function getProfile($user_id)
     {
         $user = User::where('id', $user_id)->first();
         return $user;
