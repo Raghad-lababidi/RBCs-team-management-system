@@ -12,7 +12,7 @@ class StatisticsController extends Controller
     public function showDefault(AllStatisticRequest $request)
     {
         try {
-          return  $success = StatisticsService::showDefault($request);
+            $success = StatisticsService::showDefault($request);
 
             return $this->sendResponse('', $success);
         } catch (Exception $e) {
@@ -23,7 +23,7 @@ class StatisticsController extends Controller
     public function adminStatistics(AllStatisticRequest $request)
     {
         try {
-          return  $success = StatisticsService::adminStatistics($request);
+            $success = StatisticsService::adminStatistics($request);
 
             return $this->sendResponse('', $success);
         } catch (Exception $e) {
@@ -34,7 +34,7 @@ class StatisticsController extends Controller
     public function universityStatistics(AllStatisticRequest $request)
     {
         try {
-          return  $success = StatisticsService::universityStatistics($request);
+            $success = StatisticsService::universityStatistics($request);
 
             return $this->sendResponse('', $success);
         } catch (Exception $e) {
@@ -45,7 +45,7 @@ class StatisticsController extends Controller
     public function facultyStatistics(AllStatisticRequest $request)
     {
         try {
-          return  $success = StatisticsService::facultyStatistics($request);
+            $success = StatisticsService::facultyStatistics($request);
 
             return $this->sendResponse('', $success);
         } catch (Exception $e) {
@@ -56,7 +56,7 @@ class StatisticsController extends Controller
     public function certificationStatistics(AllStatisticRequest $request)
     {
         try {
-          return  $success = StatisticsService::certificationStatistics($request);
+            $success = StatisticsService::certificationStatistics($request);
 
             return $this->sendResponse('', $success);
         } catch (Exception $e) {

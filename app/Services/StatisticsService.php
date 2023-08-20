@@ -223,6 +223,9 @@ class StatisticsService
     {
         $data = [];
 
+        $data['accepted_certificates_count'] = Self::acceptedCertificatesCount();
+        $data['regicted_certificates_count'] = Self::regictedCertificatesCount();
+        $data['certificates_count_in_faculties'] = Self::certificatesCountInFaculties();
         
         return $data;
     }
