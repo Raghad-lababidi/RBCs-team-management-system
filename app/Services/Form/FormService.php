@@ -1,9 +1,14 @@
 <?php
 
 namespace App\Services\Form;
+
+use App\Enums\FilledFormStatusEnum;
 use App\Models\Form;
 use App\Enums\FormStatusEnum;
+use App\Enums\UserVolunteerStatusEnum;
+use App\Models\FilledForm;
 use App\Models\User;
+use App\Models\UserVolunteerYear;
 use Carbon\Carbon;
 use App\Services\FileService;
 use App\Services\NotificationService;
@@ -154,4 +159,61 @@ class FormService
         return $data;
     } 
 
+    public static function replayUnactive($user_id, $filled_form_id, $is_accept)
+    { 
+        $filled_form = FilledForm::where('id', $filled_form_id)->first();
+
+        if($filled_form->status != "2") {
+            return false;
+        }
+
+        if($is_accept == 1) {
+            $user = User::where('id', $user_id)->first();
+            $user->status = UserVolunteerStatusEnum::UnActive;
+
+            $filled_form->status = FilledFormStatusEnum::Acceptable;
+
+            $user_volunteer_year = UserVolunteerYear::where('user_id', $user_id)->orderBy('created_at', 'DESC')->first();
+            $user_volunteer_year->status = UserVolunteerStatusEnum::UnActive;
+
+            $user_volunteer_year->save();
+            $user->save();
+
+        } else if($is_accept == 0) {
+                $filled_form->status = FilledFormStatusEnum::Unacceptable;
+        }
+
+        $filled_form->save();
+
+        return true;
+    } 
+
+    public static function replayLeave($user_id, $filled_form_id, $is_accept)
+    { 
+        $filled_form = FilledForm::where('id', $filled_form_id)->first();
+
+        if($filled_form->status != "2") {
+            return false;
+        }
+
+        if($is_accept == 1) {
+            $user = User::where('id', $user_id)->first();
+            $user->status = UserVolunteerStatusEnum::Leaved;
+
+            $filled_form->status = FilledFormStatusEnum::Acceptable;
+
+            $user_volunteer_year = UserVolunteerYear::where('user_id', $user_id)->orderBy('created_at', 'DESC')->first();
+            $user_volunteer_year->status = UserVolunteerStatusEnum::Leaved;
+
+            $user_volunteer_year->save();
+            $user->save();
+
+        } else if($is_accept == 0) {
+                $filled_form->status = FilledFormStatusEnum::Unacceptable;
+        }
+
+        $filled_form->save();
+
+        return true;
+    } 
 }

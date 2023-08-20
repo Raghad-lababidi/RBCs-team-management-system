@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Dashboard\Auth\AuthController;
+use App\Http\Controllers\Dashboard\Auth\ProfileController;
 use App\Http\Controllers\Dashboard\Department\DepartmentController;
 use App\Http\Controllers\Dashboard\Department\UnitController;
 use App\Http\Controllers\Dashboard\Role\PermissionController;
@@ -53,6 +54,13 @@ Route::group(['prefix' => 'admin'], function () {
 
         //logout admin
         Route::post('logout', [AuthController::class, 'logout']);
+
+        // Profile
+        Route::group(['prefix' => 'profile'], function () {
+            Route::post('change-password', [ProfileController::class, 'changePassword']);
+            Route::post('change-photo', [ProfileController::class, 'updatePhoto']);
+            Route::get('show', [ProfileController::class, 'getProfile']);
+        });
 
         // Statistics
         Route::group(['prefix' => 'statistics'], function () {
@@ -137,6 +145,16 @@ Route::group(['prefix' => 'admin'], function () {
             Route::get('templates', [FormController::class, 'getTemplateForms'])->name('template_forms')->middleware('can:template_forms');
             Route::post('update-template', [FormController::class, 'updateTemplate'])->name('update_form_template')->middleware('can:update_form_template');
             Route::post('reply/update-status', [FilledFormController::class, 'updateStatus'])->name('update_reply_status')->middleware('can:update_reply_status');
+        });
+
+        // Leave Form
+        Route::group(['prefix' => 'leave'], function () {
+            Route::post('replay', [FormController::class, 'replayLeave'])->name('replay_leave')->middleware('can:replay_leave');
+        });
+
+        // Off-Unactive Form
+        Route::group(['prefix' => 'unactive'], function () {
+            Route::post('replay', [FormController::class, 'replayUnactive'])->name('replay_unactive')->middleware('can:replay_unactive');
         });
 
         // Field Type

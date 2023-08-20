@@ -14,6 +14,7 @@ use App\Http\Requests\Form\StoreFormRequest;
 use App\Http\Requests\Form\DeleteFormRequest;
 use App\Http\Requests\Form\GetFormRequest;
 use App\Http\Requests\Form\GetFormsRequest;
+use App\Http\Requests\Form\ReplayRequest;
 use App\Http\Requests\Form\UpdateFormStatusRequest;
 use App\Http\Requests\Form\UpdateTemplateRequest;
 
@@ -117,6 +118,35 @@ class FormController extends Controller
             return $this->sendResponse('تم الحذف بنجاح', $success);
         } catch (Exception $e) {
             return $this->sendError('هناك خطأ في الحذف، الرجاء المحاولة مجددا', 500);
+        }
+    }
+
+    public function replayLeave(ReplayRequest $request)
+    {
+        try {
+            $success = FormService::replayLeave($request->user_id, $request->filled_form_id, $is_accept);
+
+            if(!$success) {
+                return $this->sendError('تم اتخاذ إجراء من قبل بشأن هذا الطلب.', 500);
+            }
+            return $this->sendResponse('تم اتخاذ الإجراء بنجاح', $success);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ في اتخاذ الإجراء الرجاء المحاولة مجددا', 500);
+        }
+    }
+
+    public function replayUnactive(ReplayRequest $request)
+    {
+        try {
+            $success = FormService::replayUnactive($request->user_id, $request->filled_form_id, $is_accept);
+
+            if(!$success) {
+                return $this->sendError('تم اتخاذ إجراء من قبل بشأن هذا الطلب.', 500);
+            }
+            
+            return $this->sendResponse('تم اتخاذ الإجراء بنجاح', $success);
+        } catch (Exception $e) {
+            return $this->sendError('هناك خطأ في اتخاذ الإجراء الرجاء المحاولة مجددا', 500);
         }
     }
 }
