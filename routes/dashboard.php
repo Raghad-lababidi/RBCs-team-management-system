@@ -76,7 +76,7 @@ Route::group(['prefix' => 'admin'], function () {
         Route::group(['prefix' => 'role'], function () {
             Route::post('create', [RoleController::class, 'create'])->name('add_role')->middleware('can:add_role');
             Route::post('update', [RoleController::class, 'update'])->name('update_role')->middleware('can:update_role');
-            Route::get('all', [RoleController::class, 'all'])->name('get_all_roles')->middleware('can:get_all_role');
+            Route::get('all', [RoleController::class, 'all'])->name('get_all_roles')->middleware('can:get_all_roles');
             Route::get('all-permissions', [PermissionController::class, 'all'])->name('get_all_permissions');
         });
 
