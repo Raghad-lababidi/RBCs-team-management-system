@@ -76,7 +76,7 @@ class ActivityService
             $activities->where('title', 'LIKE', '%' . $search_keyword . '%');
         }
 
-        $data = $activities->paginate($per_page);
+        $data = $activities->get();
 
         return $data;
     }
